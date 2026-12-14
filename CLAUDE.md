@@ -393,6 +393,11 @@ Lokaal serveren: `python3 -m http.server 8642` in de projectmap, openen op http:
    Beroep verstuurd en build 4 opnieuw ingediend op 21 nov 2026; **1.2 (build 4) dezelfde dag goedgekeurd en in de
    App Store** (21 nov 2026, 14:19 UTC), met vierbal overal zichtbaar en Wedstrijd of training. Uploaden via de
    opdrachtregel lukt alleen als in Xcode → Settings → Accounts een Apple-account is aangemeld.
+5c. **Versie 1.3 (build 6, webversie 2026-12-14.7) op 14 dec 2026 ingediend bij Apple** (wacht op beoordeling): geen
+   partijdoel vooraf, korter welkomstscherm, spelelement/animaties en de keuze eenvoudige modus eruit, wat-als, opmerkingen per
+   spelsoort. Nieuwe schermafbeeldingen (5 per taal, 6,3 inch-set in het vak "iPhone with Dynamic Island (medium)") in alle
+   14 taalversies. Bestanden uploaden in App Store Connect kan alleen via Claude in Chrome (Chrome staat sinds die dag op de
+   Mac; de eigenaar logt daar zelf in), niet via het ingebouwde browservenster. Build 5 is geüpload maar niet gebruikt.
 6. **Google Play-release**: uploadsleutel (.jks, goed bewaren) en ondertekende .aab bouwen zodra het account er is
    (zie `store/play-store.md`). Play-schermafbeeldingen (`store/screenshots/android/play/`) opnieuw maken met de naam
    Carom Tracker.

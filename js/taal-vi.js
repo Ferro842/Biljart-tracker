@@ -903,5 +903,7 @@ VERTALING.vi={
   "Anker":"Ô neo",
   "Noteer per beurt je caramboles. De app rekent je gemiddelde en je klasse uit.":"Ghi điểm sau mỗi lượt. Ứng dụng tính trung bình và hạng của bạn.",
   "Wat speel je?":"Bạn chơi thể loại nào?",
-  "Je kunt later altijd wisselen, bovenin de app.":"Bạn có thể đổi bất cứ lúc nào ở phía trên ứng dụng."
+  "Je kunt later altijd wisselen, bovenin de app.":"Bạn có thể đổi bất cứ lúc nào ở phía trên ứng dụng.",
+  "Carom Tracker houdt je carambole-partijen bij (Libre, Driebanden, Bandstoten en Kader) met een niveausysteem op basis van de echte KNBB-klassen. Al je data blijft alleen op dit toestel staan.":"Carom Tracker ghi lại các ván bida carom của bạn (Libre, 3 băng, 1 băng và Balkline) với hệ thống cấp độ dựa trên các hạng của liên đoàn Hà Lan (KNBB). Mọi dữ liệu chỉ nằm trên thiết bị này.",
+  "Alleen het belangrijkste: per beurt je caramboles invullen en Noteer, zonder de stap met opmerkingen. Wil je bij een beurt toch iets aanvinken, tik dan + opmerking. In Dash alleen het belangrijkste.":"Chỉ phần quan trọng nhất: nhập điểm mỗi lượt và chạm Ghi, không có bước ghi chú. Vẫn muốn đánh dấu gì đó cho một lượt? Chạm + ghi chú. Trong Tổng quan chỉ có phần quan trọng nhất."
 };

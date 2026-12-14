@@ -283,7 +283,7 @@ function StatsTab({data,alleP,huidigeDiscipline,niveau,prestatiesMap,seizoenAfsl
                 <div style={{fontSize:22,fontWeight:"bold",color:GOUD}}><Telop waarde={info.effectiefGemiddelde} dec={dec}/></div>
                 <div style={{fontSize:11,color:WITD}}>{t("vorm")} · {info.venster?t("laatste {n}",{n:info.aantalPartijen}):!info.aantalDrops?t("alle partijen = moyenne"):t("alle partijen")}{opTafel}</div>
                 <div style={{fontSize:10,color:spel&&info.aantalDrops>0?GOUD:WITD,marginTop:2}}>
-                  {!spel?t("niets geschrapt · spelelement uit")
+                  {!spel?(extrasAan()?t("niets geschrapt · spelelement uit"):null)
                     :info.aantalDrops>0?(info.aantalDrops===1?t("zonder je slechtste · spelelement aan"):t("zonder je {n} slechtste · spelelement aan",{n:info.aantalDrops}))
                     :t("nog niets geschrapt · spelelement aan")}
                 </div>
@@ -406,7 +406,7 @@ function InfoTab({data,alleP,huidigeDiscipline,niveau,resetAlles,setSpelelement,
         </div>
         <div style={{fontSize:14,color:WIT,marginBottom:4}}>{t("Eenvoudige modus")}</div>
         <div style={{fontSize:13,color:WITD,marginBottom:8,lineHeight:1.5}}>
-          {t("Alleen het belangrijkste: per beurt je caramboles invullen en Noteer, zonder de stap met opmerkingen. Wil je bij een beurt toch iets aanvinken, tik dan + opmerking. In Dash alleen het belangrijkste. Badges en punten zet je hieronder los aan of uit.")}
+          {extrasAan()?t("Alleen het belangrijkste: per beurt je caramboles invullen en Noteer, zonder de stap met opmerkingen. Wil je bij een beurt toch iets aanvinken, tik dan + opmerking. In Dash alleen het belangrijkste. Badges en punten zet je hieronder los aan of uit."):t("Alleen het belangrijkste: per beurt je caramboles invullen en Noteer, zonder de stap met opmerkingen. Wil je bij een beurt toch iets aanvinken, tik dan + opmerking. In Dash alleen het belangrijkste.")}
         </div>
         <div style={{display:"flex",gap:6}}>
           {[[true,t("Aan")],[false,t("Uit")]].map(function(x){
@@ -417,6 +417,7 @@ function InfoTab({data,alleP,huidigeDiscipline,niveau,resetAlles,setSpelelement,
         </div>
       </div>
 
+      {extrasAan()&&<>
       {/* Animaties en vieringen (optellende cijfers, groeiende balken, vallende balletjes) */}
       <div style={{background:KBG,border:"1px solid "+KBDR,borderRadius:10,padding:"12px 14px",marginBottom:12}}>
         <div style={{fontSize:13,textTransform:"uppercase",letterSpacing:2,color:GOUD,marginBottom:6}}>{t("Animaties en vieringen")}</div>
@@ -445,6 +446,8 @@ function InfoTab({data,alleP,huidigeDiscipline,niveau,resetAlles,setSpelelement,
           })}
         </div>
       </div>
+
+      </>}
 
       {/* Vierbal in de disciplinebalk (standaard zichtbaar, hier te verbergen; zie vierbalZichtbaar) */}
       <div data-vierbal-keuze="" style={{background:KBG,border:"1px solid "+KBDR,borderRadius:10,padding:"12px 14px",marginBottom:12}}>
@@ -476,7 +479,7 @@ function InfoTab({data,alleP,huidigeDiscipline,niveau,resetAlles,setSpelelement,
         <div style={{background:KBG,border:"1px solid "+KBDR,borderRadius:10,padding:"12px 14px",marginBottom:12}}>
           <div style={{fontSize:13,textTransform:"uppercase",letterSpacing:2,color:GOUD,marginBottom:6}}>{t("Over deze app")}</div>
           <div style={{fontSize:13,color:WITD,marginBottom:10,lineHeight:1.5}}>
-            {t("Carom Tracker houdt je carambole-partijen bij (Libre, Driebanden, Bandstoten en Kader) met een niveausysteem op basis van de echte KNBB-klassen, plus badges en mijlpalen om je voortgang leuk te houden. Al je data blijft alleen op dit toestel staan.")}
+            {extrasAan()?t("Carom Tracker houdt je carambole-partijen bij (Libre, Driebanden, Bandstoten en Kader) met een niveausysteem op basis van de echte KNBB-klassen, plus badges en mijlpalen om je voortgang leuk te houden. Al je data blijft alleen op dit toestel staan."):t("Carom Tracker houdt je carambole-partijen bij (Libre, Driebanden, Bandstoten en Kader) met een niveausysteem op basis van de echte KNBB-klassen. Al je data blijft alleen op dit toestel staan.")}
           </div>
           {isIPhoneWeb()&&<a data-appstore-info href={APP_STORE_URL} target="_blank" rel="noopener"
             style={{display:"block",textAlign:"center",textDecoration:"none",padding:11,marginBottom:8,border:"1px solid "+GOUD,borderRadius:8,color:GOUD,fontWeight:"bold",fontSize:14}}>

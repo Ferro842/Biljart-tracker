@@ -224,13 +224,13 @@ function UitlegVenster({eenvoudig,onClose}){
       t("🎬 Je seizoen in beeld: Stats → Seizoen → Bekijk je seizoen (ook in het Archief). Tik rechts voor verder, links terug."),
       t("📅 Kalender: Dash → Kalender laat per dag zien wanneer je speelde, gekleurd naar je gemiddelde."),
       t("🎯 Doel: tik op je klasse rechtsboven → Stel een doel. Daar laat een ring zien hoe ver je bent, en kies je ook op hoeveel partijen je vorm gebaseerd is."),
-      t("🎉 Bij een topserie, record, hogere klasse of gehaald doel volgt een korte viering. Uitzetten kan bij Info → Weergave."),
+      extrasAan()?t("🎉 Bij een topserie, record, hogere klasse of gehaald doel volgt een korte viering. Uitzetten kan bij Info → Weergave."):null,
       t("🔴 Vierbal (Korea, Japan): met −1 strafpunt noteer je dat je speelbal die van je tegenstander raakte; dat gaat van je partijscore af, niet van je gemiddelde. Speel je geen vierbal, dan verberg je het bij Info.")
     ]],
     ["🔎",t("Weergave"),[
       t("Info → Weergave: kies Normaal, Groot of Extra groot voor grotere letters en knoppen."),
       t("Eenvoudige modus: alleen caramboles en Noteer, en in Dash alleen het belangrijkste."),
-      t("Spelelement (badges en punten) zet je los aan of uit, ook in de eenvoudige modus.")
+      extrasAan()?t("Spelelement (badges en punten) zet je los aan of uit, ook in de eenvoudige modus."):null
     ]],
     (!IS_NATIVE&&!isIPhoneWeb())?["📱",t("Zet de app op je beginscherm"),[
       t("Voor het beste gebruik installeer je de app als een normale app-icoon op je beginscherm — dat opent sneller dan steeds de link opzoeken, en voelt als een echte app. Na de eerste keer opent de app ook zonder internet."),
@@ -255,7 +255,7 @@ function UitlegVenster({eenvoudig,onClose}){
               <div style={{fontSize:16,color:GOUD,fontWeight:"bold",marginBottom:6,display:"flex",alignItems:"center",gap:6}}>
                 {b[0]==="logo"?<Logo maat={20}/>:<span>{b[0]}</span>}<span>{b[1]}</span>
               </div>
-              {b[2].map(function(r,i){
+              {b[2].filter(Boolean).map(function(r,i){
                 return <div key={i} style={{fontSize:15,color:WIT,lineHeight:1.5,marginBottom:i<b[2].length-1?6:0,paddingLeft:12,position:"relative"}}><span style={{position:"absolute",left:0,color:GOUD}}>•</span>{r}</div>;
               })}
             </div>

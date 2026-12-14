@@ -91,6 +91,11 @@ function alleOpmLabels(soort){
   return uit;
 }
 
+// Spelelement (badges, punten, slechtste partijen schrappen) en animaties/vieringen zijn uit de app gehaald
+// (wens eigenaar, 14 dec 2026: zo eenvoudig mogelijk). De code staat er nog, maar is voor geen enkele gebruiker te
+// bereiken: geen instelling, geen taal of regio. Alleen de browsertests zetten window.__testExtras om ze te blijven testen.
+function extrasAan(){return typeof window!=="undefined"&&window.__testExtras===true;}
+
 const SK="biljart-tracker-v2";
 // Openbare adressen van de app, o.a. voor "Deel deze app" vanuit de iOS-app (App Store sinds 21 okt 2026).
 // Eenmalige aanvulling (14 okt 2026): in partijen op de 2,30 tot deze datum begon iedereen met de acquit,

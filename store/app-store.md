@@ -49,7 +49,7 @@ Is de naam "Carom Tracker" al bezet, kies dan bijvoorbeeld "Carom Tracker – Ca
 >
 > EXTRA
 > • Wedstrijdbriefje overnemen: maak een foto, laat je eigen AI-chat hem uitlezen en controleer de beurten
-> • Doelen stellen en bijhouden, badges en punten als je dat leuk vindt (uit te zetten)
+> • Doelen stellen en bijhouden
 > • Deel een partij of je seizoen als mooie kaart
 > • Eenvoudige modus en extra grote tekst voor wie het rustig wil
 > • Beschikbaar in het Nederlands, Engels, Frans, Duits, Spaans, Portugees, Turks, Vietnamees, Koreaans en Japans
@@ -61,7 +61,7 @@ Is de naam "Carom Tracker" al bezet, kies dan bijvoorbeeld "Carom Tracker – Ca
 
 > Nieuw in deze versie:
 > • Eenvoudiger starten: een korter welkomstscherm, kies de tafel en tik op Start partij; een doel vooraf hoeft niet meer
-> • Rustiger: badges, punten en vieringen staan voor nieuwe gebruikers uit (aan te zetten bij Info)
+> • Rustiger: badges, punten en vieringen zijn uit de app gehaald
 > • Wat als: bekijk je vorm zonder je 1, 2 of 3 slechtste partijen
 > • Eigen opmerkingen voor driebanden, bandstoten en kader
 > • Bij een wedstrijd kun je je eigen te maken caramboles invullen

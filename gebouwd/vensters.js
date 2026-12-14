@@ -160,13 +160,13 @@ function UitlegVenster({ eenvoudig, onClose }) {
       t("🎬 Je seizoen in beeld: Stats → Seizoen → Bekijk je seizoen (ook in het Archief). Tik rechts voor verder, links terug."),
       t("📅 Kalender: Dash → Kalender laat per dag zien wanneer je speelde, gekleurd naar je gemiddelde."),
       t("🎯 Doel: tik op je klasse rechtsboven → Stel een doel. Daar laat een ring zien hoe ver je bent, en kies je ook op hoeveel partijen je vorm gebaseerd is."),
-      t("🎉 Bij een topserie, record, hogere klasse of gehaald doel volgt een korte viering. Uitzetten kan bij Info → Weergave."),
+      extrasAan() ? t("🎉 Bij een topserie, record, hogere klasse of gehaald doel volgt een korte viering. Uitzetten kan bij Info → Weergave.") : null,
       t("🔴 Vierbal (Korea, Japan): met −1 strafpunt noteer je dat je speelbal die van je tegenstander raakte; dat gaat van je partijscore af, niet van je gemiddelde. Speel je geen vierbal, dan verberg je het bij Info.")
     ]],
     ["🔎", t("Weergave"), [
       t("Info → Weergave: kies Normaal, Groot of Extra groot voor grotere letters en knoppen."),
       t("Eenvoudige modus: alleen caramboles en Noteer, en in Dash alleen het belangrijkste."),
-      t("Spelelement (badges en punten) zet je los aan of uit, ook in de eenvoudige modus.")
+      extrasAan() ? t("Spelelement (badges en punten) zet je los aan of uit, ook in de eenvoudige modus.") : null
     ]],
     !IS_NATIVE && !isIPhoneWeb() ? ["📱", t("Zet de app op je beginscherm"), [
       t("Voor het beste gebruik installeer je de app als een normale app-icoon op je beginscherm — dat opent sneller dan steeds de link opzoeken, en voelt als een echte app. Na de eerste keer opent de app ook zonder internet."),
@@ -181,7 +181,7 @@ function UitlegVenster({ eenvoudig, onClose }) {
   return /* @__PURE__ */ React.createElement("div", { onClick: onClose, style: { position: "fixed", top: 0, left: 0, right: 0, bottom: 0, background: "rgba(0,0,0,0.85)", zIndex: 300, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "20px 14px", overflowY: "auto" } }, /* @__PURE__ */ React.createElement("div", { onClick: function(e) {
     e.stopPropagation();
   }, style: { background: "linear-gradient(160deg,var(--c-1e3a1e),var(--c-0d1f0d))", border: "2px solid " + GOUD, borderRadius: 16, padding: "18px 16px", maxWidth: 420, width: "100%" } }, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 20, fontWeight: "bold", color: GOUD } }, "ℹ️ ", t("Zo werkt de app")), /* @__PURE__ */ React.createElement("button", { onClick: onClose, style: { background: "none", border: "1px solid " + KBDR, borderRadius: 8, color: WIT, fontSize: 16, padding: "4px 12px", cursor: "pointer", fontFamily: "inherit" } }, "✕")), blokken.map(function(b) {
-    return /* @__PURE__ */ React.createElement("div", { key: b[1], style: { background: "rgba(0,0,0,0.2)", borderRadius: 10, padding: "10px 12px", marginBottom: 10 } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 16, color: GOUD, fontWeight: "bold", marginBottom: 6, display: "flex", alignItems: "center", gap: 6 } }, b[0] === "logo" ? /* @__PURE__ */ React.createElement(Logo, { maat: 20 }) : /* @__PURE__ */ React.createElement("span", null, b[0]), /* @__PURE__ */ React.createElement("span", null, b[1])), b[2].map(function(r, i) {
+    return /* @__PURE__ */ React.createElement("div", { key: b[1], style: { background: "rgba(0,0,0,0.2)", borderRadius: 10, padding: "10px 12px", marginBottom: 10 } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 16, color: GOUD, fontWeight: "bold", marginBottom: 6, display: "flex", alignItems: "center", gap: 6 } }, b[0] === "logo" ? /* @__PURE__ */ React.createElement(Logo, { maat: 20 }) : /* @__PURE__ */ React.createElement("span", null, b[0]), /* @__PURE__ */ React.createElement("span", null, b[1])), b[2].filter(Boolean).map(function(r, i) {
       return /* @__PURE__ */ React.createElement("div", { key: i, style: { fontSize: 15, color: WIT, lineHeight: 1.5, marginBottom: i < b[2].length - 1 ? 6 : 0, paddingLeft: 12, position: "relative" } }, /* @__PURE__ */ React.createElement("span", { style: { position: "absolute", left: 0, color: GOUD } }, "•"), r);
     }));
   }), /* @__PURE__ */ React.createElement("button", { className: "plusmin-btn", onClick: onClose, style: { width: "100%", padding: 13, background: "linear-gradient(135deg," + GOUD + "," + GOUDL + ")", border: "none", borderRadius: 12, color: G, fontSize: 16, fontWeight: "bold", cursor: "pointer", fontFamily: "inherit" } }, t("Sluiten"))));

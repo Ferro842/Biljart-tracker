@@ -902,5 +902,7 @@ VERTALING.tr={
   "Anker":"Çapa",
   "Noteer per beurt je caramboles. De app rekent je gemiddelde en je klasse uit.":"Her istakada sayını kaydet. Uygulama ortalamanı ve sınıfını hesaplar.",
   "Wat speel je?":"Ne oynuyorsun?",
-  "Je kunt later altijd wisselen, bovenin de app.":"Daha sonra uygulamanın üst kısmından istediğin zaman değiştirebilirsin."
+  "Je kunt later altijd wisselen, bovenin de app.":"Daha sonra uygulamanın üst kısmından istediğin zaman değiştirebilirsin.",
+  "Carom Tracker houdt je carambole-partijen bij (Libre, Driebanden, Bandstoten en Kader) met een niveausysteem op basis van de echte KNBB-klassen. Al je data blijft alleen op dit toestel staan.":"Carom Tracker karambol maçlarını (serbest, üç bant, tek bant ve kadr) Hollanda federasyonunun (KNBB) sınıflarına dayalı bir seviye sistemiyle takip eder. Tüm verilerin yalnızca bu cihazda kalır.",
+  "Alleen het belangrijkste: per beurt je caramboles invullen en Noteer, zonder de stap met opmerkingen. Wil je bij een beurt toch iets aanvinken, tik dan + opmerking. In Dash alleen het belangrijkste.":"Yalnızca en önemliler: her istakada sayını gir ve Kaydet'e dokun, not adımı olmadan. Yine de bir istakaya bir şey işaretlemek mi istiyorsun? + not'a dokun. Panelde yalnızca en önemliler."
 };

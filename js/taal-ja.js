@@ -911,5 +911,7 @@ VERTALING.ja={
   "Anker":"アンカー",
   "Noteer per beurt je caramboles. De app rekent je gemiddelde en je klasse uit.":"イニングごとに得点を記録します。アプリがアベレージとクラスを計算します。",
   "Wat speel je?":"何をプレーしますか？",
-  "Je kunt later altijd wisselen, bovenin de app.":"あとからいつでもアプリ上部で切り替えられます。"
+  "Je kunt later altijd wisselen, bovenin de app.":"あとからいつでもアプリ上部で切り替えられます。",
+  "Carom Tracker houdt je carambole-partijen bij (Libre, Driebanden, Bandstoten en Kader) met een niveausysteem op basis van de echte KNBB-klassen. Al je data blijft alleen op dit toestel staan.":"Carom Tracker はキャロムビリヤードのゲーム（ストレートレール、スリークッション、ワンクッション、ボークライン）を記録するアプリです。オランダ連盟（KNBB）のクラスに基づくレベルがわかります。データはすべてこの端末にだけ保存されます。",
+  "Alleen het belangrijkste: per beurt je caramboles invullen en Noteer, zonder de stap met opmerkingen. Wil je bij een beurt toch iets aanvinken, tik dan + opmerking. In Dash alleen het belangrijkste.":"大事なものだけ：イニングごとに得点を入れて「記録」を押すだけで、メモのステップはありません。それでもイニングに何か付けたいときは「+ メモ」をタップします。ダッシュも大事なものだけ。"
 };

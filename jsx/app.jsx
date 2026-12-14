@@ -1,5 +1,5 @@
 // Ophogen bij elke wijziging: staat onderaan de Stats-tab, zo zie je op de telefoon welke versie geladen is
-const APP_VERSIE="2026-12-14.5";
+const APP_VERSIE="2026-12-14.6";
 
 function BiljartTracker(){
   const [data,setData]=useState(null);
@@ -49,7 +49,7 @@ function BiljartTracker(){
   const tekstgrootte=(data&&data.tekstgrootte)||"normaal";
   // Taal (Info → Weergave, ook het eerste welkomstscherm); vóór het tekenen zetten, want t() leest hem
   zetTaal(taalVoorData(data));
-  const spelAan=!(data&&data.spelelement===false); // los van de eenvoudige modus
+  const spelAan=extrasAan()&&!(data&&data.spelelement===false); // uit de app gehaald, zie extrasAan()
   // Schrappen van je slechtste partijen (alleen met het spelelement aan); uit te zetten in het klasse-overzicht
   const schrappenAan=!(data&&data.schrappen===false);
   const schrapt=spelAan&&schrappenAan;
@@ -144,7 +144,7 @@ function BiljartTracker(){
   const themaDiscipline=kaderKiezerOpen?"kader":huidigeDiscplineVoorLading;
   React.useLayoutEffect(function(){zetThema(themaDiscipline);},[themaDiscipline]);
   // Animaties en vieringen uit (Info → Weergave): klasse "rustig" op <html>
-  const animatiesAan=!(data&&data.animaties===false);
+  const animatiesAan=extrasAan()&&!(data&&data.animaties===false);
   useEffect(function(){document.documentElement.classList.toggle("rustig",!animatiesAan);},[animatiesAan]);
   useEffect(function(){setMenuTijdensSpel(false);},[tab,fase]);
   useEffect(function(){vraagBlijvendeOpslag();},[]);
@@ -546,7 +546,7 @@ function BiljartTracker(){
       {!data.onboardingGezien&&<WelkomstFlow stap={onboardingStap} setStap={setOnboardingStap} discipline={huidigeDiscipline} wisselDiscipline={wisselDiscipline} onKlaar={sluitOnboarding}
         tekstgrootte={tekstgrootte} eenvoudig={eenvoudig} setWeergave={setWeergave}/>}
 
-      <VieringLaag aan={data.animaties!==false}/>
+      <VieringLaag aan={animatiesAan}/>
       {verhaalSeizoen&&<SeizoenVerhaal seizoen={verhaalSeizoen} alleP={alleP} discipline={huidigeDiscipline} onClose={function(){setVerhaalSeizoen(null);}}/>}
       {doelOpen&&<DoelInstellen doel={(data.doelen||{})[huidigeDiscipline]||null} vorm={niveau.effectiefGemiddelde} discipline={huidigeDiscipline}
         onOpslaan={zetMijnDoel} onVerwijder={function(){zetMijnDoel(null);}} onClose={function(){setDoelOpen(false);}}/>}

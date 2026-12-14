@@ -56,7 +56,7 @@ controleert ze.
 >
 > EXTRAS
 > • Copy a score sheet: take a photo, let your own AI chat read it and check the innings
-> • Set and track goals, badges and points if you enjoy that (can be switched off)
+> • Set and track goals
 > • Share a game or your season as a nice card
 > • Simple mode and extra large text if you want to keep it easy
 > • Available in English, Dutch, French, German, Spanish, Portuguese, Turkish, Vietnamese, Korean and Japanese
@@ -68,7 +68,7 @@ controleert ze.
 
 > New in this version:
 > • Simpler start: a shorter welcome, choose the table and tap Start game; no target needed up front
-> • Calmer: badges, points and celebrations are off for new users (turn them on under Info)
+> • Calmer: badges, points and celebrations have been removed
 > • What if: see your form without your 1, 2 or 3 worst games
 > • Dedicated notes for three-cushion, one-cushion and balkline
 > • For a match you can enter your own target
@@ -137,7 +137,7 @@ carom,billiards,straight rail,three-cushion,balkline,average,run,score,cue,innin
 >
 > EN PLUS
 > • Reprendre une feuille de match : prends une photo, laisse ton propre chat IA la lire et vérifie les reprises
-> • Fixe et suis des objectifs, badges et points si cela te plaît (désactivable)
+> • Fixe et suis des objectifs
 > • Partage une partie ou ta saison sous forme de belle carte
 > • Mode simple et très grand texte pour plus de tranquillité
 > • Disponible en français, anglais, néerlandais, allemand, espagnol, portugais, turc, vietnamien, coréen et japonais
@@ -149,7 +149,7 @@ carom,billiards,straight rail,three-cushion,balkline,average,run,score,cue,innin
 
 > Nouveautés de cette version :
 > • Démarrage plus simple : un accueil plus court, choisis le billard et touche Commencer la partie ; plus besoin d'objectif au départ
-> • Plus calme : badges, points et célébrations sont désactivés pour les nouveaux utilisateurs (à activer dans Info)
+> • Plus calme : les badges, points et célébrations ont été retirés
 > • Et si : vois ta forme sans tes 1, 2 ou 3 moins bonnes parties
 > • Remarques propres au trois bandes, à la bande et au cadre
 > • Pour un match, tu peux saisir tes propres points à faire
@@ -218,7 +218,7 @@ carambole,billard,libre,trois bandes,une bande,cadre,moyenne,série,reprise,scor
 >
 > EXTRAS
 > • Spielbericht übernehmen: Foto machen, deinen eigenen KI-Chat auslesen lassen und die Aufnahmen prüfen
-> • Ziele setzen und verfolgen, Badges und Punkte, wenn dir das gefällt (abschaltbar)
+> • Ziele setzen und verfolgen
 > • Teile eine Partie oder deine Saison als schöne Karte
 > • Einfacher Modus und extra große Schrift für alle, die es ruhig mögen
 > • Verfügbar auf Deutsch, Englisch, Niederländisch, Französisch, Spanisch, Portugiesisch, Türkisch, Vietnamesisch, Koreanisch und Japanisch
@@ -230,7 +230,7 @@ carambole,billard,libre,trois bandes,une bande,cadre,moyenne,série,reprise,scor
 
 > Neu in dieser Version:
 > • Einfacher starten: kürzere Begrüßung, Tisch wählen und auf Partie starten tippen; ein Ziel vorab ist nicht mehr nötig
-> • Ruhiger: Abzeichen, Punkte und Feiern sind für neue Nutzer aus (einschaltbar unter Info)
+> • Ruhiger: Abzeichen, Punkte und Feiern wurden entfernt
 > • Was wäre wenn: Sieh deine Form ohne deine 1, 2 oder 3 schlechtesten Partien
 > • Eigene Anmerkungen für Dreiband, Einband und Cadre
 > • Bei einem Wettkampf kannst du deine eigene Distanz eintragen
@@ -299,7 +299,7 @@ Karambol,Billard,Dreiband,Freie Partie,Einband,Cadre,Durchschnitt,Serie,Aufnahme
 >
 > EXTRAS
 > • Pasar un acta: haz una foto, deja que tu propio chat de IA la lea y comprueba las entradas
-> • Fija y sigue objetivos, insignias y puntos si te gusta (se puede desactivar)
+> • Fija y sigue objetivos
 > • Comparte una partida o tu temporada como una bonita tarjeta
 > • Modo sencillo y letra muy grande para quien lo prefiera tranquilo
 > • Disponible en español, inglés, neerlandés, francés, alemán, portugués, turco, vietnamita, coreano y japonés
@@ -311,7 +311,7 @@ Karambol,Billard,Dreiband,Freie Partie,Einband,Cadre,Durchschnitt,Serie,Aufnahme
 
 > Novedades de esta versión:
 > • Empezar es más sencillo: bienvenida más corta, elige la mesa y toca Empezar partida; ya no hace falta un objetivo previo
-> • Más tranquilo: insignias, puntos y celebraciones están desactivados para usuarios nuevos (se activan en Info)
+> • Más tranquilo: se han quitado las insignias, los puntos y las celebraciones
 > • Y si: mira tu forma sin tus 1, 2 o 3 peores partidas
 > • Notas propias para tres bandas, una banda y cuadro
 > • En un partido puedes anotar tu propia distancia
@@ -380,7 +380,7 @@ carambola,billar,tres bandas,libre,cuadro,una banda,promedio,serie,entrada,parti
 >
 > EKSTRALAR
 > • Maç cetvelini aktar: fotoğrafını çek, kendi yapay zekâ sohbetine okut ve istakaları kontrol et
-> • Hedef belirle ve takip et; istersen rozetler ve puanlar (kapatılabilir)
+> • Hedef belirle ve takip et
 > • Bir maçı ya da sezonunu güzel bir kart olarak paylaş
 > • Sakin kullanım isteyenler için basit mod ve çok büyük yazı
 > • Türkçe, İngilizce, Felemenkçe, Fransızca, Almanca, İspanyolca, Portekizce, Vietnamca, Korece ve Japonca dillerinde
@@ -392,7 +392,7 @@ carambola,billar,tres bandas,libre,cuadro,una banda,promedio,serie,entrada,parti
 
 > Bu sürümdeki yenilikler:
 > • Daha kolay başlangıç: daha kısa karşılama, masayı seç ve Maça başla'ya dokun; önceden hedef gerekmiyor
-> • Daha sade: rozetler, puanlar ve kutlamalar yeni kullanıcılar için kapalı (Bilgi'den açılabilir)
+> • Daha sade: rozetler, puanlar ve kutlamalar kaldırıldı
 > • Ya olsaydı: en kötü 1, 2 veya 3 maçın olmadan formunu gör
 > • Üç bant, tek bant ve kadr için özel notlar
 > • Bir maçta kendi hedef sayını girebilirsin
@@ -463,7 +463,7 @@ karambol,bilardo,üç bant,serbest,kadr,tek bant,ortalama,seri,istaka,maç,istek
 >
 > 추가 기능
 > • 경기 기록지 사진을 내 AI 채팅으로 읽어서 입력
-> • 목표 설정과 진행 링, 원하면 배지와 포인트 (끌 수 있음)
+> • 목표 설정과 진행 링
 > • 경기나 시즌을 멋진 카드로 공유
 > • 간단 모드와 아주 큰 글자
 > • 한국어, 영어, 일본어, 네덜란드어, 프랑스어, 독일어, 스페인어, 포르투갈어, 터키어, 베트남어 지원
@@ -475,7 +475,7 @@ karambol,bilardo,üç bant,serbest,kadr,tek bant,ortalama,seri,istaka,maç,istek
 
 > 이번 버전의 새로운 기능:
 > • 더 간단한 시작: 시작 화면이 짧아졌어요. 테이블을 고르고 경기 시작을 누르세요. 미리 목표를 정할 필요가 없어요
-> • 더 차분하게: 배지, 포인트, 축하 효과는 새 사용자에게 꺼져 있어요(정보에서 켤 수 있어요)
+> • 더 차분하게: 배지, 포인트, 축하 효과를 없앴어요
 > • 만약에: 가장 나쁜 1, 2, 3경기를 뺀 폼을 확인하세요
 > • 3쿠션, 1쿠션, 보크라인 전용 메모
 > • 시합에서는 내 목표 점수를 입력할 수 있어요
@@ -545,7 +545,7 @@ karambol,bilardo,üç bant,serbest,kadr,tek bant,ortalama,seri,istaka,maç,istek
 >
 > その他の機能
 > • スコアシートの写真を自分のAIチャットで読み取って入力
-> • 目標設定と進み具合のリング、お好みでバッジとポイント（オフにできます）
+> • 目標設定と進み具合のリング
 > • ゲームやシーズンをきれいなカードで共有
 > • シンプルモードと特大の文字
 > • 日本語、英語、韓国語、オランダ語、フランス語、ドイツ語、スペイン語、ポルトガル語、トルコ語、ベトナム語に対応
@@ -557,7 +557,7 @@ karambol,bilardo,üç bant,serbest,kadr,tek bant,ortalama,seri,istaka,maç,istek
 
 > このバージョンの新機能：
 > • よりシンプルに開始：最初の案内が短くなりました。台を選んで「ゲーム開始」をタップするだけ。事前の目標設定は不要です
-> • より落ち着いた表示：バッジ、ポイント、お祝い演出は新規ユーザーではオフです（「情報」でオンにできます）
+> • より落ち着いた表示：バッジ、ポイント、お祝い演出をなくしました
 > • もしも：最も悪い1、2、3ゲームを除いたフォームを確認できます
 > • スリークッション、ワンクッション、ボークライン専用のメモ
 > • 試合では自分の目標点を入力できます
@@ -625,7 +625,7 @@ karambol,bilardo,üç bant,serbest,kadr,tek bant,ortalama,seri,istaka,maç,istek
 >
 > Thêm nữa
 > • Đọc ảnh phiếu ghi điểm bằng AI chat của chính bạn để nhập ván
-> • Đặt mục tiêu với vòng tiến độ, huy hiệu và điểm thưởng nếu thích (có thể tắt)
+> • Đặt mục tiêu với vòng tiến độ
 > • Chia sẻ ván hoặc mùa giải dưới dạng thẻ đẹp
 > • Chế độ đơn giản và chữ rất lớn
 > • Tiếng Việt, tiếng Anh, tiếng Hàn, tiếng Nhật, tiếng Hà Lan, tiếng Pháp, tiếng Đức, tiếng Tây Ban Nha, tiếng Bồ Đào Nha, tiếng Thổ Nhĩ Kỳ
@@ -637,7 +637,7 @@ karambol,bilardo,üç bant,serbest,kadr,tek bant,ortalama,seri,istaka,maç,istek
 
 > Có gì mới trong phiên bản này:
 > • Bắt đầu đơn giản hơn: màn hình chào ngắn hơn, chọn bàn rồi chạm Bắt đầu ván; không cần đặt mục tiêu trước
-> • Gọn gàng hơn: huy hiệu, điểm và hiệu ứng chúc mừng tắt sẵn với người dùng mới (bật ở Thông tin)
+> • Gọn gàng hơn: đã bỏ huy hiệu, điểm thưởng và hiệu ứng chúc mừng
 > • Nếu như: xem phong độ khi không tính 1, 2 hoặc 3 ván tệ nhất
 > • Ghi chú riêng cho 3 băng, 1 băng và balkline
 > • Ở trận đấu, bạn có thể nhập mục tiêu của mình
@@ -705,7 +705,7 @@ bida,carom,3 băng,4 bi,libre,điểm trung bình,seri,ghi điểm,bi-a,lượt,
 >
 > Extras
 > • Leia a foto da súmula com o seu próprio chat de IA para registrar a partida
-> • Metas com anel de progresso, medalhas e pontos se quiser (dá para desligar)
+> • Metas com anel de progresso
 > • Compartilhe partidas ou temporadas como cartões bonitos
 > • Modo simples e letras extra grandes
 > • Em português, inglês, espanhol, francês, alemão, holandês, turco, coreano, japonês e vietnamita
@@ -717,7 +717,7 @@ bida,carom,3 băng,4 bi,libre,điểm trung bình,seri,ghi điểm,bi-a,lượt,
 
 > Novidades desta versão:
 > • Começo mais simples: boas-vindas mais curtas, escolha a mesa e toque em Iniciar partida; sem precisar definir uma meta antes
-> • Mais tranquilo: medalhas, pontos e comemorações ficam desativados para novos usuários (ative em Info)
+> • Mais tranquilo: medalhas, pontos e comemorações foram removidos
 > • E se: veja sua forma sem suas 1, 2 ou 3 piores partidas
 > • Notas próprias para três tabelas, uma tabela e quadro
 > • Em um jogo oficial você pode informar a sua distância
@@ -762,8 +762,8 @@ Versie 1.3 build 5 (bij elke versie bijwerken):
 >
 > CHANGED IN THIS VERSION (1.3), all aimed at making the app simpler:
 > • The Play tab no longer asks for a game target; you only choose Match/Practice and the table.
-> • For new installs the optional game element (badges, points) and animations start switched off. Both are ordinary settings anyone can switch on: Info → Game element, and Info → Display → Animations. Existing users keep their setting.
-> • Level overview (button top right): "What if your worst games didn't count?" (0/1/2/3). It only shows a number; it changes nothing. It appears once you have 4 or more games and the game element is off.
+> • REMOVED: the optional game element (badges, points, dropping your worst games) and the animations/celebrations are gone for every user, together with their two settings in the Info tab. There is no setting, language, region or account that brings them back. Screenshots of earlier versions showed badges; the new screenshots do not.
+> • Level overview (button top right): "What if your worst games didn't count?" (0/1/2/3). It only shows a number; it changes nothing. It appears once you have 4 or more games.
 > • Three-cushion, one-cushion and balkline have their own list of notes after an inning.
 > • On the website (not in this app) iPhone visitors are pointed to this App Store app.
 >
@@ -775,11 +775,11 @@ Versie 1.3 build 5 (bij elke versie bijwerken):
 >
 > FEATURES THAT NEED RECORDED GAMES (empty before that, by design):
 > • Stats → Your level: form over 10/20/30/all games; the table choice appears after games on two table sizes; "All games / Matches only" appears after at least one match.
-> • Level overview (button top right): goal ring (after setting a goal there) and "What if" (4+ games, game element off).
+> • Level overview (button top right): goal ring (after setting a goal there) and "What if" (4+ games).
 > • Dash → Insight, Trend, Calendar: need several games.
 > • Log: list of games; tap a game for details.
 >
-> SETTINGS (Info tab): language, text size, simple mode, animations on/off, game element (badges and points) on/off, four-ball show/hide, export/import backup. iCloud Drive backup is automatic when iCloud Drive is on.
+> SETTINGS (Info tab): language, text size, simple mode, four-ball show/hide, export/import backup. iCloud Drive backup is automatic when iCloud Drive is on.
 >
 > The language can be changed under Info → Display → Language.
 

@@ -1,5 +1,5 @@
 // Gebouwd uit jsx/app.jsx door bouw-jsx.js; niet zelf aanpassen.
-const APP_VERSIE = "2026-12-14.5";
+const APP_VERSIE = "2026-12-14.6";
 function BiljartTracker() {
   const [data, setData] = useState(null);
   const [tab, setTab] = useState("spelen");
@@ -49,7 +49,7 @@ function BiljartTracker() {
   const eenvoudig = !!(data && data.eenvoudig);
   const tekstgrootte = data && data.tekstgrootte || "normaal";
   zetTaal(taalVoorData(data));
-  const spelAan = !(data && data.spelelement === false);
+  const spelAan = extrasAan() && !(data && data.spelelement === false);
   const schrappenAan = !(data && data.schrappen === false);
   const schrapt = spelAan && schrappenAan;
   const vormVenster = data && data.vormVenster || 20;
@@ -141,7 +141,7 @@ function BiljartTracker() {
   React.useLayoutEffect(function() {
     zetThema(themaDiscipline);
   }, [themaDiscipline]);
-  const animatiesAan = !(data && data.animaties === false);
+  const animatiesAan = extrasAan() && !(data && data.animaties === false);
   useEffect(function() {
     document.documentElement.classList.toggle("rustig", !animatiesAan);
   }, [animatiesAan]);
@@ -576,7 +576,7 @@ function BiljartTracker() {
       eenvoudig,
       setWeergave
     }
-  ), /* @__PURE__ */ React.createElement(VieringLaag, { aan: data.animaties !== false }), verhaalSeizoen && /* @__PURE__ */ React.createElement(SeizoenVerhaal, { seizoen: verhaalSeizoen, alleP, discipline: huidigeDiscipline, onClose: function() {
+  ), /* @__PURE__ */ React.createElement(VieringLaag, { aan: animatiesAan }), verhaalSeizoen && /* @__PURE__ */ React.createElement(SeizoenVerhaal, { seizoen: verhaalSeizoen, alleP, discipline: huidigeDiscipline, onClose: function() {
     setVerhaalSeizoen(null);
   } }), doelOpen && /* @__PURE__ */ React.createElement(
     DoelInstellen,

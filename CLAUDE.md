@@ -120,6 +120,14 @@ Top-level `const`/`let` moeten over alle bestanden uniek zijn (anders een fout b
   "Bricole" heet "Voorband"; Ticky en Renversé bewust gehouden voor driebanders.
   Nieuwe labels ook in alle `js/taal-*.js`. De termen zijn door Claude gekozen en nog niet door een driebander of
   kaderspeler nagekeken.
+- **Spelelement en animaties eruit (versie 2026-12-14.6, wens eigenaar):** `extrasAan()` in `js/constanten.js` geeft voor
+  gebruikers altijd false; `spelAan` en `animatiesAan` (app.jsx) hangen eraan, de twee kaarten in Info en de regels erover in
+  de uitleg zijn weg. Geen badges, punten, Punten-tab, schrappen of vieringen meer, ook niet voor wie ze aan had staan
+  (hun vorm is nu het gewone gemiddelde; "Wat als" staat daarvoor in het klasse-overzicht). De code en `data.spelelement`/
+  `data.animaties` bestaan nog; alleen `test/alles.js` zet `window.__testExtras` om die code te blijven testen, na
+  `test/eenvoud.js` dat de echte gebruikersweergave controleert. Alles hierboven en hieronder over spelelement, badges,
+  punten en vieringen beschrijft dus uitgezette code. Niet weer zichtbaar maken zonder overleg (Apple 5.6: geen
+  verborgen functies; er is geen instelling, taal of regio die het aanzet).
 - Seizoenen: `data.seizoenen` [{id,naam,startDatum,eindDatum}]. "Seizoen afsluiten" (Stats) vraagt de begindatum van
   het nieuwe seizoen (standaard nu; eerder kan, bijv. om een grens te herstellen). "Laatste seizoensgrens ongedaan
   maken" staat in het archiefvenster (niet direct onder de knoppen: was per ongeluk aan te tikken).

@@ -903,5 +903,7 @@ VERTALING.en={
   "Anker":"Anchor",
   "Noteer per beurt je caramboles. De app rekent je gemiddelde en je klasse uit.":"Record your points each inning. The app works out your average and your class.",
   "Wat speel je?":"What do you play?",
-  "Je kunt later altijd wisselen, bovenin de app.":"You can always switch later, at the top of the app."
+  "Je kunt later altijd wisselen, bovenin de app.":"You can always switch later, at the top of the app.",
+  "Carom Tracker houdt je carambole-partijen bij (Libre, Driebanden, Bandstoten en Kader) met een niveausysteem op basis van de echte KNBB-klassen. Al je data blijft alleen op dit toestel staan.":"Carom Tracker keeps track of your carom billiards games (straight rail, three-cushion, one-cushion and balkline) with a level system based on the Dutch federation (KNBB) classes. All your data stays on this device only.",
+  "Alleen het belangrijkste: per beurt je caramboles invullen en Noteer, zonder de stap met opmerkingen. Wil je bij een beurt toch iets aanvinken, tik dan + opmerking. In Dash alleen het belangrijkste.":"Only the essentials: enter your points per inning and tap Record, without the notes step. Want to mark something for an inning anyway? Tap + note. In Dash only the essentials."
 };

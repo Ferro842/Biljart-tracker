@@ -903,5 +903,7 @@ VERTALING.ko={
   "Anker":"앵커",
   "Noteer per beurt je caramboles. De app rekent je gemiddelde en je klasse uit.":"이닝마다 득점을 기록하세요. 앱이 에버리지와 등급을 계산해 드려요.",
   "Wat speel je?":"어떤 종목을 치세요?",
-  "Je kunt later altijd wisselen, bovenin de app.":"나중에 앱 상단에서 언제든 바꿀 수 있어요."
+  "Je kunt later altijd wisselen, bovenin de app.":"나중에 앱 상단에서 언제든 바꿀 수 있어요.",
+  "Carom Tracker houdt je carambole-partijen bij (Libre, Driebanden, Bandstoten en Kader) met een niveausysteem op basis van de echte KNBB-klassen. Al je data blijft alleen op dit toestel staan.":"Carom Tracker는 캐롬 경기(프리, 3쿠션, 1쿠션, 보크라인)를 네덜란드 연맹(KNBB) 등급 기반의 레벨 시스템으로 기록해요. 모든 데이터는 이 기기에만 저장돼요.",
+  "Alleen het belangrijkste: per beurt je caramboles invullen en Noteer, zonder de stap met opmerkingen. Wil je bij een beurt toch iets aanvinken, tik dan + opmerking. In Dash alleen het belangrijkste.":"꼭 필요한 것만: 이닝마다 득점을 입력하고 기록을 누르면 끝, 메모 단계는 없어요. 그래도 이닝에 무언가 표시하고 싶다면 + 메모를 누르세요. 대시에도 핵심만 보여요."
 };

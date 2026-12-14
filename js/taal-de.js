@@ -898,5 +898,7 @@ VERTALING.de={
   "Anker":"Anker",
   "Noteer per beurt je caramboles. De app rekent je gemiddelde en je klasse uit.":"Trage pro Aufnahme deine Punkte ein. Die App berechnet deinen Durchschnitt und deine Klasse.",
   "Wat speel je?":"Was spielst du?",
-  "Je kunt later altijd wisselen, bovenin de app.":"Du kannst später jederzeit wechseln, oben in der App."
+  "Je kunt later altijd wisselen, bovenin de app.":"Du kannst später jederzeit wechseln, oben in der App.",
+  "Carom Tracker houdt je carambole-partijen bij (Libre, Driebanden, Bandstoten en Kader) met een niveausysteem op basis van de echte KNBB-klassen. Al je data blijft alleen op dit toestel staan.":"Carom Tracker hält deine Karambolpartien fest (Freie Partie, Dreiband, Einband und Cadre) mit einem Niveausystem auf Basis der Klassen des niederländischen Verbands (KNBB). Alle deine Daten bleiben nur auf diesem Gerät.",
+  "Alleen het belangrijkste: per beurt je caramboles invullen en Noteer, zonder de stap met opmerkingen. Wil je bij een beurt toch iets aanvinken, tik dan + opmerking. In Dash alleen het belangrijkste.":"Nur das Wichtigste: pro Aufnahme deine Punkte eingeben und Eintragen, ohne den Schritt mit Notizen. Möchtest du trotzdem etwas markieren? Tippe auf + Notiz. In der Übersicht nur das Wichtigste."
 };

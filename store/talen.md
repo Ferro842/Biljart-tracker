@@ -754,7 +754,7 @@ bilhar,carambola,três tabelas,sinuca,média,série,placar,tabela,quadro,taco,li
 
 ## App Review-notities (Engels, voor de beoordelaar)
 
-Versie 1.3 build 5 (bij elke versie bijwerken):
+Versie 1.3 build 6 (bij elke versie bijwerken):
 
 > Carom Tracker is a scorekeeping app for carom billiards (straight rail, three-cushion, one-cushion, balkline, four-ball).
 >
@@ -762,7 +762,8 @@ Versie 1.3 build 5 (bij elke versie bijwerken):
 >
 > CHANGED IN THIS VERSION (1.3), all aimed at making the app simpler:
 > • The Play tab no longer asks for a game target; you only choose Match/Practice and the table.
-> • REMOVED: the optional game element (badges, points, dropping your worst games) and the animations/celebrations are gone for every user, together with their two settings in the Info tab. There is no setting, language, region or account that brings them back. Screenshots of earlier versions showed badges; the new screenshots do not.
+> • REMOVED: the "simple mode" setting. Recording now always works the same way for everyone: "Record" saves the inning at once and "+ note" next to it opens the optional notes step. The Dash tab always shows all its sections.
+> • REMOVED: the optional game element (badges, points, dropping your worst games) and the animations/celebrations are gone for every user, together with their two settings in the Info tab. There is no setting, language, region or account that brings any of these back. Screenshots of earlier versions showed badges; the new screenshots do not.
 > • Level overview (button top right): "What if your worst games didn't count?" (0/1/2/3). It only shows a number; it changes nothing. It appears once you have 4 or more games.
 > • Three-cushion, one-cushion and balkline have their own list of notes after an inning.
 > • On the website (not in this app) iPhone visitors are pointed to this App Store app.
@@ -770,7 +771,7 @@ Versie 1.3 build 5 (bij elke versie bijwerken):
 > HOW TO TEST (no login needed):
 > 1. Welcome (two screens): choose language and text size, then the discipline.
 > 2. Play tab: choose "Match" or "Practice" and the table, tap "Start game", set points with + and tap "Record". Repeat for a few innings, then "Finish" → "Save". For a match you can optionally enter the opponent's score and your own target.
->    New installs start in simple mode (Record saves the inning at once; "+ note" adds notes). Simple mode is an ordinary setting: Info → Display.
+>    "Record" saves the inning at once; "+ note" lets you tick why the run ended and what went well (optional).
 > 3. Record four or more games, preferably on two table sizes.
 >
 > FEATURES THAT NEED RECORDED GAMES (empty before that, by design):
@@ -779,7 +780,7 @@ Versie 1.3 build 5 (bij elke versie bijwerken):
 > • Dash → Insight, Trend, Calendar: need several games.
 > • Log: list of games; tap a game for details.
 >
-> SETTINGS (Info tab): language, text size, simple mode, four-ball show/hide, export/import backup. iCloud Drive backup is automatic when iCloud Drive is on.
+> SETTINGS (Info tab): language, text size, four-ball show/hide, export/import backup. iCloud Drive backup is automatic when iCloud Drive is on.
 >
 > The language can be changed under Info → Display → Language.
 

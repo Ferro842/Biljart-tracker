@@ -371,7 +371,7 @@ function InfoTab({ data, alleP, huidigeDiscipline, niveau, resetAlles, setSpelel
       " ",
       x.naam
     );
-  })), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 14, color: WIT, marginBottom: 6 } }, t("Tekstgrootte")), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 6, marginBottom: 12 } }, TEKSTGROOTTES.map(function(x) {
+  })), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 14, color: WIT, marginBottom: 6 } }, t("Tekstgrootte")), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 6, marginBottom: extrasAan() ? 12 : 0 } }, TEKSTGROOTTES.map(function(x) {
     const actief = (data.tekstgrootte || "normaal") === x[0];
     return /* @__PURE__ */ React.createElement(
       "button",
@@ -384,7 +384,7 @@ function InfoTab({ data, alleP, huidigeDiscipline, niveau, resetAlles, setSpelel
       },
       t(x[1])
     );
-  })), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 14, color: WIT, marginBottom: 4 } }, t("Eenvoudige modus")), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13, color: WITD, marginBottom: 8, lineHeight: 1.5 } }, extrasAan() ? t("Alleen het belangrijkste: per beurt je caramboles invullen en Noteer, zonder de stap met opmerkingen. Wil je bij een beurt toch iets aanvinken, tik dan + opmerking. In Dash alleen het belangrijkste. Badges en punten zet je hieronder los aan of uit.") : t("Alleen het belangrijkste: per beurt je caramboles invullen en Noteer, zonder de stap met opmerkingen. Wil je bij een beurt toch iets aanvinken, tik dan + opmerking. In Dash alleen het belangrijkste.")), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 6 } }, [[true, t("Aan")], [false, t("Uit")]].map(function(x) {
+  })), extrasAan() && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 14, color: WIT, marginBottom: 4 } }, t("Eenvoudige modus")), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13, color: WITD, marginBottom: 8, lineHeight: 1.5 } }, extrasAan() ? t("Alleen het belangrijkste: per beurt je caramboles invullen en Noteer, zonder de stap met opmerkingen. Wil je bij een beurt toch iets aanvinken, tik dan + opmerking. In Dash alleen het belangrijkste. Badges en punten zet je hieronder los aan of uit.") : t("Alleen het belangrijkste: per beurt je caramboles invullen en Noteer, zonder de stap met opmerkingen. Wil je bij een beurt toch iets aanvinken, tik dan + opmerking. In Dash alleen het belangrijkste.")), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 6 } }, [[true, t("Aan")], [false, t("Uit")]].map(function(x) {
     const actief = eenvoudig === x[0];
     return /* @__PURE__ */ React.createElement(
       "button",
@@ -397,7 +397,7 @@ function InfoTab({ data, alleP, huidigeDiscipline, niveau, resetAlles, setSpelel
       },
       x[1]
     );
-  }))), extrasAan() && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { style: { background: KBG, border: "1px solid " + KBDR, borderRadius: 10, padding: "12px 14px", marginBottom: 12 } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13, textTransform: "uppercase", letterSpacing: 2, color: GOUD, marginBottom: 6 } }, t("Animaties en vieringen")), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13, color: WITD, marginBottom: 10, lineHeight: 1.5 } }, t("Optellende cijfers, groeiende balken en een korte viering bij een topserie, record, hogere klasse of gehaald doel.")), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 6 } }, [[true, "✨ " + t("Aan")], [false, t("Uit")]].map(function(x) {
+  })))), extrasAan() && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { style: { background: KBG, border: "1px solid " + KBDR, borderRadius: 10, padding: "12px 14px", marginBottom: 12 } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13, textTransform: "uppercase", letterSpacing: 2, color: GOUD, marginBottom: 6 } }, t("Animaties en vieringen")), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13, color: WITD, marginBottom: 10, lineHeight: 1.5 } }, t("Optellende cijfers, groeiende balken en een korte viering bij een topserie, record, hogere klasse of gehaald doel.")), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 6 } }, [[true, "✨ " + t("Aan")], [false, t("Uit")]].map(function(x) {
     const actief = data.animaties !== false === x[0];
     return /* @__PURE__ */ React.createElement(
       "button",

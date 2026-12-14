@@ -128,6 +128,12 @@ Top-level `const`/`let` moeten over alle bestanden uniek zijn (anders een fout b
   `test/eenvoud.js` dat de echte gebruikersweergave controleert. Alles hierboven en hieronder over spelelement, badges,
   punten en vieringen beschrijft dus uitgezette code. Niet weer zichtbaar maken zonder overleg (Apple 5.6: geen
   verborgen functies; er is geen instelling, taal of regio die het aanzet).
+- **Eenvoudige modus als keuze eruit (versie 2026-12-14.7, wens eigenaar):** iedereen speelt "eenvoudig" (Noteer slaat de
+  beurt direct op, "+ opmerking" ernaast voor de opmerkingen-stap) en Dash en Inzicht tonen altijd alles. In app.jsx:
+  `eenvoudig` (Dash, Inzicht, uitleg) is voor gebruikers altijd false, `spelEenvoudig` (invoerscherm) altijd true; de keuze
+  in Info → Weergave en de eenmalige weergave-melding op Spelen bestaan alleen nog onder `extrasAan()` (tests).
+  `data.eenvoudig` blijft in de data staan maar doet niets meer. Wat elders in dit bestand over de eenvoudige modus staat,
+  beschrijft dus de oude keuze.
 - Seizoenen: `data.seizoenen` [{id,naam,startDatum,eindDatum}]. "Seizoen afsluiten" (Stats) vraagt de begindatum van
   het nieuwe seizoen (standaard nu; eerder kan, bijv. om een grens te herstellen). "Laatste seizoensgrens ongedaan
   maken" staat in het archiefvenster (niet direct onder de knoppen: was per ongeluk aan te tikken).

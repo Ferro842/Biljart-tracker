@@ -202,10 +202,12 @@ function UitlegVenster({eenvoudig,onClose}){
       t("Op papier gespeeld? Tik op 📷 Partij van een wedstrijdbriefje: je eigen AI-chat leest de foto, jij controleert de beurten en slaat op.")
     ]],
     ["✍️",t("Opmerkingen (mag, hoeft niet)"),[
-      t("Na Noteer kun je aanvinken waardoor je serie eindigde en wat er goed ging."),
-      eenvoudig
-        ?t("Je staat in de eenvoudige modus: die stap wordt overgeslagen. Wil je bij een beurt toch iets aanvinken, tik dan op + opmerking in plaats van Noteer.")
-        :t("In de eenvoudige modus wordt die stap overgeslagen; daar tik je + opmerking als je bij een beurt toch iets wilt aanvinken."),
+      ...(extrasAan()?[
+        t("Na Noteer kun je aanvinken waardoor je serie eindigde en wat er goed ging."),
+        eenvoudig
+          ?t("Je staat in de eenvoudige modus: die stap wordt overgeslagen. Wil je bij een beurt toch iets aanvinken, tik dan op + opmerking in plaats van Noteer.")
+          :t("In de eenvoudige modus wordt die stap overgeslagen; daar tik je + opmerking als je bij een beurt toch iets wilt aanvinken.")
+      ]:[t("Noteer slaat je beurt meteen op. Wil je erbij zetten waardoor je serie eindigde of wat er goed ging, tik dan op + opmerking in plaats van Noteer.")]),
       t("Je hoeft niet altijd opmerkingen te zetten. Een partij telt als bijgehouden als ongeveer een kwart van de beurten een opmerking heeft. Alleen die partijen gebruikt Dash → Inzicht voor je technieken; hoe vaker je het doet, hoe meer de app je kan vertellen.")
     ]],
     ["📊",t("Waar vind je wat"),[
@@ -213,7 +215,7 @@ function UitlegVenster({eenvoudig,onClose}){
       t("Stats: je niveau, je seizoenen en al je partijen."),
       t("Dash: Inzicht (wat je data zegt, je hoogste series, je poedels) en grafieken."),
       t("Log: elke partij beurt voor beurt terugkijken."),
-      t("Info: deze uitleg, weergave (grotere letters, eenvoudige modus), instellingen en je back-up.")
+      extrasAan()?t("Info: deze uitleg, weergave (grotere letters, eenvoudige modus), instellingen en je back-up."):t("Info: deze uitleg, weergave (taal en grotere letters), instellingen en je back-up.")
     ]],
     ["🏅",t("Je niveau"),[
       t("Je vorm is het gemiddelde van je laatste 20 partijen (of 10, 30 of alle: tik op je klasse rechtsboven); daarop is je klasse gebaseerd (KNBB-grenzen)."),
@@ -229,7 +231,7 @@ function UitlegVenster({eenvoudig,onClose}){
     ]],
     ["🔎",t("Weergave"),[
       t("Info → Weergave: kies Normaal, Groot of Extra groot voor grotere letters en knoppen."),
-      t("Eenvoudige modus: alleen caramboles en Noteer, en in Dash alleen het belangrijkste."),
+      extrasAan()?t("Eenvoudige modus: alleen caramboles en Noteer, en in Dash alleen het belangrijkste."):null,
       extrasAan()?t("Spelelement (badges en punten) zet je los aan of uit, ook in de eenvoudige modus."):null
     ]],
     (!IS_NATIVE&&!isIPhoneWeb())?["📱",t("Zet de app op je beginscherm"),[

@@ -397,13 +397,14 @@ function InfoTab({data,alleP,huidigeDiscipline,niveau,resetAlles,setSpelelement,
           })}
         </div>
         <div style={{fontSize:14,color:WIT,marginBottom:6}}>{t("Tekstgrootte")}</div>
-        <div style={{display:"flex",gap:6,marginBottom:12}}>
+        <div style={{display:"flex",gap:6,marginBottom:extrasAan()?12:0}}>
           {TEKSTGROOTTES.map(function(x){
             const actief=(data.tekstgrootte||"normaal")===x[0];
             return <button key={x[0]} onClick={function(){setWeergave("tekstgrootte",x[0]);}}
               style={{flex:1,padding:"10px 0",background:actief?"var(--c-2d4a1e)":"none",border:"1px solid "+(actief?GOUD:KBDR),borderRadius:8,color:actief?GOUD:WITD,cursor:"pointer",fontFamily:"inherit",fontSize:12+(x[2]-1)*20}}>{t(x[1])}</button>;
           })}
         </div>
+        {extrasAan()&&<>
         <div style={{fontSize:14,color:WIT,marginBottom:4}}>{t("Eenvoudige modus")}</div>
         <div style={{fontSize:13,color:WITD,marginBottom:8,lineHeight:1.5}}>
           {extrasAan()?t("Alleen het belangrijkste: per beurt je caramboles invullen en Noteer, zonder de stap met opmerkingen. Wil je bij een beurt toch iets aanvinken, tik dan + opmerking. In Dash alleen het belangrijkste. Badges en punten zet je hieronder los aan of uit."):t("Alleen het belangrijkste: per beurt je caramboles invullen en Noteer, zonder de stap met opmerkingen. Wil je bij een beurt toch iets aanvinken, tik dan + opmerking. In Dash alleen het belangrijkste.")}
@@ -415,6 +416,7 @@ function InfoTab({data,alleP,huidigeDiscipline,niveau,resetAlles,setSpelelement,
               style={{flex:1,padding:"10px 0",background:actief?"var(--c-2d4a1e)":"none",border:"1px solid "+(actief?GOUD:KBDR),borderRadius:8,color:actief?GOUD:WITD,cursor:"pointer",fontFamily:"inherit",fontSize:14}}>{x[1]}</button>;
           })}
         </div>
+        </>}
       </div>
 
       {extrasAan()&&<>

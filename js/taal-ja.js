@@ -913,5 +913,7 @@ VERTALING.ja={
   "Wat speel je?":"何をプレーしますか？",
   "Je kunt later altijd wisselen, bovenin de app.":"あとからいつでもアプリ上部で切り替えられます。",
   "Carom Tracker houdt je carambole-partijen bij (Libre, Driebanden, Bandstoten en Kader) met een niveausysteem op basis van de echte KNBB-klassen. Al je data blijft alleen op dit toestel staan.":"Carom Tracker はキャロムビリヤードのゲーム（ストレートレール、スリークッション、ワンクッション、ボークライン）を記録するアプリです。オランダ連盟（KNBB）のクラスに基づくレベルがわかります。データはすべてこの端末にだけ保存されます。",
-  "Alleen het belangrijkste: per beurt je caramboles invullen en Noteer, zonder de stap met opmerkingen. Wil je bij een beurt toch iets aanvinken, tik dan + opmerking. In Dash alleen het belangrijkste.":"大事なものだけ：イニングごとに得点を入れて「記録」を押すだけで、メモのステップはありません。それでもイニングに何か付けたいときは「+ メモ」をタップします。ダッシュも大事なものだけ。"
+  "Alleen het belangrijkste: per beurt je caramboles invullen en Noteer, zonder de stap met opmerkingen. Wil je bij een beurt toch iets aanvinken, tik dan + opmerking. In Dash alleen het belangrijkste.":"大事なものだけ：イニングごとに得点を入れて「記録」を押すだけで、メモのステップはありません。それでもイニングに何か付けたいときは「+ メモ」をタップします。ダッシュも大事なものだけ。",
+  "Noteer slaat je beurt meteen op. Wil je erbij zetten waardoor je serie eindigde of wat er goed ging, tik dan op + opmerking in plaats van Noteer.":"「記録」を押すとイニングがすぐに保存されます。連続得点が止まった理由や良かった点を付けたいときは、「記録」の代わりに「+ メモ」をタップします。",
+  "Info: deze uitleg, weergave (taal en grotere letters), instellingen en je back-up.":"情報：この説明、表示（言語と大きな文字）、設定、バックアップ。"
 };

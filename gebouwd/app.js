@@ -1,5 +1,5 @@
 // Gebouwd uit jsx/app.jsx door bouw-jsx.js; niet zelf aanpassen.
-const APP_VERSIE = "2026-12-14.6";
+const APP_VERSIE = "2026-12-14.7";
 function BiljartTracker() {
   const [data, setData] = useState(null);
   const [tab, setTab] = useState("spelen");
@@ -46,7 +46,8 @@ function BiljartTracker() {
   const tijdsvensterMaanden = null;
   const huidigeDiscplineVoorLading = data && data.huidigeDiscipline || "libre";
   const tafel = vasteTafel(huidigeDiscplineVoorLading) || tafelKeuze;
-  const eenvoudig = !!(data && data.eenvoudig);
+  const eenvoudig = extrasAan() ? !!(data && data.eenvoudig) : false;
+  const spelEenvoudig = extrasAan() ? eenvoudig : true;
   const tekstgrootte = data && data.tekstgrootte || "normaal";
   zetTaal(taalVoorData(data));
   const spelAan = extrasAan() && !(data && data.spelelement === false);
@@ -421,7 +422,7 @@ function BiljartTracker() {
     setData(nd);
     slaOp(nd);
   }
-  const weergaveTip = !!(data && data.onboardingGezien && !data.weergaveTipGezien);
+  const weergaveTip = extrasAan() && !!(data && data.onboardingGezien && !data.weergaveTipGezien);
   function zieWeergaveTip(bekijken) {
     const nd = Object.assign({}, data, { weergaveTipGezien: true });
     setData(nd);
@@ -479,7 +480,7 @@ function BiljartTracker() {
     setData(nd);
     slaOp(nd);
   }
-  const spel = { alleP, andersGemist, andersGoed, beurtNr, car, straf, setStraf, huidigeDiscipline, huidigeRecords, inp, inputRef, lp, niveau, noteer, eenvoudig, sel, setAndersGemist, setAndersGoed, setBeurtNr, setCar, setConfPartij, setFase, setInp, setLp, setNiveauOpen, setSel, setTafel, setUitlegOpen, setBriefjeOpen, soort, setSoort, stL, weergaveTip, zieWeergaveTip, appTip, zieAppTip, backupHerinnering, maakBackupNu, backupLater, tafel, tijdsvensterMaanden, toggle, totCarLp };
+  const spel = { alleP, andersGemist, andersGoed, beurtNr, car, straf, setStraf, huidigeDiscipline, huidigeRecords, inp, inputRef, lp, niveau, noteer, eenvoudig: spelEenvoudig, sel, setAndersGemist, setAndersGoed, setBeurtNr, setCar, setConfPartij, setFase, setInp, setLp, setNiveauOpen, setSel, setTafel, setUitlegOpen, setBriefjeOpen, soort, setSoort, stL, weergaveTip, zieWeergaveTip, appTip, zieAppTip, backupHerinnering, maakBackupNu, backupLater, tafel, tijdsvensterMaanden, toggle, totCarLp };
   const segmentTekst = function(naam) {
     return /* @__PURE__ */ React.createElement("span", { className: "seg-tekst", "data-tekst": naam }, naam);
   };

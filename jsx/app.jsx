@@ -1,5 +1,5 @@
 // Ophogen bij elke wijziging: staat onderaan de Stats-tab, zo zie je op de telefoon welke versie geladen is
-const APP_VERSIE="2026-12-14.6";
+const APP_VERSIE="2026-12-14.7";
 
 function BiljartTracker(){
   const [data,setData]=useState(null);
@@ -45,7 +45,10 @@ function BiljartTracker(){
   const tafel=vasteTafel(huidigeDiscplineVoorLading)||tafelKeuze;
   // Spelelement (badges, punten, slechtste partijen schrappen); standaard aan, uit = data.spelelement false
   // Weergave voor wie het rustiger en groter wil: eenvoudige modus zet ook het spelelement uit
-  const eenvoudig=!!(data&&data.eenvoudig);
+  // Eenvoudige modus is als keuze vervallen (versie 2026-12-14.7): spelen is altijd "eenvoudig" (Noteer slaat direct op,
+  // "+ opmerking" voor wie iets wil aanvinken) en Dash/Inzicht tonen altijd alles. Alleen de tests (extrasAan) kennen de oude keuze nog.
+  const eenvoudig=extrasAan()?!!(data&&data.eenvoudig):false; // Dash, Inzicht, uitleg
+  const spelEenvoudig=extrasAan()?eenvoudig:true;             // invoerscherm
   const tekstgrootte=(data&&data.tekstgrootte)||"normaal";
   // Taal (Info → Weergave, ook het eerste welkomstscherm); vóór het tekenen zetten, want t() leest hem
   zetTaal(taalVoorData(data));
@@ -376,7 +379,7 @@ function BiljartTracker(){
     const nd=Object.assign({},data,{backupLaterTot:new Date(Date.now()+7*86400000).toISOString()});
     setData(nd);slaOp(nd);
   }
-  const weergaveTip=!!(data&&data.onboardingGezien&&!data.weergaveTipGezien);
+  const weergaveTip=extrasAan()&&!!(data&&data.onboardingGezien&&!data.weergaveTipGezien); // ging over de vervallen eenvoudige modus
   function zieWeergaveTip(bekijken){
     const nd=Object.assign({},data,{weergaveTipGezien:true});
     setData(nd);slaOp(nd);
@@ -435,7 +438,7 @@ function BiljartTracker(){
   }
 
   // Alles wat de Spelen-schermen (jsx/spelen.jsx) nodig hebben
-  const spel={alleP,andersGemist,andersGoed,beurtNr,car,straf,setStraf,huidigeDiscipline,huidigeRecords,inp,inputRef,lp,niveau,noteer,eenvoudig,sel,setAndersGemist,setAndersGoed,setBeurtNr,setCar,setConfPartij,setFase,setInp,setLp,setNiveauOpen,setSel,setTafel,setUitlegOpen,setBriefjeOpen,soort,setSoort,stL,weergaveTip,zieWeergaveTip,appTip,zieAppTip,backupHerinnering,maakBackupNu,backupLater,tafel,tijdsvensterMaanden,toggle,totCarLp};
+  const spel={alleP,andersGemist,andersGoed,beurtNr,car,straf,setStraf,huidigeDiscipline,huidigeRecords,inp,inputRef,lp,niveau,noteer,eenvoudig:spelEenvoudig,sel,setAndersGemist,setAndersGoed,setBeurtNr,setCar,setConfPartij,setFase,setInp,setLp,setNiveauOpen,setSel,setTafel,setUitlegOpen,setBriefjeOpen,soort,setSoort,stL,weergaveTip,zieWeergaveTip,appTip,zieAppTip,backupHerinnering,maakBackupNu,backupLater,tafel,tijdsvensterMaanden,toggle,totCarLp};
 
   // Naam in een segment: een onzichtbare vette kopie houdt de breedte vast, zodat er bij wisselen niets verspringt
   const segmentTekst=function(naam){

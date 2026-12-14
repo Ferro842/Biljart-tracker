@@ -461,6 +461,19 @@ function vormOpties(vormVenster){return{venster:vormVenster==="alles"?null:vormV
 function berekenVorm(partijen,schrapt,vormVenster){
   return berekenNiveauInfo(partijen,!schrapt,vormOpties(vormVenster));
 }
+// "Wat als": je vorm als je k slechtste partijen (laagste partijgemiddelde) binnen het venster niet meetellen.
+// Alleen om te kijken (klasse-overzicht); er blijft altijd minstens één partij over. Geeft null zonder partijen.
+function vormZonderSlechtste(partijen,vormVenster,k){
+  const discipline=(partijen&&partijen.length>0)?(partijen[0].discipline||"libre"):"libre";
+  let lijst=(partijen||[]).map(function(p){return stat(p.beurten,discipline);}).filter(Boolean);
+  const venster=vormOpties(vormVenster).venster;
+  if(venster)lijst=lijst.slice(-venster);
+  if(!lijst.length)return null;
+  const weg=Math.max(0,Math.min(k,lijst.length-1));
+  const over=lijst.slice().sort(function(a,b){return parseFloat(a.gemPerBeurt)-parseFloat(b.gemPerBeurt);}).slice(weg);
+  let c=0,b=0;over.forEach(function(s){c+=s.totCar;b+=s.aantalBeurten;});
+  return{gem:b>0?c/b:0,weg:weg};
+}
 // Niveau zoals bovenin de app (klasse, vorm, moyenne, voorspelling), voor een willekeurige set partijen, bijv. één tafel
 function berekenVolledigNiveau(partijen,discipline,schrapt,vormVenster){
   const info=berekenVorm(partijen,schrapt,vormVenster);
@@ -722,7 +735,7 @@ function berekenPoedels(partijen,discipline){
 
 function berekenInzicht(partijen,discipline){
   const d=beurtDrempels(discipline);
-  const gemistLabels=GEMIST.map(function(o){return o.label;}),goedLabels=GOED.map(function(o){return o.label;});
+  const gemistLabels=alleOpmLabels("gemist"),goedLabels=alleOpmLabels("goed");
   const technieken=gemistLabels.filter(function(l){return goedLabels.indexOf(l)!==-1;});
   const beurten=[];
   // Volgorde op de avond: partijen op dezelfde speelavond (na middernacht telt nog als de avond ervoor),

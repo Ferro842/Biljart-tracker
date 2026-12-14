@@ -20,8 +20,9 @@ bestanden.forEach(function(f){
 // Vaste labels die als variabele in t() gaan
 global.document=undefined;
 const c=(new Function(fs.readFileSync(path.join(map,"js/constanten.js"),"utf8")+
-  ";return{GEMIST:GEMIST,GOED:GOED,DISCIPLINES:DISCIPLINES,TAFELS:TAFELS,TEKSTGROOTTES:TEKSTGROOTTES,MIJLPALEN:MIJLPALEN,BRIEFJE_PROMPT:BRIEFJE_PROMPT};"))();
+  ";return{GEMIST:GEMIST,GOED:GOED,OPM_LIJSTEN:OPM_LIJSTEN,DISCIPLINES:DISCIPLINES,TAFELS:TAFELS,TEKSTGROOTTES:TEKSTGROOTTES,MIJLPALEN:MIJLPALEN,BRIEFJE_PROMPT:BRIEFJE_PROMPT};"))();
 c.GEMIST.concat(c.GOED).forEach(function(o){sleutels.add(o.label);});
+Object.keys(c.OPM_LIJSTEN).forEach(function(k){c.OPM_LIJSTEN[k].gemist.concat(c.OPM_LIJSTEN[k].goed).forEach(function(o){sleutels.add(o.label);});}); // opmerkingen per spelsoort
 Object.keys(c.DISCIPLINES).forEach(function(k){const d=c.DISCIPLINES[k];sleutels.add(d.naam);d.niveaus.forEach(function(n){sleutels.add(n.naam);});});
 Object.keys(c.TAFELS).forEach(function(k){sleutels.add(c.TAFELS[k].naam);});
 c.TEKSTGROOTTES.forEach(function(x){sleutels.add(x[1]);});

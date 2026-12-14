@@ -304,7 +304,7 @@ function InvoerScherm({spel}){
 const STAP_KNOPPEN={padding:"10px 14px 12px",display:"flex",gap:8,flexShrink:0,borderTop:"1px solid "+KBDR,background:"var(--c-152015)"};
 
 function GemistScherm({spel}){
-  const {andersGemist,car,noteer,sel,setAndersGemist,setFase,toggle}=spel;
+  const {andersGemist,car,huidigeDiscipline,noteer,sel,setAndersGemist,setFase,toggle}=spel;
   const gs=Array.from(sel).filter(function(k){return k.startsWith("G__");});
   const heeftSelectie=gs.length>0||andersGemist.trim().length>0;
   return(
@@ -318,7 +318,7 @@ function GemistScherm({spel}){
           </div>
           <div style={{fontSize:12,color:WITD,marginTop:2}}>{t("Tik om te selecteren — je kunt er meerdere kiezen")}</div>
         </div>
-        <OpmGrid lijst={GEMIST} prefix="G__" kleur={ROOD} geselecteerd={sel} toggle={toggle} vullen={true}/>
+        <OpmGrid lijst={opmLijst("gemist",huidigeDiscipline)} prefix="G__" kleur={ROOD} geselecteerd={sel} toggle={toggle} vullen={true}/>
         <div style={{padding:"0 12px 8px",flexShrink:0}}>
           <input type="text" value={andersGemist} onChange={function(e){setAndersGemist(e.target.value);}}
             placeholder={t("Anders... (typ zelf iets)")}
@@ -340,7 +340,7 @@ function GemistScherm({spel}){
 
 // Spelen, na een beurt met caramboles: wat er goed ging
 function GoedScherm({spel}){
-  const {andersGoed,noteer,sel,setAndersGoed,setFase,toggle}=spel;
+  const {andersGoed,huidigeDiscipline,noteer,sel,setAndersGoed,setFase,toggle}=spel;
   const gs=Array.from(sel).filter(function(k){return k.startsWith("P__");});
   const heeftSelectie=gs.length>0||andersGoed.trim().length>0;
   return(
@@ -354,7 +354,7 @@ function GoedScherm({spel}){
           </div>
           <div style={{fontSize:12,color:WITD,marginTop:2}}>{t("Tik om te selecteren — je kunt er meerdere kiezen")}</div>
         </div>
-        <OpmGrid lijst={GOED} prefix="P__" kleur={GRNT} geselecteerd={sel} toggle={toggle} vullen={true}/>
+        <OpmGrid lijst={opmLijst("goed",huidigeDiscipline)} prefix="P__" kleur={GRNT} geselecteerd={sel} toggle={toggle} vullen={true}/>
         <div style={{padding:"0 12px 8px",flexShrink:0}}>
           <input type="text" value={andersGoed} onChange={function(e){setAndersGoed(e.target.value);}}
             placeholder={t("Anders... (typ zelf iets)")}

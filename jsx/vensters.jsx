@@ -101,7 +101,7 @@ function WelkomstFlow({stap,setStap,discipline,wisselDiscipline,onKlaar,tekstgro
     },
     {
       titel:t("Welkom bij Carom Tracker"),
-      body:t("Een app om je carambole-partijen bij te houden — met niveaus op basis van de echte KNBB-klassen, en een spelelement dat je motiveert om net dat beetje boven je eigen niveau uit te blijven presteren.")
+      body:t("Een app om je carambole-partijen bij te houden. Je noteert per beurt je caramboles; de app rekent je gemiddelde, je vorm en je klasse uit volgens de echte KNBB-grenzen.")
     },
     {
       titel:t("Kies je discipline"),
@@ -131,7 +131,7 @@ function WelkomstFlow({stap,setStap,discipline,wisselDiscipline,onKlaar,tekstgro
     },
     {
       titel:t("Hoe niveau werkt"),
-      body:t("Je niveau volgt je vorm: het gemiddelde van je laatste partijen (standaard 20; ook 10, 30 of alle, in te stellen bij je klasse rechtsboven), met de officiële KNBB-klassegrenzen. Je moyenne over al je partijen zie je ernaast. Speel je goed, dan verdien je badges — genoeg badge-punten en je slechtste partij telt niet mee voor je vorm (hoogstens 1 op de 10).")
+      body:t("Je niveau volgt je vorm: het gemiddelde van je laatste partijen (standaard 20; ook 10, 30 of alle, in te stellen bij je klasse rechtsboven), met de officiële KNBB-klassegrenzen. Je moyenne over al je partijen zie je ernaast.")
     },
     {
       titel:t("Klaar om te beginnen!"),
@@ -518,10 +518,10 @@ function BriefjeImport({discipline,tafelStandaard,onOpslaan,onClose}){
                   </div>}
                   {open&&<div style={{padding:"2px 0 8px",borderTop:"1px solid rgba(255,255,255,0.06)"}}>
                     <div style={{fontSize:12,color:ROOD,padding:"6px 12px 0"}}>{c.car===0?t("Waardoor was het een poedel?"):t("Waardoor eindigde de serie?")}</div>
-                    <OpmGrid lijst={GEMIST.filter(function(o){return o.label!=="Acquit";})} prefix="G__" kleur={ROOD} geselecteerd={sel} toggle={function(k){wisselOpm(i,k);}}/>
+                    <OpmGrid lijst={opmLijst("gemist",discipline).filter(function(o){return o.label!=="Acquit";})} prefix="G__" kleur={ROOD} geselecteerd={sel} toggle={function(k){wisselOpm(i,k);}}/>
                     {c.car>0&&<>
                       <div style={{fontSize:12,color:GRNT,padding:"2px 12px 0"}}>{t("Wat ging goed?")}</div>
-                      <OpmGrid lijst={GOED.filter(function(o){return o.label!=="Acquit";})} prefix="P__" kleur={GRNT} geselecteerd={sel} toggle={function(k){wisselOpm(i,k);}}/>
+                      <OpmGrid lijst={opmLijst("goed",discipline).filter(function(o){return o.label!=="Acquit";})} prefix="P__" kleur={GRNT} geselecteerd={sel} toggle={function(k){wisselOpm(i,k);}}/>
                     </>}
                     {i===acquitIdx&&<div style={{fontSize:11,color:WITD,padding:"0 12px"}}>🎬 {c.car>0?t("Acquit staat er automatisch bij (goed); wijzigen kan bij Acquit hieronder."):t("Acquit staat er automatisch bij (gemist); wijzigen kan bij Acquit hieronder.")}</div>}
                     <div style={{padding:"6px 12px 0"}}>{knop(t("Klaar"),function(){setOpenBeurt(null);},{width:"100%",padding:"8px",fontSize:14,borderColor:GOUD,color:GOUD})}</div>
@@ -659,6 +659,7 @@ function BadgeCatalogus({discipline,onClose}){
 // Met alleP: tafels kiezen (TafelKeuze); dan klasse, vorm en de lijst voor alleen die tafels. Het doel blijft over alle tafels.
 function NiveauOverzicht({niveau:niveauAlle,discipline,onClose,mijnDoel,openDoel,vormVenster,setVormVenster,schrappen,setSchrappen,alleP,schrapt}){
   const [tafelKeuze,setTafelKeuze]=useState([]);
+  const [watAls,setWatAls]=useState(0); // "wat als": zoveel slechtste partijen niet meetellen (alleen kijken)
   const gespeeld=alleP?gespeeldeTafels(alleP):[];
   const tafelSel=tafelSelectie(gespeeld,tafelKeuze);
   const niveau=useMemo(function(){
@@ -698,6 +699,26 @@ function NiveauOverzicht({niveau:niveauAlle,discipline,onClose,mijnDoel,openDoel
             {schrappen?t("Per {n} verdiende punten valt je slechtste partij weg (hoogstens 1 op de 10).",{n:PUNTEN_PER_DROP}):t("Alle partijen tellen mee; je punten en badges blijven gewoon.")}
           </div>
         </div>}
+        {/* Wat als (alleen als er niets met punten geschrapt wordt): kijken wat je vorm zonder je slechtste partijen zou zijn */}
+        {alleP&&!schrapt&&(function(){
+          const set=tafelSel==="alle"?alleP:alleP.filter(function(x){return tafelSel.indexOf(x.tafel||"230")!==-1;});
+          if(set.length<4)return null;
+          const r=watAls?vormZonderSlechtste(set,vormVenster||20,watAls):null;
+          return <div data-wat-als style={{marginTop:12}}>
+            <div style={{fontSize:13,color:WITD,marginBottom:6}}>{t("Wat als je slechtste partijen niet meetellen?")}</div>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:6}}>
+              {[0,1,2,3].map(function(n){
+                const actief=watAls===n;
+                return <button key={n} onClick={function(){setWatAls(n);}}
+                  style={{padding:"8px 0",background:actief?"var(--c-2d4a1e)":"none",border:"1px solid "+(actief?GOUD:KBDR),borderRadius:8,color:actief?GOUD:WITD,cursor:"pointer",fontFamily:"inherit",fontSize:14}}>{n}</button>;
+              })}
+            </div>
+            {r&&<div data-wat-als-uitkomst style={{marginTop:8,textAlign:"center"}}>
+              <div style={{fontSize:20,fontWeight:"bold",color:GOUD}}>{getalTekst(r.gem,decimalen)} · {bepaalNiveau(r.gem,discipline).huidig.naam}</div>
+              <div style={{fontSize:12,color:WITD,marginTop:2,lineHeight:1.4}}>{r.weg===1?t("zonder je slechtste partij"):t("zonder je {n} slechtste partijen",{n:r.weg})}. {t("Alleen om te kijken: je klasse verandert er niet door.")}</div>
+            </div>}
+          </div>;
+        })()}
         {openDoel&&<div style={{marginTop:12}}>
           {mijnDoel
             ?<DoelRing doel={mijnDoel} vorm={niveauAlle.effectiefGemiddelde} discipline={discipline} onWijzig={openDoel}/>
@@ -794,8 +815,8 @@ function OpmerkingenBewerken({partij,discipline,onOpslaan,onClose}){
           {/* Zelfde raster als tijdens het spelen: vult de ruimte, alles in één keer in beeld */}
           <div style={{flex:1,minHeight:0,display:"flex",flexDirection:"column"}}>
             {stap.soort==="gemist"
-              ?<OpmGrid lijst={GEMIST} prefix="G__" kleur={ROOD} geselecteerd={new Set(b.gemist.map(function(l){return"G__"+l;}))} toggle={function(k){wissel(stap.i,k);}} vullen={true}/>
-              :<OpmGrid lijst={GOED} prefix="P__" kleur={GRNT} geselecteerd={new Set(b.goed.map(function(l){return"P__"+l;}))} toggle={function(k){wissel(stap.i,k);}} vullen={true}/>}
+              ?<OpmGrid lijst={opmLijst("gemist",discipline)} prefix="G__" kleur={ROOD} geselecteerd={new Set(b.gemist.map(function(l){return"G__"+l;}))} toggle={function(k){wissel(stap.i,k);}} vullen={true}/>
+              :<OpmGrid lijst={opmLijst("goed",discipline)} prefix="P__" kleur={GRNT} geselecteerd={new Set(b.goed.map(function(l){return"P__"+l;}))} toggle={function(k){wissel(stap.i,k);}} vullen={true}/>}
           </div>
           <div style={onderbalk}>
             {stap.soort==="gemist"

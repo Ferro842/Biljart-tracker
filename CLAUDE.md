@@ -98,6 +98,17 @@ Top-level `const`/`let` moeten over alle bestanden uniek zijn (anders een fout b
   bij een wedstrijd met "Jouw te maken" (`data-mijn-doel` in `TegenstanderVelden`, `mijnTeMaken()`, veld `mijn`) dat aantal
   als caramboles, anders het aantal gespeelde beurten (`doelVelden()` in app.jsx). Achteraf aan te passen via
   `WedstrijdBewerken` (`wijzigPartijen` neemt `doel`/`doelType` over).
+- Zo eenvoudig mogelijk (wens eigenaar, 14 dec 2026): nieuwe gebruikers beginnen met `spelelement:false` en
+  `animaties:false` (gezet in `sluitOnboarding` als er nog geen partijen en geen eigen keuze zijn); bestaande gebruikers
+  houden hun instelling, alles blijft aan te zetten in Info. Welkomstteksten noemen geen spelelement of badges meer. Je doel
+  (doelring) blijft. "Wat als" in het klasse-overzicht (`data-wat-als`, alleen als er niets met punten geschrapt wordt):
+  0/1/2/3 slechtste partijen niet meetellen → vorm en klasse via `vormZonderSlechtste()` (`js/berekeningen.js`), alleen
+  om te kijken. Nieuwe functies: geen vieringen of spelelementen toevoegen, eenvoud gaat voor.
+- Opmerkingen per spelsoort (14 dec 2026): `OPM_LIJSTEN` in `js/constanten.js` (driebanden, bandstoten, kader; libre en
+  vierbal houden `GEMIST`/`GOED`), opgehaald met `opmLijst("gemist"|"goed",discipline)`; "Anker" alleen bij 47/1, 47/2 en
+  71/2 (`KADER_MET_ANKER`). Inzicht kent alle labels via `alleOpmLabels()`. Oude labels in bestaande partijen blijven staan.
+  Nieuwe labels ook in alle `js/taal-*.js`. De termen zijn door Claude gekozen en nog niet door een driebander of
+  kaderspeler nagekeken.
 - Seizoenen: `data.seizoenen` [{id,naam,startDatum,eindDatum}]. "Seizoen afsluiten" (Stats) vraagt de begindatum van
   het nieuwe seizoen (standaard nu; eerder kan, bijv. om een grens te herstellen). "Laatste seizoensgrens ongedaan
   maken" staat in het archiefvenster (niet direct onder de knoppen: was per ongeluk aan te tikken).

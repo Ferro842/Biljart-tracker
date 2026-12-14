@@ -64,6 +64,33 @@ const GOED=[
   {label:"Los",emoji:"🍃"},
 ];
 
+// Opmerkingen per spelsoort (14 dec 2026). Libre en vierbal gebruiken GEMIST/GOED hierboven; driebanden, bandstoten en
+// kader hebben eigen lijsten met de stoten en fouten van die spelsoort. Opgeslagen labels blijven Nederlands; oude
+// labels in bestaande partijen blijven gewoon staan (ze worden alleen niet meer aangeboden).
+const OPM_LIJSTEN={
+  driebanden:{gemist:[{label:"Rondom",emoji:"🔁"},{label:"Dubbel",emoji:"⏸️"},{label:"Renversé",emoji:"🔃"},{label:"Bricole",emoji:"📐"},{label:"Ticky",emoji:"⚡"},{label:"Trekstoot",emoji:"↩️"},{label:"Doorstoot",emoji:"➡️"},{label:"Tegeneffect",emoji:"↪️"},{label:"Te dik",emoji:"⬛"},{label:"Te dun",emoji:"▫️"},{label:"Te kort",emoji:"⏬"},{label:"Te lang",emoji:"⏫"},{label:"Te zacht",emoji:"🐌"},{label:"Te hard",emoji:"🔨"},{label:"Klos",emoji:"💥"},{label:"Slechte keuze",emoji:"🤔"},{label:"Moeilijk",emoji:"😓"},{label:"Onnodige fout",emoji:"😌"},{label:"Acquit",emoji:"🎬"},{label:"Los",emoji:"🍃"}],
+    goed:[{label:"Rondom",emoji:"🔁"},{label:"Dubbel",emoji:"⏸️"},{label:"Renversé",emoji:"🔃"},{label:"Bricole",emoji:"📐"},{label:"Ticky",emoji:"⚡"},{label:"Trekstoot",emoji:"↩️"},{label:"Doorstoot",emoji:"➡️"},{label:"Tegeneffect",emoji:"↪️"},{label:"Positioneren",emoji:"📍"},{label:"Verdediging",emoji:"🛡️"},{label:"Goed tempo",emoji:"⏱️"},{label:"Acquit",emoji:"🎬"},{label:"Los",emoji:"🍃"}]},
+  bandstoten:{gemist:[{label:"Voorband",emoji:"📐"},{label:"Via band",emoji:"↗️"},{label:"Ticky",emoji:"⚡"},{label:"Dubbel",emoji:"⏸️"},{label:"Trekstoot",emoji:"↩️"},{label:"Doorstoot",emoji:"➡️"},{label:"Dun",emoji:"🪶"},{label:"Te dik",emoji:"⬛"},{label:"Geen band",emoji:"🚫"},{label:"Te zacht",emoji:"🐌"},{label:"Te hard",emoji:"🔨"},{label:"Klos",emoji:"💥"},{label:"Verzamelen",emoji:"🔄"},{label:"Positioneren",emoji:"📍"},{label:"Slechte positie",emoji:"⚠️"},{label:"Slechte keuze",emoji:"🤔"},{label:"Moeilijk",emoji:"😓"},{label:"Onnodige fout",emoji:"😌"},{label:"Acquit",emoji:"🎬"},{label:"Los",emoji:"🍃"}],
+    goed:[{label:"Verzamelen",emoji:"🔄"},{label:"Positioneren",emoji:"📍"},{label:"Compact gehouden",emoji:"🤏"},{label:"Voorband",emoji:"📐"},{label:"Via band",emoji:"↗️"},{label:"Ticky",emoji:"⚡"},{label:"Dubbel",emoji:"⏸️"},{label:"Trekstoot",emoji:"↩️"},{label:"Doorstoot",emoji:"➡️"},{label:"Dun",emoji:"🪶"},{label:"Acquit",emoji:"🎬"},{label:"Los",emoji:"🍃"}]},
+  kader:{gemist:[{label:"Trekstoot",emoji:"↩️"},{label:"Bandstoot",emoji:"💢"},{label:"Doorstoot",emoji:"➡️"},{label:"Snijden",emoji:"✂️"},{label:"Dun",emoji:"🪶"},{label:"Amorti",emoji:"🪃"},{label:"Massé",emoji:"🌀"},{label:"Piqué",emoji:"🎯"},{label:"Uitspelen",emoji:"📤"},{label:"Terughalen",emoji:"📥"},{label:"À cheval",emoji:"🐎"},{label:"Vakfout",emoji:"🚧"},{label:"Anker",emoji:"⚓"},{label:"Verzamelen",emoji:"🔄"},{label:"Positioneren",emoji:"📍"},{label:"Slechte positie",emoji:"⚠️"},{label:"Klos",emoji:"💥"},{label:"Slechte keuze",emoji:"🤔"},{label:"Moeilijk",emoji:"😓"},{label:"Onnodige fout",emoji:"😌"},{label:"Acquit",emoji:"🎬"}],
+    goed:[{label:"Verzamelen",emoji:"🔄"},{label:"Positioneren",emoji:"📍"},{label:"Compact gehouden",emoji:"🤏"},{label:"Uitspelen",emoji:"📤"},{label:"Terughalen",emoji:"📥"},{label:"À cheval",emoji:"🐎"},{label:"Anker",emoji:"⚓"},{label:"Trekstoot",emoji:"↩️"},{label:"Direct",emoji:"➤"},{label:"Bandstoot",emoji:"💢"},{label:"Snijden",emoji:"✂️"},{label:"Dun",emoji:"🪶"},{label:"Amorti",emoji:"🪃"},{label:"Massé",emoji:"🌀"},{label:"Piqué",emoji:"🎯"},{label:"Doorstoot",emoji:"➡️"},{label:"Acquit",emoji:"🎬"}]}
+};
+const KADER_MET_ANKER=["kader47","kader471","kader71"]; // ankers horen bij het grote biljart
+// Lijst voor het invoeren: soort = "gemist" of "goed"
+function opmLijst(soort,discipline){
+  const groep=(DISCIPLINES[discipline]||{}).groep==="kader"?"kader":discipline;
+  const eigen=OPM_LIJSTEN[groep];
+  let lijst=eigen?eigen[soort]:(soort==="gemist"?GEMIST:GOED);
+  if(groep==="kader"&&KADER_MET_ANKER.indexOf(discipline)===-1)lijst=lijst.filter(function(o){return o.label!=="Anker";});
+  return lijst;
+}
+// Alle bekende labels van één soort, over alle spelsoorten (voor Inzicht: wat is een techniek, wat is zelf getypt)
+function alleOpmLabels(soort){
+  const uit=(soort==="gemist"?GEMIST:GOED).map(function(o){return o.label;});
+  Object.keys(OPM_LIJSTEN).forEach(function(k){OPM_LIJSTEN[k][soort].forEach(function(o){if(uit.indexOf(o.label)===-1)uit.push(o.label);});});
+  return uit;
+}
+
 const SK="biljart-tracker-v2";
 // Openbare adressen van de app, o.a. voor "Deel deze app" vanuit de iOS-app (App Store sinds 21 okt 2026).
 // Eenmalige aanvulling (14 okt 2026): in partijen op de 2,30 tot deze datum begon iedereen met de acquit,

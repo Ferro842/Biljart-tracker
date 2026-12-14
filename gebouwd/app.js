@@ -1,5 +1,5 @@
 // Gebouwd uit jsx/app.jsx door bouw-jsx.js; niet zelf aanpassen.
-const APP_VERSIE = "2026-12-14.1";
+const APP_VERSIE = "2026-12-14.3";
 function BiljartTracker() {
   const [data, setData] = useState(null);
   const [tab, setTab] = useState("spelen");
@@ -444,7 +444,8 @@ function BiljartTracker() {
     setDoelOpen(false);
   }
   function sluitOnboarding() {
-    const nd = Object.assign({}, data, { onboardingGezien: true, weergaveTipGezien: true, appTipGezien: true });
+    const rustig = (data.partijen || []).length === 0 ? { spelelement: data.spelelement === void 0 ? false : data.spelelement, animaties: data.animaties === void 0 ? false : data.animaties } : null;
+    const nd = Object.assign({}, data, { onboardingGezien: true, weergaveTipGezien: true, appTipGezien: true }, rustig);
     setData(nd);
     slaOp(nd);
   }

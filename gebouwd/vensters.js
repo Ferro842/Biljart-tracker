@@ -30,7 +30,7 @@ function WelkomstFlow({ stap, setStap, discipline, wisselDiscipline, onKlaar, te
     },
     {
       titel: t("Welkom bij Carom Tracker"),
-      body: t("Een app om je carambole-partijen bij te houden — met niveaus op basis van de echte KNBB-klassen, en een spelelement dat je motiveert om net dat beetje boven je eigen niveau uit te blijven presteren.")
+      body: t("Een app om je carambole-partijen bij te houden. Je noteert per beurt je caramboles; de app rekent je gemiddelde, je vorm en je klasse uit volgens de echte KNBB-grenzen.")
     },
     {
       titel: t("Kies je discipline"),
@@ -60,7 +60,7 @@ function WelkomstFlow({ stap, setStap, discipline, wisselDiscipline, onKlaar, te
     },
     {
       titel: t("Hoe niveau werkt"),
-      body: t("Je niveau volgt je vorm: het gemiddelde van je laatste partijen (standaard 20; ook 10, 30 of alle, in te stellen bij je klasse rechtsboven), met de officiële KNBB-klassegrenzen. Je moyenne over al je partijen zie je ernaast. Speel je goed, dan verdien je badges — genoeg badge-punten en je slechtste partij telt niet mee voor je vorm (hoogstens 1 op de 10).")
+      body: t("Je niveau volgt je vorm: het gemiddelde van je laatste partijen (standaard 20; ook 10, 30 of alle, in te stellen bij je klasse rechtsboven), met de officiële KNBB-klassegrenzen. Je moyenne over al je partijen zie je ernaast.")
     },
     {
       titel: t("Klaar om te beginnen!"),
@@ -462,11 +462,11 @@ function BriefjeImport({ discipline, tafelStandaard, onOpslaan, onClose }) {
       zetCar(i, c.verwacht);
     }, style: { fontSize: 12, padding: "4px 6px", borderRadius: 6, border: "1px solid " + GOUDL, background: "none", color: GOUDL, cursor: "pointer", fontFamily: "inherit", whiteSpace: "nowrap" } }, "→ ", c.verwacht))), opm > 0 && !open && /* @__PURE__ */ React.createElement("div", { onClick: function() {
       setOpenBeurt(i);
-    }, style: { padding: "0 8px 6px 52px", fontSize: 11, lineHeight: 1.4, cursor: "pointer" } }, b.goed.length > 0 && /* @__PURE__ */ React.createElement("span", { style: { color: GRNT } }, "✓ ", b.goed.join(", "), " "), b.gemist.length > 0 && /* @__PURE__ */ React.createElement("span", { style: { color: ROOD } }, "✗ ", b.gemist.join(", "))), open && /* @__PURE__ */ React.createElement("div", { style: { padding: "2px 0 8px", borderTop: "1px solid rgba(255,255,255,0.06)" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12, color: ROOD, padding: "6px 12px 0" } }, c.car === 0 ? t("Waardoor was het een poedel?") : t("Waardoor eindigde de serie?")), /* @__PURE__ */ React.createElement(OpmGrid, { lijst: GEMIST.filter(function(o) {
+    }, style: { padding: "0 8px 6px 52px", fontSize: 11, lineHeight: 1.4, cursor: "pointer" } }, b.goed.length > 0 && /* @__PURE__ */ React.createElement("span", { style: { color: GRNT } }, "✓ ", b.goed.join(", "), " "), b.gemist.length > 0 && /* @__PURE__ */ React.createElement("span", { style: { color: ROOD } }, "✗ ", b.gemist.join(", "))), open && /* @__PURE__ */ React.createElement("div", { style: { padding: "2px 0 8px", borderTop: "1px solid rgba(255,255,255,0.06)" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12, color: ROOD, padding: "6px 12px 0" } }, c.car === 0 ? t("Waardoor was het een poedel?") : t("Waardoor eindigde de serie?")), /* @__PURE__ */ React.createElement(OpmGrid, { lijst: opmLijst("gemist", discipline).filter(function(o) {
       return o.label !== "Acquit";
     }), prefix: "G__", kleur: ROOD, geselecteerd: sel, toggle: function(k) {
       wisselOpm(i, k);
-    } }), c.car > 0 && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12, color: GRNT, padding: "2px 12px 0" } }, t("Wat ging goed?")), /* @__PURE__ */ React.createElement(OpmGrid, { lijst: GOED.filter(function(o) {
+    } }), c.car > 0 && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12, color: GRNT, padding: "2px 12px 0" } }, t("Wat ging goed?")), /* @__PURE__ */ React.createElement(OpmGrid, { lijst: opmLijst("goed", discipline).filter(function(o) {
       return o.label !== "Acquit";
     }), prefix: "P__", kleur: GRNT, geselecteerd: sel, toggle: function(k) {
       wisselOpm(i, k);
@@ -561,6 +561,7 @@ function BadgeCatalogus({ discipline, onClose }) {
 }
 function NiveauOverzicht({ niveau: niveauAlle, discipline, onClose, mijnDoel, openDoel, vormVenster, setVormVenster, schrappen, setSchrappen, alleP, schrapt }) {
   const [tafelKeuze, setTafelKeuze] = useState([]);
+  const [watAls, setWatAls] = useState(0);
   const gespeeld = alleP ? gespeeldeTafels(alleP) : [];
   const tafelSel = tafelSelectie(gespeeld, tafelKeuze);
   const niveau = useMemo(function() {
@@ -599,7 +600,27 @@ function NiveauOverzicht({ niveau: niveauAlle, discipline, onClose, mijnDoel, op
       },
       x[1]
     );
-  })), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12, color: WITD, marginTop: 4, lineHeight: 1.4 } }, schrappen ? t("Per {n} verdiende punten valt je slechtste partij weg (hoogstens 1 op de 10).", { n: PUNTEN_PER_DROP }) : t("Alle partijen tellen mee; je punten en badges blijven gewoon."))), openDoel && /* @__PURE__ */ React.createElement("div", { style: { marginTop: 12 } }, mijnDoel ? /* @__PURE__ */ React.createElement(DoelRing, { doel: mijnDoel, vorm: niveauAlle.effectiefGemiddelde, discipline, onWijzig: openDoel }) : /* @__PURE__ */ React.createElement("button", { onClick: openDoel, style: { width: "100%", padding: "11px 12px", background: "none", border: "1px dashed " + GOUD, borderRadius: 12, color: GOUD, cursor: "pointer", fontFamily: "inherit", fontSize: 14 } }, "🎯 ", t("Stel een doel"))), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13, fontWeight: "bold", color: GOUD, marginTop: 16, marginBottom: 8, textAlign: "center", textTransform: "uppercase", letterSpacing: 1 } }, t("Alle niveaus"), " — ", (DISCIPLINES[discipline] || DISCIPLINES.libre).naam), discipline === "vierbal" && /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12, color: WITD, textAlign: "center", lineHeight: 1.45, marginBottom: 8 } }, t("Koreaanse handicap: met handicap 150 maak je 15 caramboles (1 carambole = 10 punten). De grenzen zijn een schatting: handicap ÷ 200 als gemiddelde per beurt.")), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 8 } }, niveaus.map(function(n, i) {
+  })), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12, color: WITD, marginTop: 4, lineHeight: 1.4 } }, schrappen ? t("Per {n} verdiende punten valt je slechtste partij weg (hoogstens 1 op de 10).", { n: PUNTEN_PER_DROP }) : t("Alle partijen tellen mee; je punten en badges blijven gewoon."))), alleP && !schrapt && (function() {
+    const set = tafelSel === "alle" ? alleP : alleP.filter(function(x) {
+      return tafelSel.indexOf(x.tafel || "230") !== -1;
+    });
+    if (set.length < 4) return null;
+    const r = watAls ? vormZonderSlechtste(set, vormVenster || 20, watAls) : null;
+    return /* @__PURE__ */ React.createElement("div", { "data-wat-als": true, style: { marginTop: 12 } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13, color: WITD, marginBottom: 6 } }, t("Wat als je slechtste partijen niet meetellen?")), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 6 } }, [0, 1, 2, 3].map(function(n) {
+      const actief = watAls === n;
+      return /* @__PURE__ */ React.createElement(
+        "button",
+        {
+          key: n,
+          onClick: function() {
+            setWatAls(n);
+          },
+          style: { padding: "8px 0", background: actief ? "var(--c-2d4a1e)" : "none", border: "1px solid " + (actief ? GOUD : KBDR), borderRadius: 8, color: actief ? GOUD : WITD, cursor: "pointer", fontFamily: "inherit", fontSize: 14 }
+        },
+        n
+      );
+    })), r && /* @__PURE__ */ React.createElement("div", { "data-wat-als-uitkomst": true, style: { marginTop: 8, textAlign: "center" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 20, fontWeight: "bold", color: GOUD } }, getalTekst(r.gem, decimalen), " · ", bepaalNiveau(r.gem, discipline).huidig.naam), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12, color: WITD, marginTop: 2, lineHeight: 1.4 } }, r.weg === 1 ? t("zonder je slechtste partij") : t("zonder je {n} slechtste partijen", { n: r.weg }), ". ", t("Alleen om te kijken: je klasse verandert er niet door."))));
+  })(), openDoel && /* @__PURE__ */ React.createElement("div", { style: { marginTop: 12 } }, mijnDoel ? /* @__PURE__ */ React.createElement(DoelRing, { doel: mijnDoel, vorm: niveauAlle.effectiefGemiddelde, discipline, onWijzig: openDoel }) : /* @__PURE__ */ React.createElement("button", { onClick: openDoel, style: { width: "100%", padding: "11px 12px", background: "none", border: "1px dashed " + GOUD, borderRadius: 12, color: GOUD, cursor: "pointer", fontFamily: "inherit", fontSize: 14 } }, "🎯 ", t("Stel een doel"))), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13, fontWeight: "bold", color: GOUD, marginTop: 16, marginBottom: 8, textAlign: "center", textTransform: "uppercase", letterSpacing: 1 } }, t("Alle niveaus"), " — ", (DISCIPLINES[discipline] || DISCIPLINES.libre).naam), discipline === "vierbal" && /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12, color: WITD, textAlign: "center", lineHeight: 1.45, marginBottom: 8 } }, t("Koreaanse handicap: met handicap 150 maak je 15 caramboles (1 carambole = 10 punten). De grenzen zijn een schatting: handicap ÷ 200 als gemiddelde per beurt.")), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 8 } }, niveaus.map(function(n, i) {
     const bereikt = i < niveau.index;
     const isHuidig = i === niveau.index;
     const toekomstig = i > niveau.index;
@@ -671,11 +692,11 @@ function OpmerkingenBewerken({ partij, discipline, onOpslaan, onClose }) {
   })), /* @__PURE__ */ React.createElement("div", { style: onderbalk }, /* @__PURE__ */ React.createElement("button", { onClick: function() {
     if (gewijzigd) onOpslaan(partij.id, beurten);
     onClose();
-  }, style: knopStijl(true) }, gewijzigd ? t("Opslaan") : t("Sluiten")), gewijzigd && /* @__PURE__ */ React.createElement("button", { onClick: onClose, style: knopStijl(false) }, t("Annuleer")))), stap && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { style: { padding: "12px 14px 8px", borderBottom: "1px solid " + KBDR, flexShrink: 0 } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12, color: WITD } }, t("Beurt {n}", { n: stap.i + 1 }), " · ", b.caramboles, " ", b.caramboles === 1 ? t("carambole") : t("caramboles")), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 18, fontWeight: "bold", color: stap.soort === "gemist" ? ROOD : GRNT } }, stap.soort === "gemist" ? b.caramboles === 0 ? t("Waardoor was het een poedel?") : t("Waardoor eindigde de serie?") : t("Wat ging goed?"))), /* @__PURE__ */ React.createElement("div", { style: { flex: 1, minHeight: 0, display: "flex", flexDirection: "column" } }, stap.soort === "gemist" ? /* @__PURE__ */ React.createElement(OpmGrid, { lijst: GEMIST, prefix: "G__", kleur: ROOD, geselecteerd: new Set(b.gemist.map(function(l) {
+  }, style: knopStijl(true) }, gewijzigd ? t("Opslaan") : t("Sluiten")), gewijzigd && /* @__PURE__ */ React.createElement("button", { onClick: onClose, style: knopStijl(false) }, t("Annuleer")))), stap && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { style: { padding: "12px 14px 8px", borderBottom: "1px solid " + KBDR, flexShrink: 0 } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12, color: WITD } }, t("Beurt {n}", { n: stap.i + 1 }), " · ", b.caramboles, " ", b.caramboles === 1 ? t("carambole") : t("caramboles")), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 18, fontWeight: "bold", color: stap.soort === "gemist" ? ROOD : GRNT } }, stap.soort === "gemist" ? b.caramboles === 0 ? t("Waardoor was het een poedel?") : t("Waardoor eindigde de serie?") : t("Wat ging goed?"))), /* @__PURE__ */ React.createElement("div", { style: { flex: 1, minHeight: 0, display: "flex", flexDirection: "column" } }, stap.soort === "gemist" ? /* @__PURE__ */ React.createElement(OpmGrid, { lijst: opmLijst("gemist", discipline), prefix: "G__", kleur: ROOD, geselecteerd: new Set(b.gemist.map(function(l) {
     return "G__" + l;
   })), toggle: function(k) {
     wissel(stap.i, k);
-  }, vullen: true }) : /* @__PURE__ */ React.createElement(OpmGrid, { lijst: GOED, prefix: "P__", kleur: GRNT, geselecteerd: new Set(b.goed.map(function(l) {
+  }, vullen: true }) : /* @__PURE__ */ React.createElement(OpmGrid, { lijst: opmLijst("goed", discipline), prefix: "P__", kleur: GRNT, geselecteerd: new Set(b.goed.map(function(l) {
     return "P__" + l;
   })), toggle: function(k) {
     wissel(stap.i, k);

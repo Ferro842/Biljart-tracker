@@ -908,5 +908,8 @@ VERTALING.ja={
   "Terughalen":"戻し",
   "À cheval":"ア・シュバル",
   "Vakfout":"枠内ファウル",
-  "Anker":"アンカー"
+  "Anker":"アンカー",
+  "Noteer per beurt je caramboles. De app rekent je gemiddelde en je klasse uit.":"イニングごとに得点を記録します。アプリがアベレージとクラスを計算します。",
+  "Wat speel je?":"何をプレーしますか？",
+  "Je kunt later altijd wisselen, bovenin de app.":"あとからいつでもアプリ上部で切り替えられます。"
 };

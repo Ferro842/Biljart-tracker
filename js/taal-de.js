@@ -895,5 +895,8 @@ VERTALING.de={
   "Terughalen":"Zurückholen",
   "À cheval":"À cheval",
   "Vakfout":"Feldfehler",
-  "Anker":"Anker"
+  "Anker":"Anker",
+  "Noteer per beurt je caramboles. De app rekent je gemiddelde en je klasse uit.":"Trage pro Aufnahme deine Punkte ein. Die App berechnet deinen Durchschnitt und deine Klasse.",
+  "Wat speel je?":"Was spielst du?",
+  "Je kunt later altijd wisselen, bovenin de app.":"Du kannst später jederzeit wechseln, oben in der App."
 };

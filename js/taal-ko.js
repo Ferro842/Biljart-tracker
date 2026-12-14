@@ -900,5 +900,8 @@ VERTALING.ko={
   "Terughalen":"다시 모으기",
   "À cheval":"아 슈발",
   "Vakfout":"칸 반칙",
-  "Anker":"앵커"
+  "Anker":"앵커",
+  "Noteer per beurt je caramboles. De app rekent je gemiddelde en je klasse uit.":"이닝마다 득점을 기록하세요. 앱이 에버리지와 등급을 계산해 드려요.",
+  "Wat speel je?":"어떤 종목을 치세요?",
+  "Je kunt later altijd wisselen, bovenin de app.":"나중에 앱 상단에서 언제든 바꿀 수 있어요."
 };

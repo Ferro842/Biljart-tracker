@@ -900,5 +900,8 @@ VERTALING.es={
   "Terughalen":"Recuperar",
   "À cheval":"À cheval",
   "Vakfout":"Falta de cuadro",
-  "Anker":"Ancla"
+  "Anker":"Ancla",
+  "Noteer per beurt je caramboles. De app rekent je gemiddelde en je klasse uit.":"Anota tus carambolas en cada entrada. La app calcula tu promedio y tu categoría.",
+  "Wat speel je?":"¿Qué juegas?",
+  "Je kunt later altijd wisselen, bovenin de app.":"Puedes cambiar más tarde cuando quieras, en la parte superior de la app."
 };

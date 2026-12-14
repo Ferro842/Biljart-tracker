@@ -900,5 +900,8 @@ VERTALING.en={
   "Terughalen":"Bring back",
   "À cheval":"À cheval",
   "Vakfout":"Balk foul",
-  "Anker":"Anchor"
+  "Anker":"Anchor",
+  "Noteer per beurt je caramboles. De app rekent je gemiddelde en je klasse uit.":"Record your points each inning. The app works out your average and your class.",
+  "Wat speel je?":"What do you play?",
+  "Je kunt later altijd wisselen, bovenin de app.":"You can always switch later, at the top of the app."
 };

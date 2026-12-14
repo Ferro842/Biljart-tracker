@@ -899,5 +899,8 @@ VERTALING.tr={
   "Terughalen":"Geri toplama",
   "À cheval":"À cheval",
   "Vakfout":"Kadr hatası",
-  "Anker":"Çapa"
+  "Anker":"Çapa",
+  "Noteer per beurt je caramboles. De app rekent je gemiddelde en je klasse uit.":"Her istakada sayını kaydet. Uygulama ortalamanı ve sınıfını hesaplar.",
+  "Wat speel je?":"Ne oynuyorsun?",
+  "Je kunt later altijd wisselen, bovenin de app.":"Daha sonra uygulamanın üst kısmından istediğin zaman değiştirebilirsin."
 };

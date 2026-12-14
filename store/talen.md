@@ -64,6 +64,16 @@ controleert ze.
 > PRIVACY
 > No account, no ads, no tracking. Your data stays with you: on your phone, with an automatic backup copy in your own iCloud Drive (if it's switched on).
 
+**Wat is er nieuw (versie 1.3, max. 4000)**
+
+> New in this version:
+> • Simpler start: a shorter welcome, choose the table and tap Start game; no target needed up front
+> • Calmer: badges, points and celebrations are off for new users (turn them on under Info)
+> • What if: see your form without your 1, 2 or 3 worst games
+> • Dedicated notes for three-cushion, one-cushion and balkline
+> • For a match you can enter your own target
+> • Minor improvements
+
 **Wat is er nieuw (versie 1.2, max. 4000)**
 
 > What's new:
@@ -134,6 +144,16 @@ carom,billiards,straight rail,three-cushion,balkline,average,run,score,cue,innin
 >
 > CONFIDENTIALITÉ
 > Pas de compte, pas de publicité, pas de suivi. Tes données restent chez toi : sur ton téléphone, avec une copie de sauvegarde automatique dans ton propre iCloud Drive (s'il est activé).
+
+**Wat is er nieuw (versie 1.3, max. 4000)**
+
+> Nouveautés de cette version :
+> • Démarrage plus simple : un accueil plus court, choisis le billard et touche Commencer la partie ; plus besoin d'objectif au départ
+> • Plus calme : badges, points et célébrations sont désactivés pour les nouveaux utilisateurs (à activer dans Info)
+> • Et si : vois ta forme sans tes 1, 2 ou 3 moins bonnes parties
+> • Remarques propres au trois bandes, à la bande et au cadre
+> • Pour un match, tu peux saisir tes propres points à faire
+> • Petites améliorations
 
 **Wat is er nieuw (versie 1.2, max. 4000)**
 
@@ -206,6 +226,16 @@ carambole,billard,libre,trois bandes,une bande,cadre,moyenne,série,reprise,scor
 > DATENSCHUTZ
 > Kein Konto, keine Werbung, kein Tracking. Deine Daten bleiben bei dir: auf deinem Handy, mit einer automatischen Sicherungskopie in deinem eigenen iCloud Drive (wenn es eingeschaltet ist).
 
+**Wat is er nieuw (versie 1.3, max. 4000)**
+
+> Neu in dieser Version:
+> • Einfacher starten: kürzere Begrüßung, Tisch wählen und auf Partie starten tippen; ein Ziel vorab ist nicht mehr nötig
+> • Ruhiger: Abzeichen, Punkte und Feiern sind für neue Nutzer aus (einschaltbar unter Info)
+> • Was wäre wenn: Sieh deine Form ohne deine 1, 2 oder 3 schlechtesten Partien
+> • Eigene Anmerkungen für Dreiband, Einband und Cadre
+> • Bei einem Wettkampf kannst du deine eigene Distanz eintragen
+> • Kleine Verbesserungen
+
 **Wat is er nieuw (versie 1.2, max. 4000)**
 
 > Neu in dieser Version:
@@ -277,6 +307,16 @@ Karambol,Billard,Dreiband,Freie Partie,Einband,Cadre,Durchschnitt,Serie,Aufnahme
 > PRIVACIDAD
 > Sin cuenta, sin anuncios, sin seguimiento. Tus datos se quedan contigo: en tu teléfono, con una copia de seguridad automática en tu propio iCloud Drive (si está activado).
 
+**Wat is er nieuw (versie 1.3, max. 4000)**
+
+> Novedades de esta versión:
+> • Empezar es más sencillo: bienvenida más corta, elige la mesa y toca Empezar partida; ya no hace falta un objetivo previo
+> • Más tranquilo: insignias, puntos y celebraciones están desactivados para usuarios nuevos (se activan en Info)
+> • Y si: mira tu forma sin tus 1, 2 o 3 peores partidas
+> • Notas propias para tres bandas, una banda y cuadro
+> • En un partido puedes anotar tu propia distancia
+> • Pequeñas mejoras
+
 **Wat is er nieuw (versie 1.2, max. 4000)**
 
 > Novedades:
@@ -347,6 +387,16 @@ carambola,billar,tres bandas,libre,cuadro,una banda,promedio,serie,entrada,parti
 >
 > GİZLİLİK
 > Hesap yok, reklam yok, takip yok. Verilerin sende kalır: telefonunda, ayrıca kendi iCloud Drive'ında otomatik bir yedek kopyayla (açıksa).
+
+**Wat is er nieuw (versie 1.3, max. 4000)**
+
+> Bu sürümdeki yenilikler:
+> • Daha kolay başlangıç: daha kısa karşılama, masayı seç ve Maça başla'ya dokun; önceden hedef gerekmiyor
+> • Daha sade: rozetler, puanlar ve kutlamalar yeni kullanıcılar için kapalı (Bilgi'den açılabilir)
+> • Ya olsaydı: en kötü 1, 2 veya 3 maçın olmadan formunu gör
+> • Üç bant, tek bant ve kadr için özel notlar
+> • Bir maçta kendi hedef sayını girebilirsin
+> • Küçük iyileştirmeler
 
 **Wat is er nieuw (versie 1.2, max. 4000)**
 
@@ -421,6 +471,16 @@ karambol,bilardo,üç bant,serbest,kadr,tek bant,ortalama,seri,istaka,maç,istek
 > 개인정보
 > 계정 없음, 광고 없음, 추적 없음. 데이터는 내 휴대폰에 있고, iCloud Drive가 켜져 있으면 내 iCloud Drive에 자동으로 백업돼요.
 
+**Wat is er nieuw (versie 1.3, max. 4000)**
+
+> 이번 버전의 새로운 기능:
+> • 더 간단한 시작: 시작 화면이 짧아졌어요. 테이블을 고르고 경기 시작을 누르세요. 미리 목표를 정할 필요가 없어요
+> • 더 차분하게: 배지, 포인트, 축하 효과는 새 사용자에게 꺼져 있어요(정보에서 켤 수 있어요)
+> • 만약에: 가장 나쁜 1, 2, 3경기를 뺀 폼을 확인하세요
+> • 3쿠션, 1쿠션, 보크라인 전용 메모
+> • 시합에서는 내 목표 점수를 입력할 수 있어요
+> • 소소한 개선
+
 **Wat is er nieuw (versie 1.2, max. 4000)**
 
 > 새로운 기능:
@@ -493,6 +553,16 @@ karambol,bilardo,üç bant,serbest,kadr,tek bant,ortalama,seri,istaka,maç,istek
 > プライバシー
 > アカウントなし、広告なし、トラッキングなし。データはあなたのスマホに保存され、iCloud Drive がオンならあなた自身の iCloud Drive に自動でバックアップされます。
 
+**Wat is er nieuw (versie 1.3, max. 4000)**
+
+> このバージョンの新機能：
+> • よりシンプルに開始：最初の案内が短くなりました。台を選んで「ゲーム開始」をタップするだけ。事前の目標設定は不要です
+> • より落ち着いた表示：バッジ、ポイント、お祝い演出は新規ユーザーではオフです（「情報」でオンにできます）
+> • もしも：最も悪い1、2、3ゲームを除いたフォームを確認できます
+> • スリークッション、ワンクッション、ボークライン専用のメモ
+> • 試合では自分の目標点を入力できます
+> • 細かな改善
+
 **Wat is er nieuw (versie 1.2, max. 4000)**
 
 > 新機能：
@@ -562,6 +632,16 @@ karambol,bilardo,üç bant,serbest,kadr,tek bant,ortalama,seri,istaka,maç,istek
 >
 > Quyền riêng tư
 > Không tài khoản, không quảng cáo, không theo dõi. Dữ liệu ở lại với bạn: trên điện thoại, kèm bản sao lưu tự động trong iCloud Drive của chính bạn (nếu đang bật).
+
+**Wat is er nieuw (versie 1.3, max. 4000)**
+
+> Có gì mới trong phiên bản này:
+> • Bắt đầu đơn giản hơn: màn hình chào ngắn hơn, chọn bàn rồi chạm Bắt đầu ván; không cần đặt mục tiêu trước
+> • Gọn gàng hơn: huy hiệu, điểm và hiệu ứng chúc mừng tắt sẵn với người dùng mới (bật ở Thông tin)
+> • Nếu như: xem phong độ khi không tính 1, 2 hoặc 3 ván tệ nhất
+> • Ghi chú riêng cho 3 băng, 1 băng và balkline
+> • Ở trận đấu, bạn có thể nhập mục tiêu của mình
+> • Cải tiến nhỏ
 
 **Wat is er nieuw (versie 1.2, max. 4000)**
 
@@ -633,6 +713,16 @@ bida,carom,3 băng,4 bi,libre,điểm trung bình,seri,ghi điểm,bi-a,lượt,
 > Privacidade
 > Sem conta, sem anúncios, sem rastreamento. Seus dados ficam com você: no celular, com uma cópia de backup automática no seu próprio iCloud Drive (se estiver ligado).
 
+**Wat is er nieuw (versie 1.3, max. 4000)**
+
+> Novidades desta versão:
+> • Começo mais simples: boas-vindas mais curtas, escolha a mesa e toque em Iniciar partida; sem precisar definir uma meta antes
+> • Mais tranquilo: medalhas, pontos e comemorações ficam desativados para novos usuários (ative em Info)
+> • E se: veja sua forma sem suas 1, 2 ou 3 piores partidas
+> • Notas próprias para três tabelas, uma tabela e quadro
+> • Em um jogo oficial você pode informar a sua distância
+> • Pequenas melhorias
+
 **Wat is er nieuw (versie 1.2, max. 4000)**
 
 > Novidades:
@@ -664,7 +754,36 @@ bilhar,carambola,três tabelas,sinuca,média,série,placar,tabela,quadro,taco,li
 
 ## App Review-notities (Engels, voor de beoordelaar)
 
-Versie 1.2 build 4 (na de afwijzing onder 5.6; bij elke versie bijwerken):
+Versie 1.3 build 5 (bij elke versie bijwerken):
+
+> Carom Tracker is a scorekeeping app for carom billiards (straight rail, three-cushion, one-cushion, balkline, four-ball).
+>
+> NO HIDDEN FEATURES. The app has no server, no accounts, no remote configuration and loads no remote code. It works fully offline and behaves the same for every user, in every language and region. The full source code is public: https://github.com/Ferro842/Biljart-tracker
+>
+> CHANGED IN THIS VERSION (1.3), all aimed at making the app simpler:
+> • The Play tab no longer asks for a game target; you only choose Match/Practice and the table.
+> • For new installs the optional game element (badges, points) and animations start switched off. Both are ordinary settings anyone can switch on: Info → Game element, and Info → Display → Animations. Existing users keep their setting.
+> • Level overview (button top right): "What if your worst games didn't count?" (0/1/2/3). It only shows a number; it changes nothing. It appears once you have 4 or more games and the game element is off.
+> • Three-cushion, one-cushion and balkline have their own list of notes after an inning.
+> • On the website (not in this app) iPhone visitors are pointed to this App Store app.
+>
+> HOW TO TEST (no login needed):
+> 1. Welcome (two screens): choose language and text size, then the discipline.
+> 2. Play tab: choose "Match" or "Practice" and the table, tap "Start game", set points with + and tap "Record". Repeat for a few innings, then "Finish" → "Save". For a match you can optionally enter the opponent's score and your own target.
+>    New installs start in simple mode (Record saves the inning at once; "+ note" adds notes). Simple mode is an ordinary setting: Info → Display.
+> 3. Record four or more games, preferably on two table sizes.
+>
+> FEATURES THAT NEED RECORDED GAMES (empty before that, by design):
+> • Stats → Your level: form over 10/20/30/all games; the table choice appears after games on two table sizes; "All games / Matches only" appears after at least one match.
+> • Level overview (button top right): goal ring (after setting a goal there) and "What if" (4+ games, game element off).
+> • Dash → Insight, Trend, Calendar: need several games.
+> • Log: list of games; tap a game for details.
+>
+> SETTINGS (Info tab): language, text size, simple mode, animations on/off, game element (badges and points) on/off, four-ball show/hide, export/import backup. iCloud Drive backup is automatic when iCloud Drive is on.
+>
+> The language can be changed under Info → Display → Language.
+
+Oud: versie 1.2 build 4 (na de afwijzing onder 5.6):
 
 > Carom Tracker is a scorekeeping app for carom billiards (straight rail, three-cushion, one-cushion, balkline, four-ball).
 >

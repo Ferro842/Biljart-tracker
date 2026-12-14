@@ -104,6 +104,10 @@ Top-level `const`/`let` moeten over alle bestanden uniek zijn (anders een fout b
   (doelring) blijft. "Wat als" in het klasse-overzicht (`data-wat-als`, alleen als er niets met punten geschrapt wordt):
   0/1/2/3 slechtste partijen niet meetellen → vorm en klasse via `vormZonderSlechtste()` (`js/berekeningen.js`), alleen
   om te kijken. Nieuwe functies: geen vieringen of spelelementen toevoegen, eenvoud gaat voor.
+  Welkomstscherm (versie 2026-12-14.4): twee schermen, taal + tekstgrootte en dan "Wat speel je?" (op iPhone-web
+  daartussen het App Store-scherm). Nieuwe gebruikers krijgen ook `eenvoudig:true` (Noteer zonder opmerkingen-stap);
+  de keuze eenvoudig/alles staat alleen nog in Info → Weergave. De beginscherm-uitleg staat in `UitlegVenster`
+  (alleen website, niet op iPhone).
 - Opmerkingen per spelsoort (14 dec 2026): `OPM_LIJSTEN` in `js/constanten.js` (driebanden, bandstoten, kader; libre en
   vierbal houden `GEMIST`/`GOED`), opgehaald met `opmLijst("gemist"|"goed",discipline)`; "Anker" alleen bij 47/1, 47/2 en
   71/2 (`KADER_MET_ANKER`). Inzicht kent alle labels via `alleOpmLabels()`. Oude labels in bestaande partijen blijven staan.

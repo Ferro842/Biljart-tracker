@@ -57,6 +57,16 @@ Is de naam "Carom Tracker" al bezet, kies dan bijvoorbeeld "Carom Tracker – Ca
 > PRIVACY
 > Geen account, geen advertenties, geen tracking. Je gegevens blijven bij jou: op je telefoon, met automatisch een reservekopie in je eigen iCloud Drive (als die aan staat).
 
+**Wat is er nieuw (versie 1.3, max. 4000)**
+
+> Nieuw in deze versie:
+> • Eenvoudiger starten: een korter welkomstscherm, kies de tafel en tik op Start partij; een doel vooraf hoeft niet meer
+> • Rustiger: badges, punten en vieringen staan voor nieuwe gebruikers uit (aan te zetten bij Info)
+> • Wat als: bekijk je vorm zonder je 1, 2 of 3 slechtste partijen
+> • Eigen opmerkingen voor driebanden, bandstoten en kader
+> • Bij een wedstrijd kun je je eigen te maken caramboles invullen
+> • Kleine verbeteringen
+
 **Wat is er nieuw (versie 1.2, max. 4000)**
 
 > Nieuw in deze versie:

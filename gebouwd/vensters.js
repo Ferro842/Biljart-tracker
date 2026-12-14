@@ -12,68 +12,27 @@ function PartijSamenvatting({ partij, st, prestatie, infoNa, nieuweDrop, niveauO
 function WelkomstFlow({ stap, setStap, discipline, wisselDiscipline, onKlaar, tekstgrootte, eenvoudig, setWeergave }) {
   const schermen = [
     {
-      titel: t("Welkom! Hoe wil je het zien?"),
-      body: t("Kies de tekstgrootte die prettig leest; je ziet het meteen. Eenvoudige modus houdt alleen het belangrijkste over: per beurt je caramboles en Noteer. Standaard staat alles aan. Je kunt dit later altijd wijzigen bij Info → Weergave."),
+      titel: t("Welkom bij Carom Tracker"),
+      body: t("Noteer per beurt je caramboles. De app rekent je gemiddelde en je klasse uit."),
       weergave: true
     },
-    // Website op een iPhone: naar de App Store-app verwijzen in plaats van het beginscherm-icoon
+    // Website op een iPhone: naar de App Store-app verwijzen (de website kan daar je gegevens kwijtraken)
     isIPhoneWeb() ? {
       titel: t("Gebruik de app uit de App Store"),
       body: t("Op een iPhone werkt de gratis app uit de App Store het best. Die bewaart je partijen veilig en maakt vanzelf een back-up in iCloud. Op de website kan je iPhone je gegevens na een tijd wissen."),
-      appStore: true,
-      alleenWeb: true
-    } : {
-      titel: t("Zet de app op je beginscherm"),
-      body: t("Voor het beste gebruik installeer je de app als een normale app-icoon op je beginscherm — dat opent sneller dan steeds de link opzoeken, en voelt als een echte app. Na de eerste keer opent de app ook zonder internet."),
-      installeer: true,
-      alleenWeb: true
-    },
+      appStore: true
+    } : null,
     {
-      titel: t("Welkom bij Carom Tracker"),
-      body: t("Een app om je carambole-partijen bij te houden. Je noteert per beurt je caramboles; de app rekent je gemiddelde, je vorm en je klasse uit volgens de echte KNBB-grenzen.")
-    },
-    {
-      titel: t("Kies je discipline"),
-      body: t("Libre, Driebanden, Bandstoten en Kader (35/2, 38/2, 47/1, 47/2, 52/2, 57/2 en 71/2) zijn losse trajecten — elk met een eigen gemiddelde en niveau, helemaal gescheiden van elkaar. Je kunt in de app altijd van discipline wisselen."),
+      titel: t("Wat speel je?"),
+      body: t("Je kunt later altijd wisselen, bovenin de app."),
       kies: true
-    },
-    {
-      titel: t("Een partij invoeren"),
-      body: t("Zo noteer je een partij, beurt voor beurt:"),
-      lijst: [
-        [t("Start"), t("Kies tafelmaat en tik op Start partij.")],
-        [t("Per beurt"), t("Vul je caramboles in en tik op Noteer. Kies daarna waardoor de serie eindigde, en bij caramboles ook wat goed ging.")],
-        [t("Klaar"), t("Tik rechtsboven op Afsluiten en dan op Opslaan.")]
-      ],
-      alleenApp: true
-    },
-    {
-      titel: t("De tabbladen"),
-      body: t("Alles wat je invoert wordt direct automatisch op dit toestel bewaard. Via de tabbladen bovenin bekijk je het:"),
-      lijst: [
-        [t("Stats"), t("Je niveau, elke partij met badges en je seizoenen.")],
-        [t("Dash"), t("Grafieken van trend, consistentie, patronen, vergelijking en punten.")],
-        [t("Log"), t("Al je partijen beurt voor beurt terugkijken, met notities.")],
-        [t("Info"), t("Uitleg, weergave en instellingen, AI-analyse, en Exporteer/Importeer data voor een extra kopie of om over te zetten.")]
-      ],
-      alleenApp: true
-    },
-    {
-      titel: t("Hoe niveau werkt"),
-      body: t("Je niveau volgt je vorm: het gemiddelde van je laatste partijen (standaard 20; ook 10, 30 of alle, in te stellen bij je klasse rechtsboven), met de officiële KNBB-klassegrenzen. Je moyenne over al je partijen zie je ernaast.")
-    },
-    {
-      titel: t("Klaar om te beginnen!"),
-      body: t("Dat is het zo'n beetje — de rest ontdek je vanzelf tijdens het spelen. Kom je er niet uit? Onder Start partij staat altijd ℹ️ Zo werkt de app. Veel plezier!")
     }
-  ].filter(function(s2) {
-    return IS_NATIVE ? !s2.alleenWeb : !s2.alleenApp;
-  });
+  ].filter(Boolean);
   const s = schermen[stap];
   const laatste = stap === schermen.length - 1;
   const kaderActief = KADER_VARIANTEN.indexOf(discipline) !== -1;
   const [kaderOpen, setKaderOpen] = useState(kaderActief);
-  return /* @__PURE__ */ React.createElement("div", { style: { position: "fixed", top: 0, left: 0, right: 0, bottom: 0, background: "rgba(0,0,0,0.85)", zIndex: 300, display: "flex", alignItems: "center", justifyContent: "center", padding: 20 } }, /* @__PURE__ */ React.createElement("div", { style: { background: "linear-gradient(160deg,var(--c-1e3a1e),var(--c-0d1f0d))", border: "2px solid " + GOUD, borderRadius: 18, padding: "22px 20px", maxWidth: 380, width: "100%", boxShadow: "0 10px 40px rgba(0,0,0,0.6)" } }, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", justifyContent: "center", gap: 6, marginBottom: 16 } }, schermen.map(function(_, i) {
+  return /* @__PURE__ */ React.createElement("div", { style: { position: "fixed", top: 0, left: 0, right: 0, bottom: 0, background: "rgba(0,0,0,0.85)", zIndex: 300, display: "flex", alignItems: "center", justifyContent: "center", padding: 20 } }, /* @__PURE__ */ React.createElement("div", { style: { background: "linear-gradient(160deg,var(--c-1e3a1e),var(--c-0d1f0d))", border: "2px solid " + GOUD, borderRadius: 18, padding: "22px 20px", maxWidth: 380, width: "100%", maxHeight: "calc(94vh / var(--zoom,1))", overflowY: "auto", boxShadow: "0 10px 40px rgba(0,0,0,0.6)" } }, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", justifyContent: "center", gap: 6, marginBottom: 16 } }, schermen.map(function(_, i) {
     return /* @__PURE__ */ React.createElement("div", { key: i, style: { width: i === stap ? 18 : 7, height: 7, borderRadius: 4, background: i === stap ? GOUD : KBDR, transition: "all 0.25s" } });
   })), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 19, fontWeight: "bold", color: GOUD, textAlign: "center", marginBottom: 10 } }, s.titel), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 14, color: WITD, textAlign: "center", lineHeight: 1.5, marginBottom: 16 } }, s.body), s.kies && /* @__PURE__ */ React.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 } }, hoofdDisciplines(null, discipline).map(function(d) {
     return /* @__PURE__ */ React.createElement(
@@ -132,7 +91,7 @@ function WelkomstFlow({ stap, setStap, discipline, wisselDiscipline, onKlaar, te
       " ",
       x.naam
     );
-  })), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13, color: WIT, marginBottom: 6 } }, t("Tekstgrootte")), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 6, marginBottom: 12 } }, TEKSTGROOTTES.map(function(x) {
+  })), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13, color: WIT, marginBottom: 6 } }, t("Tekstgrootte")), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 6 } }, TEKSTGROOTTES.map(function(x) {
     const actief = tekstgrootte === x[0];
     return /* @__PURE__ */ React.createElement(
       "button",
@@ -145,22 +104,7 @@ function WelkomstFlow({ stap, setStap, discipline, wisselDiscipline, onKlaar, te
       },
       t(x[1])
     );
-  })), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13, color: WIT, marginBottom: 6 } }, t("Eenvoudige modus")), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 6 } }, [[false, t("Alles laten zien")], [true, t("Eenvoudig")]].map(function(x) {
-    const actief = eenvoudig === x[0];
-    return /* @__PURE__ */ React.createElement(
-      "button",
-      {
-        key: x[1],
-        onClick: function() {
-          setWeergave("eenvoudig", x[0]);
-        },
-        style: { flex: 1, padding: "10px 2px", background: actief ? "var(--c-2d4a1e)" : "none", border: "1px solid " + (actief ? GOUD : KBDR), borderRadius: 8, color: actief ? GOUD : WITD, fontSize: 13, cursor: "pointer", fontFamily: "inherit" }
-      },
-      x[1]
-    );
-  }))), s.lijst && /* @__PURE__ */ React.createElement("div", { style: { background: "rgba(0,0,0,0.2)", borderRadius: 10, padding: "12px 12px", marginBottom: 16, fontSize: 13, color: WITD, lineHeight: 1.5 } }, s.lijst.map(function(r, i) {
-    return /* @__PURE__ */ React.createElement("div", { key: r[0], style: { marginBottom: i < s.lijst.length - 1 ? 8 : 0 } }, /* @__PURE__ */ React.createElement("span", { style: { color: GOUD, fontWeight: "bold" } }, r[0]), " — ", r[1]);
-  })), s.appStore && /* @__PURE__ */ React.createElement(
+  }))), s.appStore && /* @__PURE__ */ React.createElement(
     "a",
     {
       "data-appstore-welkom": true,
@@ -170,7 +114,7 @@ function WelkomstFlow({ stap, setStap, discipline, wisselDiscipline, onKlaar, te
       style: { display: "block", textAlign: "center", textDecoration: "none", padding: 13, marginBottom: 16, background: "rgba(0,0,0,0.2)", border: "1px solid " + GOUD, borderRadius: 12, color: GOUD, fontSize: 15, fontWeight: "bold" }
     },
     t("Open de App Store")
-  ), s.installeer && /* @__PURE__ */ React.createElement("div", { style: { background: "rgba(0,0,0,0.2)", borderRadius: 10, padding: "12px 12px", marginBottom: 16, fontSize: 13, color: WITD, lineHeight: 1.6 } }, /* @__PURE__ */ React.createElement("div", { style: { color: GOUD, fontWeight: "bold", marginBottom: 4 } }, "📱 iPhone/iPad (Safari)"), /* @__PURE__ */ React.createElement("div", { style: { marginBottom: 10 } }, t('Tik rechtsonderin op •••  (of het deel-icoontje) → "Deel" → eventueel "Toon meer" → "Zet op beginscherm" → "Voeg toe"')), /* @__PURE__ */ React.createElement("div", { style: { color: GOUD, fontWeight: "bold", marginBottom: 4 } }, "🤖 Android (Chrome)"), /* @__PURE__ */ React.createElement("div", null, t('Menu (⋮) rechtsboven → "App installeren" (verschijnt soms ook automatisch als balkje onderin)'))), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 8 } }, !laatste && /* @__PURE__ */ React.createElement("button", { onClick: onKlaar, style: { padding: "12px 10px", background: "none", border: "none", color: WITD, fontSize: 13, cursor: "pointer", fontFamily: "inherit", opacity: 0.7 } }, t("Overslaan")), /* @__PURE__ */ React.createElement(
+  ), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 8 } }, !laatste && /* @__PURE__ */ React.createElement("button", { onClick: onKlaar, style: { padding: "12px 10px", background: "none", border: "none", color: WITD, fontSize: 13, cursor: "pointer", fontFamily: "inherit", opacity: 0.7 } }, t("Overslaan")), /* @__PURE__ */ React.createElement(
     "button",
     {
       className: "plusmin-btn",
@@ -224,11 +168,16 @@ function UitlegVenster({ eenvoudig, onClose }) {
       t("Eenvoudige modus: alleen caramboles en Noteer, en in Dash alleen het belangrijkste."),
       t("Spelelement (badges en punten) zet je los aan of uit, ook in de eenvoudige modus.")
     ]],
+    !IS_NATIVE && !isIPhoneWeb() ? ["📱", t("Zet de app op je beginscherm"), [
+      t("Voor het beste gebruik installeer je de app als een normale app-icoon op je beginscherm — dat opent sneller dan steeds de link opzoeken, en voelt als een echte app. Na de eerste keer opent de app ook zonder internet."),
+      "🤖 Android (Chrome): " + t('Menu (⋮) rechtsboven → "App installeren" (verschijnt soms ook automatisch als balkje onderin)'),
+      "📱 iPad (Safari): " + t('Tik rechtsonderin op •••  (of het deel-icoontje) → "Deel" → eventueel "Toon meer" → "Zet op beginscherm" → "Voeg toe"')
+    ]] : null,
     ["💾", t("Je gegevens"), [
       t("Alles staat alleen op dit toestel. Maak af en toe een back-up: Info → Exporteer, en bewaar die bijvoorbeeld in iCloud Drive of je mail. De app herinnert je eraan na 10 nieuwe partijen of een maand."),
       t("Nieuw toestel of opnieuw installeren? Info → Importeer zet de back-up terug.")
     ].concat(icloudPlugin() ? [t("In de iPhone-app gaat er vanzelf een kopie naar je iCloud Drive (map Carom Tracker), als iCloud Drive aan staat. Terugzetten: Info → Importeer data en kies het bestand in iCloud Drive.")] : [])]
-  ];
+  ].filter(Boolean);
   return /* @__PURE__ */ React.createElement("div", { onClick: onClose, style: { position: "fixed", top: 0, left: 0, right: 0, bottom: 0, background: "rgba(0,0,0,0.85)", zIndex: 300, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "20px 14px", overflowY: "auto" } }, /* @__PURE__ */ React.createElement("div", { onClick: function(e) {
     e.stopPropagation();
   }, style: { background: "linear-gradient(160deg,var(--c-1e3a1e),var(--c-0d1f0d))", border: "2px solid " + GOUD, borderRadius: 16, padding: "18px 16px", maxWidth: 420, width: "100%" } }, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 20, fontWeight: "bold", color: GOUD } }, "ℹ️ ", t("Zo werkt de app")), /* @__PURE__ */ React.createElement("button", { onClick: onClose, style: { background: "none", border: "1px solid " + KBDR, borderRadius: 8, color: WIT, fontSize: 16, padding: "4px 12px", cursor: "pointer", fontFamily: "inherit" } }, "✕")), blokken.map(function(b) {

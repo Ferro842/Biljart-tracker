@@ -896,5 +896,8 @@ VERTALING.fr={
   "Terughalen":"Rappel",
   "À cheval":"À cheval",
   "Vakfout":"Faute de cadre",
-  "Anker":"Ancre"
+  "Anker":"Ancre",
+  "Noteer per beurt je caramboles. De app rekent je gemiddelde en je klasse uit.":"Note tes points à chaque reprise. L'appli calcule ta moyenne et ta catégorie.",
+  "Wat speel je?":"À quoi joues-tu ?",
+  "Je kunt later altijd wisselen, bovenin de app.":"Tu peux changer plus tard à tout moment, en haut de l'appli."
 };

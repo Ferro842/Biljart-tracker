@@ -900,5 +900,8 @@ VERTALING.pt={
   "Terughalen":"Trazer de volta",
   "À cheval":"À cheval",
   "Vakfout":"Falta de quadro",
-  "Anker":"Âncora"
+  "Anker":"Âncora",
+  "Noteer per beurt je caramboles. De app rekent je gemiddelde en je klasse uit.":"Anote seus pontos a cada entrada. O app calcula sua média e sua categoria.",
+  "Wat speel je?":"O que você joga?",
+  "Je kunt later altijd wisselen, bovenin de app.":"Você pode trocar depois quando quiser, no topo do app."
 };

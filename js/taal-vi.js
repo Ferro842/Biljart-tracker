@@ -900,5 +900,8 @@ VERTALING.vi={
   "Terughalen":"Gom lại",
   "À cheval":"À cheval",
   "Vakfout":"Lỗi ô",
-  "Anker":"Ô neo"
+  "Anker":"Ô neo",
+  "Noteer per beurt je caramboles. De app rekent je gemiddelde en je klasse uit.":"Ghi điểm sau mỗi lượt. Ứng dụng tính trung bình và hạng của bạn.",
+  "Wat speel je?":"Bạn chơi thể loại nào?",
+  "Je kunt later altijd wisselen, bovenin de app.":"Bạn có thể đổi bất cứ lúc nào ở phía trên ứng dụng."
 };

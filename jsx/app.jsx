@@ -1,5 +1,5 @@
 // Ophogen bij elke wijziging: staat onderaan de Stats-tab, zo zie je op de telefoon welke versie geladen is
-const APP_VERSIE="2026-12-14.3";
+const APP_VERSIE="2026-12-14.4";
 
 function BiljartTracker(){
   const [data,setData]=useState(null);
@@ -401,7 +401,8 @@ function BiljartTracker(){
   function sluitOnboarding(){
     // Nieuwe gebruikers beginnen zo eenvoudig mogelijk (14 dec 2026): spelelement en animaties/vieringen uit, aan te
     // zetten in Info. Wie al een keuze of partijen had, houdt wat hij had.
-    const rustig=(data.partijen||[]).length===0?{spelelement:data.spelelement===undefined?false:data.spelelement,animaties:data.animaties===undefined?false:data.animaties}:null;
+    const rustig=(data.partijen||[]).length===0?{spelelement:data.spelelement===undefined?false:data.spelelement,animaties:data.animaties===undefined?false:data.animaties,
+      eenvoudig:data.eenvoudig===undefined?true:data.eenvoudig}:null; // eenvoudige modus: caramboles en Noteer, opmerkingen via "+ opmerking"
     const nd=Object.assign({},data,{onboardingGezien:true,weergaveTipGezien:true,appTipGezien:true},rustig);
     setData(nd);slaOp(nd);
   }

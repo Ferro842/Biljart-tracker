@@ -116,4 +116,8 @@ Kies **"Gegevens worden niet verzameld"** (Data Not Collected). Klopt: geen acco
 
 ## Schermafbeeldingen
 
-6,9 inch iPhone (1320 × 2868), uit de simulator met voorbeelddata (`store/demodata.json`): zie `store/screenshots/ios/`.
+Nieuwe set (14 dec 2026, voor versie 1.3): vijf afbeeldingen met een onderschrift boven de echte app (voorbeelddata
+`store/demodata.json`): 1-noteren, 2-niveau, 3-inzicht, 4-trend, 5-spelsoorten. 6,9 inch (1320 × 2868) in
+`store/screenshots/ios/`, 6,3 inch (1206 × 2622) in `ios-6.3/`, Play (1080 × 2160) in `android/play/`; per taal `ios-<taal>/`
+enzovoort. Opnieuw maken (alle talen, ± 8 minuten, lokale server op 8642 nodig): `node store/schermafbeeldingen/maak.js`
+(of met talen erachter, bijv. `nl de`). Onderschriften per taal staan in `store/schermafbeeldingen/pagina.html`.

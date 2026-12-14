@@ -22,6 +22,11 @@ controleren zijn.
   Werkt alleen met de InAppReview-plugin (@capacitor-community/in-app-review); zonder plugin gebeurt er niets.
 - Store-materiaal in `store/`: teksten (`app-store.md`, `play-store.md`), voorbeelddata voor schermafbeeldingen
   (`node store/maak-demodata.js` → `demodata.json`, geen echte namen), Play-pictogram en feature graphic (`store/play/`).
+- Winkel-schermafbeeldingen (14 dec 2026): `node store/schermafbeeldingen/maak.js [taal ...]` maakt ze allemaal opnieuw
+  (10 talen × 5 schermen × iOS 6,9 en 6,3 inch + Play; lokale server op 8642 nodig, ± 8 minuten). `pagina.html` zet een
+  onderschrift boven de echte app (iframe, voorbeelddata, eenvoudige modus, spelelement uit) en `foto.swift` fotografeert
+  die op exacte pixelmaat (WKWebView, geen extra pakketten). Onderschriften per taal in `pagina.html` (`TEKST`).
+  ko/ja/vi/pt gebruiken de driebanden-voorbeelddata. De map in iCloud Drive ("Biljart Tracker store") is nog de oude set.
 - Privacybeleid (voor App Store Connect): `privacy.html`
 - Website op een iPhone verwijst naar de App Store-app (25 nov 2026, nadat iOS de opslag van het beginscherm-icoon van de
   eigenaar leek te wissen): `isIPhoneWeb()` in `js/opslag.js` (test: `window.__testIPhone=true`). Welkomstscherm toont dan
@@ -111,6 +116,8 @@ Top-level `const`/`let` moeten over alle bestanden uniek zijn (anders een fout b
 - Opmerkingen per spelsoort (14 dec 2026): `OPM_LIJSTEN` in `js/constanten.js` (driebanden, bandstoten, kader; libre en
   vierbal houden `GEMIST`/`GOED`), opgehaald met `opmLijst("gemist"|"goed",discipline)`; "Anker" alleen bij 47/1, 47/2 en
   71/2 (`KADER_MET_ANKER`). Inzicht kent alle labels via `alleOpmLabels()`. Oude labels in bestaande partijen blijven staan.
+  Driebanden ingekort op verzoek van de eigenaar (versie 2026-12-14.5): "Te kort"/"Te lang" weg (overlap met te zacht/hard),
+  "Bricole" heet "Voorband"; Ticky en Renversé bewust gehouden voor driebanders.
   Nieuwe labels ook in alle `js/taal-*.js`. De termen zijn door Claude gekozen en nog niet door een driebander of
   kaderspeler nagekeken.
 - Seizoenen: `data.seizoenen` [{id,naam,startDatum,eindDatum}]. "Seizoen afsluiten" (Stats) vraagt de begindatum van

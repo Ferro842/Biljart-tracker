@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Eén winkel-schermafbeelding: onderschrift + de echte app (in een kader) met voorbeelddata.
+     Wordt gefotografeerd door foto.swift; zie maak.js. Parameters: ?taal=nl&scherm=1&b=1320&h=2868 -->
+<html><head><meta charset="utf-8"><title>bezig</title>
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:#0d1f0d}
+#podium{position:relative;width:440px;background:radial-gradient(120% 60% at 50% 0%,#2f5a2c 0%,#16301a 55%,#0b190d 100%);overflow:hidden;font-family:Georgia,serif}
+#tekst{position:absolute;left:26px;right:26px;top:0;height:150px;display:flex;align-items:center;justify-content:center;text-align:center;color:#e8c96a;font-size:33px;line-height:1.16;font-weight:bold;letter-spacing:.2px;text-wrap:balance;word-break:keep-all}
+#kader{position:absolute;left:30px;top:150px;width:380px;border-radius:38px;padding:8px;box-sizing:border-box;background:#070d07;border:2px solid #c9a84c;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+#app{position:absolute;display:block;width:400px;border:0;border-radius:32px;background:#1a2e1a;transform-origin:0 0}
+#gat{width:360px}
+</style></head><body>
+<div id="podium"><div id="tekst"></div><div id="kader"><div id="gat"></div></div></div>
+<iframe id="app"></iframe>
+<script>
+const P=new URLSearchParams(location.search),TAAL=P.get("taal")||"nl",SCHERM=+(P.get("scherm")||1),B=+(P.get("b")||1320),H=+(P.get("h")||2868);
+const TEKST={
+ nl:["Noteer je partij in seconden","Je gemiddelde en je klasse, vanzelf uitgerekend","Zie waar je punten laat liggen","Volg je vooruitgang","Libre, driebanden, bandstoten, kader en vierbal"],
+ en:["Record your game in seconds","Your average and class, worked out for you","See where you lose points","Follow your progress","Straight rail, three-cushion, one-cushion, balkline, four-ball"],
+ fr:["Note ta partie en quelques secondes","Ta moyenne et ta catégorie, calculées pour toi","Vois où tu perds des points","Suis ta progression","Libre, trois bandes, bande, cadre et quatre billes"],
+ de:["Notiere deine Partie in Sekunden","Dein Durchschnitt und deine Klasse, automatisch berechnet","Sieh, wo du Punkte liegen lässt","Verfolge deinen Fortschritt","Freie Partie, Dreiband, Einband, Cadre und Vierball"],
+ es:["Anota tu partida en segundos","Tu promedio y tu categoría, calculados solos","Mira dónde pierdes carambolas","Sigue tu progreso","Libre, tres bandas, una banda, cuadro y cuatro bolas"],
+ pt:["Anote sua partida em segundos","Sua média e sua categoria, calculadas para você","Veja onde você perde pontos","Acompanhe sua evolução","Livre, três tabelas, uma tabela, quadro e quatro bolas"],
+ tr:["Maçını saniyeler içinde kaydet","Ortalaman ve sınıfın kendiliğinden hesaplanır","Nerede sayı kaçırdığını gör","Gelişimini takip et","Serbest, üç bant, tek bant, kadr ve dört top"],
+ vi:["Ghi ván đấu trong vài giây","Trung bình và hạng của bạn, tự động tính","Xem bạn mất điểm ở đâu","Theo dõi sự tiến bộ","Libre, 3 băng, 1 băng, balkline và 4 bi"],
+ ko:["몇 초 만에 경기 기록","에버리지와 등급을 자동으로 계산","어디서 점수를 놓치는지 확인","실력 향상을 한눈에","3쿠션, 4구, 1쿠션, 보크라인, 스트레이트 레일"],
+ ja:["数秒でゲームを記録","アベレージとクラスを自動計算","どこで点を逃しているかがわかる","上達をひと目で確認","スリークッション、四つ球、ワンクッション、ボークライン"]
+};
+const DRIEBANDEN=["ko","ja","vi","pt"].indexOf(TAAL)!==-1;
+const z=B/440,hoogte=H/z,podium=document.getElementById("podium"),app=document.getElementById("app");
+podium.style.zoom=z;podium.style.height=hoogte+"px";
+const ah=hoogte-150-22-20;document.getElementById("gat").style.height=ah+"px";
+app.style.height=(ah/0.9)+"px";app.style.left=(40*z)+"px";app.style.top=(160*z)+"px";app.style.transform="scale("+(z*0.9)+")";
+const tekst=document.getElementById("tekst"),zin=document.createElement("span");zin.textContent=TEKST[TAAL][SCHERM-1];tekst.appendChild(zin);
+for(let fs=33;fs>22&&zin.getBoundingClientRect().height/z>118;fs--)tekst.style.fontSize=fs+"px"; // lange zinnen: kleiner tot ze passen
+const wacht=ms=>new Promise(r=>setTimeout(r,ms));
+(async function(){
+  try{
+    const d=await fetch(DRIEBANDEN?"../demodata-driebanden.json":"../demodata.json").then(r=>r.json());
+    Object.assign(d,{taal:TAAL,spelelement:false,animaties:false,eenvoudig:SCHERM===1||SCHERM===5,appTipGezien:true,weergaveTipGezien:true,onboardingGezien:true,laatsteSoort:"training",vierbal:DRIEBANDEN?undefined:undefined});
+    if(SCHERM===1){
+      const car=DRIEBANDEN?[1,0,0,2,0,1,0,0,3,0,1,0,2,0]:[3,0,5,1,0,2,8,4,0,1,6,2,0,3];
+      let id=d.huidigeId||90000;
+      d.lopendePartij={tafel:DRIEBANDEN?"284":"230",soort:"training",beurten:car.map(c=>({id:++id,caramboles:c,gemist:[],goed:[],tijd:new Date().toISOString()}))};
+      d.huidigeId=id;
+    }
+    localStorage.setItem("biljart-tracker-v2",JSON.stringify(d));
+    await new Promise(r=>{app.onload=r;app.src="../../index.html?foto="+Date.now();});
+    const w=app.contentWindow;
+    for(let i=0;i<40&&!w.document.querySelector("#root button");i++)await wacht(150);
+    await wacht(400);
+    const el=tx=>[...w.document.querySelectorAll("#root button, #root [data-tabbalk] *")].filter(e=>e.innerText&&e.innerText.trim()===tx).pop();
+    const tik=async tx=>{const e=el(tx);if(!e)throw new Error("niet gevonden: "+tx);e.click();await wacht(450);};
+    const t=w.t;
+    if(SCHERM===1){await tik(t("Doorgaan"));for(let i=0;i<(DRIEBANDEN?2:6);i++){el("+").click();await wacht(60);}}
+    if(SCHERM===2){await tik(t("Stats"));const n=w.document.querySelector("[data-niveau-venster]");if(n){let k=n;while(k.parentElement&&!k.parentElement.classList.contains("scrollvak"))k=k.parentElement;const s=k.parentElement;if(s)s.scrollTop=Math.max(0,k.offsetTop-s.offsetTop-64);}}
+    if(SCHERM===3){await tik(t("Dash"));}
+    if(SCHERM===4){await tik(t("Dash"));await tik(t("Trend"));}
+    await wacht(900);
+    document.title="klaar";
+  }catch(e){document.title="fout: "+e.message;}
+})();
+</script></body></html>

@@ -1,5 +1,5 @@
 // Gebouwd uit jsx/app.jsx door bouw-jsx.js; niet zelf aanpassen.
-const APP_VERSIE = "2026-11-25.1";
+const APP_VERSIE = "2026-12-14.1";
 function BiljartTracker() {
   const [data, setData] = useState(null);
   const [tab, setTab] = useState("spelen");
@@ -12,12 +12,10 @@ function BiljartTracker() {
   const [andersGoed, setAndersGoed] = useState("");
   const [fase, setFase] = useState("setup");
   const [lp, setLp] = useState([]);
-  const [doel, setDoel] = useState(25);
-  const [doelType, setDoelType] = useState("beurten");
   const [tafelKeuze, setTafel] = useState("210");
   const [confPartij, setConfPartij] = useState(false);
   const [soort, setSoort] = useState("training");
-  const [tegenVelden, setTegenVelden] = useState({ car: "", doel: "", naam: "" });
+  const [tegenVelden, setTegenVelden] = useState({ car: "", doel: "", naam: "", mijn: "" });
   const [seizoenArchiefOpen, setSeizoenArchiefOpen] = useState(false);
   const [onboardingStap, setOnboardingStap] = useState(0);
   const [, setIcloudTik] = useState(0);
@@ -122,24 +120,22 @@ function BiljartTracker() {
         setLp(lo.beurten);
         setBeurtNr(lo.beurten.length + 1);
         if (lo.tafel) setTafel(lo.tafel);
-        if (lo.doel) setDoel(lo.doel);
-        if (lo.doelType) setDoelType(lo.doelType);
         setSoort(lo.soort === "wedstrijd" ? "wedstrijd" : "training");
       }
     });
   }, []);
   useEffect(function() {
     if (!data) return;
-    const lopend = lp.length > 0 ? Object.assign({ beurten: lp, tafel, doel, doelType }, soort === "wedstrijd" ? { soort } : null) : null;
+    const lopend = lp.length > 0 ? Object.assign({ beurten: lp, tafel }, soort === "wedstrijd" ? { soort } : null) : null;
     if (JSON.stringify(data.lopendePartij || null) === JSON.stringify(lopend)) return;
     const nd = Object.assign({}, data);
     if (lopend) nd.lopendePartij = lopend;
     else delete nd.lopendePartij;
     setData(nd);
     slaOp(nd);
-  }, [data, lp, tafel, doel, doelType, soort]);
+  }, [data, lp, tafel, soort]);
   useEffect(function() {
-    if (!lp.length) setTegenVelden({ car: "", doel: "", naam: "" });
+    if (!lp.length) setTegenVelden({ car: "", doel: "", naam: "", mijn: "" });
   }, [lp.length]);
   const themaDiscipline = kaderKiezerOpen ? "kader" : huidigeDiscplineVoorLading;
   React.useLayoutEffect(function() {
@@ -161,8 +157,10 @@ function BiljartTracker() {
   const totCarLp = lp.reduce(function(a, b) {
     return a + b.caramboles - (b.straf || 0);
   }, 0);
-  const voortgang = doelType === "beurten" ? lp.length : totCarLp;
-  const progPct = Math.min(100, Math.round(voortgang / doel * 100));
+  function doelVelden() {
+    const mijn = soort === "wedstrijd" ? mijnTeMaken(tegenVelden) : null;
+    return mijn ? { doel: mijn, doelType: "caramboles" } : { doel: lp.length, doelType: "beurten" };
+  }
   function toggle(key) {
     setSel(function(prev) {
       const n = new Set(prev);
@@ -286,11 +284,12 @@ function BiljartTracker() {
       return;
     }
     const st = stat(lp, huidigeDiscipline);
-    const p = Object.assign({ id: data.huidigeId, datum: (/* @__PURE__ */ new Date()).toISOString(), tafel, doel, doelType, discipline: huidigeDiscipline, beurten: lp, soort }, st);
-    const tegen = soort === "wedstrijd" ? tegenVanVelden(tegenVelden, doelType === "caramboles" ? doel : null) : null;
+    const dv = doelVelden();
+    const p = Object.assign({ id: data.huidigeId, datum: (/* @__PURE__ */ new Date()).toISOString(), tafel, doel: dv.doel, doelType: dv.doelType, discipline: huidigeDiscipline, beurten: lp, soort }, st);
+    const tegen = soort === "wedstrijd" ? tegenVanVelden(tegenVelden, mijnTeMaken(tegenVelden)) : null;
     if (tegen) p.tegen = tegen;
     bewaarPartij(p, { lopendeWeg: true });
-    setTegenVelden({ car: "", doel: "", naam: "" });
+    setTegenVelden({ car: "", doel: "", naam: "", mijn: "" });
     setLp([]);
     setBeurtNr(1);
     setCar(0);
@@ -354,6 +353,10 @@ function BiljartTracker() {
       if (!w) return p;
       const n = Object.assign({}, p);
       if (w.soort) n.soort = w.soort;
+      if (w.doel && w.doelType) {
+        n.doel = w.doel;
+        n.doelType = w.doelType;
+      }
       if ("tegen" in w) {
         if (w.tegen) n.tegen = w.tegen;
         else delete n.tegen;
@@ -431,9 +434,9 @@ function BiljartTracker() {
     setData(nd);
     slaOp(nd);
   }
-  function zetMijnDoel(doel2) {
+  function zetMijnDoel(doel) {
     const doelen = Object.assign({}, data.doelen || {});
-    if (doel2) doelen[huidigeDiscipline] = doel2;
+    if (doel) doelen[huidigeDiscipline] = doel;
     else delete doelen[huidigeDiscipline];
     const nd = Object.assign({}, data, { doelen });
     setData(nd);
@@ -471,7 +474,7 @@ function BiljartTracker() {
     setData(nd);
     slaOp(nd);
   }
-  const spel = { alleP, andersGemist, andersGoed, beurtNr, car, straf, setStraf, doel, doelType, huidigeDiscipline, huidigeRecords, inp, inputRef, lp, niveau, noteer, eenvoudig, progPct, sel, setAndersGemist, setAndersGoed, setBeurtNr, setCar, setConfPartij, setDoel, setDoelType, setFase, setInp, setLp, setNiveauOpen, setSel, setTafel, setUitlegOpen, setBriefjeOpen, soort, setSoort, stL, weergaveTip, zieWeergaveTip, appTip, zieAppTip, backupHerinnering, maakBackupNu, backupLater, tafel, tijdsvensterMaanden, toggle, totCarLp };
+  const spel = { alleP, andersGemist, andersGoed, beurtNr, car, straf, setStraf, huidigeDiscipline, huidigeRecords, inp, inputRef, lp, niveau, noteer, eenvoudig, sel, setAndersGemist, setAndersGoed, setBeurtNr, setCar, setConfPartij, setFase, setInp, setLp, setNiveauOpen, setSel, setTafel, setUitlegOpen, setBriefjeOpen, soort, setSoort, stL, weergaveTip, zieWeergaveTip, appTip, zieAppTip, backupHerinnering, maakBackupNu, backupLater, tafel, tijdsvensterMaanden, toggle, totCarLp };
   const segmentTekst = function(naam) {
     return /* @__PURE__ */ React.createElement("span", { className: "seg-tekst", "data-tekst": naam }, naam);
   };
@@ -651,10 +654,10 @@ function BiljartTracker() {
       return /* @__PURE__ */ React.createElement("div", { key: i, style: { display: "flex", flexDirection: "column", alignItems: "center", width: 88 } }, /* @__PURE__ */ React.createElement("div", { style: { width: 66, height: 66, borderRadius: "50%", background: "radial-gradient(circle at 35% 30%," + kleur + "dd," + kleur + "44)", border: "3px solid " + kleur, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 30, boxShadow: "0 0 18px " + kleur + "99", marginBottom: 6 } }, b.emoji), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13, color: WIT, fontWeight: "bold", lineHeight: 1.25 } }, badgeLabel(b.label)), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 14, color: kleur, fontWeight: "bold" } }, "+", b.punten));
     })), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13, color: WITD, marginTop: 20, opacity: 0.7 } }, t("Tik om te sluiten")))
   ), confPartij && /* @__PURE__ */ React.createElement("div", { style: { position: "fixed", top: 0, left: 0, right: 0, bottom: 0, background: "rgba(0,0,0,0.75)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 100, padding: 20 } }, /* @__PURE__ */ React.createElement("div", { "data-afsluiten": true, style: { background: "var(--c-1a2e1a)", border: "2px solid " + GOUD, borderRadius: 14, padding: 20, maxWidth: 340, width: "100%", maxHeight: "calc(90vh / var(--zoom,1))", overflowY: "auto" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 15, color: WIT, marginBottom: 6, textAlign: "center" } }, t("Partij opslaan?")), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 14, color: WITD, marginBottom: 14, textAlign: "center" } }, t("{n} beurten - {c} car", { n: lp.length, c: totCarLp }), stL ? " - " + t("gem") + " " + decTekst(stL.gemPerBeurt) : ""), /* @__PURE__ */ React.createElement(SoortKeuze, { soort, setSoort, stijl: { marginBottom: 12 } }), soort === "wedstrijd" && (function() {
-    const mijnDoel2 = doelType === "caramboles" ? doel : null;
+    const mijnDoel2 = mijnTeMaken(tegenVelden), dv = doelVelden();
     const tg = tegenVanVelden(tegenVelden, mijnDoel2);
-    const u = tg ? partijUitslag({ soort: "wedstrijd", beurten: lp, doel, doelType, tegen: tg }) : null;
-    return /* @__PURE__ */ React.createElement("div", { style: { marginBottom: 14 } }, /* @__PURE__ */ React.createElement(TegenstanderVelden, { velden: tegenVelden, setVelden: setTegenVelden, mijnDoel: mijnDoel2 }), u && /* @__PURE__ */ React.createElement("div", { "data-uitslag-voorbeeld": true, style: { marginTop: 10, textAlign: "center", fontSize: 16, fontWeight: "bold", color: uitslagKleur(u) } }, uitslagNaam(u), " · ", totCarLp, "–", tg.car));
+    const u = tg ? partijUitslag({ soort: "wedstrijd", beurten: lp, doel: dv.doel, doelType: dv.doelType, tegen: tg }) : null;
+    return /* @__PURE__ */ React.createElement("div", { style: { marginBottom: 14 } }, /* @__PURE__ */ React.createElement(TegenstanderVelden, { velden: tegenVelden, setVelden: setTegenVelden }), u && /* @__PURE__ */ React.createElement("div", { "data-uitslag-voorbeeld": true, style: { marginTop: 10, textAlign: "center", fontSize: 16, fontWeight: "bold", color: uitslagKleur(u) } }, uitslagNaam(u), " · ", totCarLp, "–", tg.car));
   })(), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 10 } }, /* @__PURE__ */ React.createElement("button", { style: { flex: 1, padding: 14, background: GRNT, border: "none", borderRadius: 8, color: WIT, cursor: "pointer", fontFamily: "inherit", fontSize: 14 }, onClick: sluit }, t("Opslaan")), /* @__PURE__ */ React.createElement("button", { style: { flex: 1, padding: 14, background: "none", border: "1px solid " + KBDR, borderRadius: 8, color: WITD, cursor: "pointer", fontFamily: "inherit", fontSize: 14 }, onClick: function() {
     setConfPartij(false);
   } }, t("Annuleer"))))), kaderKiezerOpen && /* @__PURE__ */ React.createElement("div", { onClick: function() {

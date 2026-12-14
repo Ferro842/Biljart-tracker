@@ -41,7 +41,7 @@ function WelkomstFlow({ stap, setStap, discipline, wisselDiscipline, onKlaar, te
       titel: t("Een partij invoeren"),
       body: t("Zo noteer je een partij, beurt voor beurt:"),
       lijst: [
-        [t("Start"), t("Kies tafelmaat en doel en tik op Start partij.")],
+        [t("Start"), t("Kies tafelmaat en tik op Start partij.")],
         [t("Per beurt"), t("Vul je caramboles in en tik op Noteer. Kies daarna waardoor de serie eindigde, en bij caramboles ook wat goed ging.")],
         [t("Klaar"), t("Tik rechtsboven op Afsluiten en dan op Opslaan.")]
       ],
@@ -187,7 +187,7 @@ function WelkomstFlow({ stap, setStap, discipline, wisselDiscipline, onKlaar, te
 function UitlegVenster({ eenvoudig, onClose }) {
   const blokken = [
     ["logo", t("Een partij spelen"), [
-      t("Kies de tafel en het doel (aantal beurten of caramboles) en tik op Start partij."),
+      t("Kies de tafel en tik op Start partij."),
       t("Per beurt: zet je caramboles met + en − (of typ ze) en tik op Noteer."),
       t("Vergist? Tik op terug; de laatste beurt wordt weggehaald."),
       t("Tijdens een partij zie je bovenin alleen een smalle balk, zodat alles goed in beeld past. Via ☰ Menu kom je bij de andere tabbladen; je partij blijft gewoon staan."),

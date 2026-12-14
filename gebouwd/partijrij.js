@@ -6,16 +6,17 @@ function PartijLabels({ p, punten, gedropt }) {
 function WedstrijdBewerken({ p, onKlaar }) {
   const wijzig = useContext(PartijWijzigContext);
   const [soort, setSoort] = useState(partijSoort(p));
-  const [velden, setVelden] = useState(veldenVanTegen(p.tegen));
-  const mijnDoel = p.doelType === "caramboles" ? p.doel : null;
+  const [velden, setVelden] = useState(veldenVanTegen(p.tegen, p.doelType === "caramboles" ? p.doel : null));
+  const mijnDoel = mijnTeMaken(velden);
+  const dv = mijnDoel ? { doel: mijnDoel, doelType: "caramboles" } : { doel: p.beurten.length, doelType: "beurten" };
   const tg = soort === "wedstrijd" ? tegenVanVelden(velden, mijnDoel) : null;
-  const u = tg ? partijUitslag(Object.assign({}, p, { soort: "wedstrijd", tegen: tg })) : null;
-  return /* @__PURE__ */ React.createElement("div", { "data-wedstrijd-bewerken": true, style: { marginTop: 8, background: "rgba(0,0,0,0.2)", border: "1px solid " + KBDR, borderRadius: 8, padding: "10px 12px" } }, /* @__PURE__ */ React.createElement(SoortKeuze, { soort, setSoort, stijl: { marginBottom: 10 } }), soort === "wedstrijd" && /* @__PURE__ */ React.createElement(TegenstanderVelden, { velden, setVelden, mijnDoel }), u && /* @__PURE__ */ React.createElement("div", { style: { marginTop: 8, textAlign: "center", fontSize: 15, fontWeight: "bold", color: uitslagKleur(u) } }, uitslagNaam(u), " · ", partijScore(p), "–", tg.car), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 6, marginTop: 10 } }, /* @__PURE__ */ React.createElement(
+  const u = tg ? partijUitslag(Object.assign({}, p, dv, { soort: "wedstrijd", tegen: tg })) : null;
+  return /* @__PURE__ */ React.createElement("div", { "data-wedstrijd-bewerken": true, style: { marginTop: 8, background: "rgba(0,0,0,0.2)", border: "1px solid " + KBDR, borderRadius: 8, padding: "10px 12px" } }, /* @__PURE__ */ React.createElement(SoortKeuze, { soort, setSoort, stijl: { marginBottom: 10 } }), soort === "wedstrijd" && /* @__PURE__ */ React.createElement(TegenstanderVelden, { velden, setVelden }), u && /* @__PURE__ */ React.createElement("div", { style: { marginTop: 8, textAlign: "center", fontSize: 15, fontWeight: "bold", color: uitslagKleur(u) } }, uitslagNaam(u), " · ", partijScore(p), "–", tg.car), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 6, marginTop: 10 } }, /* @__PURE__ */ React.createElement(
     "button",
     {
       onClick: function() {
         const w = {};
-        w[p.id] = { soort, tegen: tg };
+        w[p.id] = Object.assign({ soort, tegen: tg }, soort === "wedstrijd" && (mijnDoel || p.doelType === "caramboles") ? dv : null);
         wijzig(w);
         onKlaar();
       },

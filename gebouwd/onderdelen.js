@@ -21,7 +21,8 @@ function uitslagNaam(u) {
 function uitslagKleur(u) {
   return u === "gewonnen" ? GRNT : u === "verloren" ? ROOD : GOUD;
 }
-function TegenstanderVelden({ velden, setVelden, mijnDoel }) {
+function TegenstanderVelden({ velden, setVelden }) {
+  const mijnDoel = mijnTeMaken(velden);
   const zet = function(k, v) {
     const n = Object.assign({}, velden);
     n[k] = v;
@@ -35,12 +36,18 @@ function TegenstanderVelden({ velden, setVelden, mijnDoel }) {
     zet("car", getal(e.target.value));
   }, style: Object.assign({ marginTop: 3 }, veld) })), /* @__PURE__ */ React.createElement("label", { style: { flex: 1, minWidth: 0, fontSize: 12, color: WITD } }, t("Te maken"), /* @__PURE__ */ React.createElement("input", { "data-tegen-doel": true, inputMode: "numeric", value: velden.doel, placeholder: mijnDoel ? String(mijnDoel) : "", onChange: function(e) {
     zet("doel", getal(e.target.value));
-  }, style: Object.assign({ marginTop: 3 }, veld) }))), /* @__PURE__ */ React.createElement("label", { style: { display: "block", fontSize: 12, color: WITD } }, t("Naam"), /* @__PURE__ */ React.createElement("input", { "data-tegen-naam": true, value: velden.naam, maxLength: 40, onChange: function(e) {
+  }, style: Object.assign({ marginTop: 3 }, veld) }))), /* @__PURE__ */ React.createElement("label", { style: { display: "block", fontSize: 12, color: WITD, marginBottom: 8 } }, t("Naam"), /* @__PURE__ */ React.createElement("input", { "data-tegen-naam": true, value: velden.naam, maxLength: 40, onChange: function(e) {
     zet("naam", e.target.value);
+  }, style: Object.assign({ marginTop: 3 }, veld) })), /* @__PURE__ */ React.createElement("label", { style: { display: "block", fontSize: 12, color: WITD } }, t("Jouw te maken (mag leeg blijven)"), /* @__PURE__ */ React.createElement("input", { "data-mijn-doel": true, inputMode: "numeric", value: velden.mijn || "", onChange: function(e) {
+    zet("mijn", getal(e.target.value));
   }, style: Object.assign({ marginTop: 3 }, veld) })));
 }
-function veldenVanTegen(tg) {
-  return { car: tg && typeof tg.car === "number" ? String(tg.car) : "", doel: tg && tg.doel ? String(tg.doel) : "", naam: tg && tg.naam || "" };
+function veldenVanTegen(tg, mijn) {
+  return { car: tg && typeof tg.car === "number" ? String(tg.car) : "", doel: tg && tg.doel ? String(tg.doel) : "", naam: tg && tg.naam || "", mijn: mijn ? String(mijn) : "" };
+}
+function mijnTeMaken(v) {
+  const n = parseInt(v && v.mijn || "", 10);
+  return n > 0 ? n : null;
 }
 function tegenVanVelden(v, mijnDoel) {
   const o = {};

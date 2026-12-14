@@ -20,17 +20,19 @@ function PartijLabels({p,punten,gedropt}){
 function WedstrijdBewerken({p,onKlaar}){
   const wijzig=useContext(PartijWijzigContext);
   const [soort,setSoort]=useState(partijSoort(p));
-  const [velden,setVelden]=useState(veldenVanTegen(p.tegen));
-  const mijnDoel=p.doelType==="caramboles"?p.doel:null;
+  const [velden,setVelden]=useState(veldenVanTegen(p.tegen,p.doelType==="caramboles"?p.doel:null));
+  const mijnDoel=mijnTeMaken(velden);
+  // Jouw te maken staat in p.doel/p.doelType; leeg = het aantal beurten, zoals bij een partij zonder doel
+  const dv=mijnDoel?{doel:mijnDoel,doelType:"caramboles"}:{doel:p.beurten.length,doelType:"beurten"};
   const tg=soort==="wedstrijd"?tegenVanVelden(velden,mijnDoel):null;
-  const u=tg?partijUitslag(Object.assign({},p,{soort:"wedstrijd",tegen:tg})):null;
+  const u=tg?partijUitslag(Object.assign({},p,dv,{soort:"wedstrijd",tegen:tg})):null;
   return(
     <div data-wedstrijd-bewerken style={{marginTop:8,background:"rgba(0,0,0,0.2)",border:"1px solid "+KBDR,borderRadius:8,padding:"10px 12px"}}>
       <SoortKeuze soort={soort} setSoort={setSoort} stijl={{marginBottom:10}}/>
-      {soort==="wedstrijd"&&<TegenstanderVelden velden={velden} setVelden={setVelden} mijnDoel={mijnDoel}/>}
+      {soort==="wedstrijd"&&<TegenstanderVelden velden={velden} setVelden={setVelden}/>}
       {u&&<div style={{marginTop:8,textAlign:"center",fontSize:15,fontWeight:"bold",color:uitslagKleur(u)}}>{uitslagNaam(u)} · {partijScore(p)}–{tg.car}</div>}
       <div style={{display:"flex",gap:6,marginTop:10}}>
-        <button onClick={function(){const w={};w[p.id]={soort:soort,tegen:tg};wijzig(w);onKlaar();}}
+        <button onClick={function(){const w={};w[p.id]=Object.assign({soort:soort,tegen:tg},soort==="wedstrijd"&&(mijnDoel||p.doelType==="caramboles")?dv:null);wijzig(w);onKlaar();}}
           style={{flex:1,padding:8,background:"var(--c-2d4a1e)",border:"1px solid "+GOUD,borderRadius:6,color:GOUD,cursor:"pointer",fontFamily:"inherit",fontSize:14}}>{t("Opslaan")}</button>
         <button onClick={onKlaar} style={{flex:1,padding:8,background:"none",border:"1px solid "+KBDR,borderRadius:6,color:WITD,cursor:"pointer",fontFamily:"inherit",fontSize:14}}>{t("Annuleer")}</button>
       </div>

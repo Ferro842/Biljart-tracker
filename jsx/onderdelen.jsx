@@ -31,7 +31,8 @@ function uitslagNaam(u){return u==="gewonnen"?t("Gewonnen"):u==="verloren"?t("Ve
 function uitslagKleur(u){return u==="gewonnen"?GRNT:u==="verloren"?ROOD:GOUD;}
 // Tegenstander bij een wedstrijd (allemaal optioneel): caramboles, te maken en naam. Waarden als tekst, zodat een
 // leeg veld leeg mag blijven; omzetten met tegenVanVelden().
-function TegenstanderVelden({velden,setVelden,mijnDoel}){
+function TegenstanderVelden({velden,setVelden}){
+  const mijnDoel=mijnTeMaken(velden);
   const zet=function(k,v){const n=Object.assign({},velden);n[k]=v;setVelden(n);};
   const veld={width:"100%",boxSizing:"border-box",padding:"9px 10px",borderRadius:6,border:"1px solid "+KBDR,background:"rgba(0,0,0,0.3)",color:WIT,fontSize:16,fontFamily:"inherit"};
   const getal=function(v){return v.replace(/[^0-9]/g,"").slice(0,4);};
@@ -46,13 +47,19 @@ function TegenstanderVelden({velden,setVelden,mijnDoel}){
           <input data-tegen-doel inputMode="numeric" value={velden.doel} placeholder={mijnDoel?String(mijnDoel):""} onChange={function(e){zet("doel",getal(e.target.value));}} style={Object.assign({marginTop:3},veld)}/>
         </label>
       </div>
-      <label style={{display:"block",fontSize:12,color:WITD}}>{t("Naam")}
+      <label style={{display:"block",fontSize:12,color:WITD,marginBottom:8}}>{t("Naam")}
         <input data-tegen-naam value={velden.naam} maxLength={40} onChange={function(e){zet("naam",e.target.value);}} style={Object.assign({marginTop:3},veld)}/>
+      </label>
+      {/* Jouw eigen te maken caramboles: alleen nodig voor een uitslag met handicap (vervangt het partijdoel vooraf) */}
+      <label style={{display:"block",fontSize:12,color:WITD}}>{t("Jouw te maken (mag leeg blijven)")}
+        <input data-mijn-doel inputMode="numeric" value={velden.mijn||""} onChange={function(e){zet("mijn",getal(e.target.value));}} style={Object.assign({marginTop:3},veld)}/>
       </label>
     </div>
   );
 }
-function veldenVanTegen(tg){return{car:tg&&typeof tg.car==="number"?String(tg.car):"",doel:tg&&tg.doel?String(tg.doel):"",naam:(tg&&tg.naam)||""};}
+function veldenVanTegen(tg,mijn){return{car:tg&&typeof tg.car==="number"?String(tg.car):"",doel:tg&&tg.doel?String(tg.doel):"",naam:(tg&&tg.naam)||"",mijn:mijn?String(mijn):""};}
+// Jouw te maken uit de velden (getal of null)
+function mijnTeMaken(v){const n=parseInt((v&&v.mijn)||"",10);return n>0?n:null;}
 // Velden → p.tegen; zonder caramboles geen uitslag, maar een naam alleen mag ook. Leeg te maken = gelijk aan jouw te maken.
 function tegenVanVelden(v,mijnDoel){
   const o={};

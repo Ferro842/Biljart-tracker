@@ -3,9 +3,10 @@
 // schermen krijgen die als één object `spel` mee en halen er bovenaan uit wat ze nodig hebben.
 // JSX (vooraf omgezet door bouw-jsx.js), na jsx/tabs.jsx.
 
-// Spelen, voor de start: tafelmaat, partijdoel en Start partij (je klasse staat rechtsboven in de kop)
+// Spelen, voor de start: wedstrijd of training, tafelmaat en Start partij (je klasse staat rechtsboven in de kop).
+// Geen partijdoel meer vooraf (14 dec 2026).
 function SetupScherm({spel}){
-  const {doel,doelType,huidigeDiscipline,lp,niveau,setBeurtNr,setCar,setConfPartij,setDoel,setDoelType,setFase,setInp,setLp,setNiveauOpen,setSel,setTafel,setUitlegOpen,setBriefjeOpen,soort,setSoort,tafel,totCarLp,weergaveTip,zieWeergaveTip,appTip,zieAppTip,backupHerinnering,maakBackupNu,backupLater}=spel;
+  const {huidigeDiscipline,lp,niveau,setBeurtNr,setCar,setConfPartij,setFase,setInp,setLp,setNiveauOpen,setSel,setTafel,setUitlegOpen,setBriefjeOpen,soort,setSoort,tafel,totCarLp,weergaveTip,zieWeergaveTip,appTip,zieAppTip,backupHerinnering,maakBackupNu,backupLater}=spel;
   const kopBlok=useContext(KopContext);
   const [bevestigNieuw,setBevestigNieuw]=useState(false); // Start partij terwijl er nog een partij loopt
   const startNieuw=function(){setBevestigNieuw(false);setLp([]);setBeurtNr(1);setCar(0);setInp("0");setSel(new Set());setFase("invoer");};
@@ -96,31 +97,6 @@ function SetupScherm({spel}){
           })}
         </div>}
       </div>
-      <div style={{background:KBG,border:"1px solid "+KBDR,borderRadius:10,padding:"10px 14px"}}>
-        <div style={{fontSize:13,textTransform:"uppercase",letterSpacing:2,color:WITD,marginBottom:6}}>{t("Partij doel")}</div>
-        <div style={{display:"flex",gap:8,marginBottom:10}}>
-          <button style={{flex:1,padding:"8px 8px",background:doelType==="beurten"?"var(--c-2d4a1e)":"none",border:"1px solid "+(doelType==="beurten"?GOUD:KBDR),borderRadius:8,color:doelType==="beurten"?GOUD:WITD,cursor:"pointer",fontFamily:"inherit",fontSize:15}}
-            onClick={function(){setDoelType("beurten");}}>{t("Beurten")}</button>
-          <button style={{flex:1,padding:"8px 8px",background:doelType==="caramboles"?"var(--c-2d4a1e)":"none",border:"1px solid "+(doelType==="caramboles"?GOUD:KBDR),borderRadius:8,color:doelType==="caramboles"?GOUD:WITD,cursor:"pointer",fontFamily:"inherit",fontSize:15}}
-            onClick={function(){setDoelType("caramboles");}}>{t("Caramboles")}</button>
-        </div>
-        <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:20,marginBottom:10}}>
-          <button className="plusmin-btn" style={{width:38,height:38,borderRadius:"50%",background:"none",border:"2px solid "+GOUD,color:GOUD,fontSize:22,cursor:"pointer"}}
-            onClick={function(){setDoel(function(n){return Math.max(5,n-5);});}}>-</button>
-          <div style={{textAlign:"center",width:100}}>
-            <div style={{fontSize:32,fontWeight:"bold",color:WIT,lineHeight:1}}>{doel}</div>
-            <div style={{fontSize:13,color:WITD,marginTop:2}}>{doelType==="beurten"?t("beurten"):t("caramboles")}</div>
-          </div>
-          <button className="plusmin-btn" style={{width:38,height:38,borderRadius:"50%",background:"none",border:"2px solid "+GOUD,color:GOUD,fontSize:22,cursor:"pointer"}}
-            onClick={function(){setDoel(function(n){return n+5;});}}>+</button>
-        </div>
-        <div style={{display:"flex",gap:6}}>
-          {(doelType==="beurten"?[15,20,25,30]:[50,75,100,150]).map(function(n){
-            return <button key={n} style={{flex:1,padding:"7px 0",background:doel===n?"var(--c-2d4a1e)":"none",border:"1px solid "+(doel===n?GOUD:KBDR),borderRadius:6,color:doel===n?GOUD:WITD,cursor:"pointer",fontFamily:"inherit",fontSize:14}}
-              onClick={function(){setDoel(n);}}>{n}</button>;
-          })}
-        </div>
-      </div>
       {/* Start partij blijft onderaan in beeld, ook als het scherm te klein is (bijv. iPhone SE met extra grote tekst) */}
       <button style={{position:"sticky",bottom:0,zIndex:2,flexShrink:0,padding:18,background:"linear-gradient(135deg,"+GOUD+","+GOUDL+")",border:"none",borderRadius:12,color:G,fontSize:17,fontWeight:"bold",cursor:"pointer",fontFamily:"inherit",boxShadow:"0 -6px 14px "+G}}
         onClick={function(){if(lp.length>0)setBevestigNieuw(true);else startNieuw();}}>
@@ -141,7 +117,7 @@ function SetupScherm({spel}){
 // Spelen, tijdens de partij: tellers, caramboles invoeren, hints en grafiek van de lopende partij
 function InvoerScherm({spel}){
   const spelAan=useContext(SpelContext);
-  const {alleP,beurtNr,car,doel,doelType,eenvoudig,huidigeDiscipline,huidigeRecords,inp,inputRef,lp,niveau,noteer,progPct,setBeurtNr,setCar,setFase,setInp,setLp,stL,tafel,tijdsvensterMaanden,totCarLp,straf,setStraf}=spel;
+  const {alleP,beurtNr,car,eenvoudig,huidigeDiscipline,huidigeRecords,inp,inputRef,lp,niveau,noteer,setBeurtNr,setCar,setFase,setInp,setLp,stL,tafel,tijdsvensterMaanden,totCarLp,straf,setStraf}=spel;
   // Vierbal: strafpunten (speelbal raakte de speelbal van de tegenstander) gaan van de partijscore af
   const isVierbal=huidigeDiscipline==="vierbal";
   const strafLp=lp.reduce(function(a,b){return a+(b.straf||0);},0);
@@ -163,9 +139,6 @@ function InvoerScherm({spel}){
   }
   return(
     <div style={{flex:1,display:"flex",flexDirection:"column",overflow:"hidden"}}>
-      <div style={{height:3,background:KBDR,flexShrink:0}}>
-        <div style={{height:3,background:GOUD,width:progPct+"%",transition:"width 0.3s"}}/>
-      </div>
       <div style={{padding:"10px 12px 6px",flexShrink:0}}>
         {spelAan&&<div style={{display:"flex",justifyContent:"space-between",alignItems:"center",background:"var(--c-182e14)",border:"1px solid "+GOUD,borderRadius:8,padding:"7px 10px",marginBottom:6}}>
           <span style={{fontSize:12,color:WITD}}>🎖️ {t("Deze partij:")} <strong style={{color:GOUD}}>{partijPunten}pt</strong></span>
@@ -312,9 +285,6 @@ function InvoerScherm({spel}){
             if(gemTNu>gemENu&&stL&&parseFloat(stL.gemPerBeurt)>huidigeRecords.totaalGem){
               hints.push(spelAan&&"📈 "+t("Sterke 2e helft:")+" "+getalTekst(gemENu,2)+" → "+getalTekst(gemTNu,2));
             }
-          }
-          if(doel&&doelType==="caramboles"){
-            if(totCarLp<doel)hints.push("🎯 "+t("Nog {n} caramboles tot je doel",{n:doel-totCarLp}));
           }
           const zichtbaar=hints.filter(Boolean); // badge-hints zijn false als het spelelement uit staat
           if(zichtbaar.length===0)return null;

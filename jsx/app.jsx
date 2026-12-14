@@ -1,5 +1,5 @@
 // Ophogen bij elke wijziging: staat onderaan de Stats-tab, zo zie je op de telefoon welke versie geladen is
-const APP_VERSIE="2026-11-25.1";
+const APP_VERSIE="2026-12-14.1";
 
 function BiljartTracker(){
   const [data,setData]=useState(null);
@@ -13,12 +13,10 @@ function BiljartTracker(){
   const [andersGoed,setAndersGoed]=useState("");
   const [fase,setFase]=useState("setup");
   const [lp,setLp]=useState([]);
-  const [doel,setDoel]=useState(25);
-  const [doelType,setDoelType]=useState("beurten");
   const [tafelKeuze,setTafel]=useState("210"); // gekozen tafel; een kadervariant heeft een vaste tafel (zie tafel hieronder)
   const [confPartij,setConfPartij]=useState(false);
   const [soort,setSoort]=useState("training"); // wedstrijd of training; begint met wat je de vorige keer koos (data.laatsteSoort)
-  const [tegenVelden,setTegenVelden]=useState({car:"",doel:"",naam:""}); // tegenstander, in te vullen bij Afsluiten
+  const [tegenVelden,setTegenVelden]=useState({car:"",doel:"",naam:"",mijn:""}); // tegenstander en jouw te maken, in te vullen bij Afsluiten
   const [seizoenArchiefOpen,setSeizoenArchiefOpen]=useState(false);
   const [onboardingStap,setOnboardingStap]=useState(0);
   // iCloud-back-up (js/opslag.js): opnieuw tekenen als de status of de laatste kopie verandert
@@ -125,8 +123,6 @@ function BiljartTracker(){
     if(lo&&Array.isArray(lo.beurten)&&lo.beurten.length>0){
       setLp(lo.beurten);setBeurtNr(lo.beurten.length+1);
       if(lo.tafel)setTafel(lo.tafel);
-      if(lo.doel)setDoel(lo.doel);
-      if(lo.doelType)setDoelType(lo.doelType);
       // De lopende partij bepaalt de soort (training staat er niet bij): anders zou laatsteSoort er een wedstrijd van maken
       setSoort(lo.soort==="wedstrijd"?"wedstrijd":"training");
     }
@@ -135,14 +131,14 @@ function BiljartTracker(){
   // Alleen opslaan als er echt iets veranderd is; zonder lopende partij verdwijnt het veld weer.
   useEffect(function(){
     if(!data)return;
-    const lopend=lp.length>0?Object.assign({beurten:lp,tafel:tafel,doel:doel,doelType:doelType},soort==="wedstrijd"?{soort:soort}:null):null;
+    const lopend=lp.length>0?Object.assign({beurten:lp,tafel:tafel},soort==="wedstrijd"?{soort:soort}:null):null;
     if(JSON.stringify(data.lopendePartij||null)===JSON.stringify(lopend))return;
     const nd=Object.assign({},data);
     if(lopend)nd.lopendePartij=lopend;else delete nd.lopendePartij;
     setData(nd);slaOp(nd);
-  },[data,lp,tafel,doel,doelType,soort]);
+  },[data,lp,tafel,soort]);
   // Geen lopende partij meer (afgesloten of opnieuw begonnen): de ingevulde tegenstander hoort daar niet meer bij
-  useEffect(function(){if(!lp.length)setTegenVelden({car:"",doel:"",naam:""});},[lp.length]);
+  useEffect(function(){if(!lp.length)setTegenVelden({car:"",doel:"",naam:"",mijn:""});},[lp.length]);
   // Laken-kleur van de gekozen discipline (vóór het tekenen, dus zonder groene flits); met het kader-keuzemenu
   // open al rood, bij annuleren weer terug
   const themaDiscipline=kaderKiezerOpen?"kader":huidigeDiscplineVoorLading;
@@ -158,8 +154,12 @@ function BiljartTracker(){
   const stL=stat(lp,huidigeDiscipline);
   // Partijscore: caramboles min strafpunten (vierbal); gemiddelde en niveau gaan over de caramboles zelf
   const totCarLp=lp.reduce(function(a,b){return a+b.caramboles-(b.straf||0);},0);
-  const voortgang=doelType==="beurten"?lp.length:totCarLp;
-  const progPct=Math.min(100,Math.round(voortgang/doel*100));
+  // Geen partijdoel vooraf (14 dec 2026). p.doel/p.doelType blijven bestaan: bij een wedstrijd met "Jouw te maken"
+  // dat aantal (caramboles), anders het aantal gespeelde beurten.
+  function doelVelden(){
+    const mijn=soort==="wedstrijd"?mijnTeMaken(tegenVelden):null;
+    return mijn?{doel:mijn,doelType:"caramboles"}:{doel:lp.length,doelType:"beurten"};
+  }
 
   function toggle(key){setSel(function(prev){const n=new Set(prev);n.has(key)?n.delete(key):n.add(key);return n;});}
 
@@ -254,11 +254,12 @@ function BiljartTracker(){
   function sluit(){
     if(!lp.length){setConfPartij(false);return;}
     const st=stat(lp,huidigeDiscipline);
-    const p=Object.assign({id:data.huidigeId,datum:new Date().toISOString(),tafel:tafel,doel:doel,doelType:doelType,discipline:huidigeDiscipline,beurten:lp,soort:soort},st);
-    const tegen=soort==="wedstrijd"?tegenVanVelden(tegenVelden,doelType==="caramboles"?doel:null):null;
+    const dv=doelVelden();
+    const p=Object.assign({id:data.huidigeId,datum:new Date().toISOString(),tafel:tafel,doel:dv.doel,doelType:dv.doelType,discipline:huidigeDiscipline,beurten:lp,soort:soort},st);
+    const tegen=soort==="wedstrijd"?tegenVanVelden(tegenVelden,mijnTeMaken(tegenVelden)):null;
     if(tegen)p.tegen=tegen;
     bewaarPartij(p,{lopendeWeg:true});
-    setTegenVelden({car:"",doel:"",naam:""});
+    setTegenVelden({car:"",doel:"",naam:"",mijn:""});
     setLp([]);setBeurtNr(1);setCar(0);setStraf(0);setInp("0");setSel(new Set());
     setConfPartij(false);setFase("setup");
   }
@@ -312,6 +313,7 @@ function BiljartTracker(){
       if(!w)return p;
       const n=Object.assign({},p);
       if(w.soort)n.soort=w.soort;
+      if(w.doel&&w.doelType){n.doel=w.doel;n.doelType=w.doelType;} // jouw te maken, achteraf aangepast
       if("tegen" in w){if(w.tegen)n.tegen=w.tegen;else delete n.tegen;}
       return n;
     })});
@@ -429,7 +431,7 @@ function BiljartTracker(){
   }
 
   // Alles wat de Spelen-schermen (jsx/spelen.jsx) nodig hebben
-  const spel={alleP,andersGemist,andersGoed,beurtNr,car,straf,setStraf,doel,doelType,huidigeDiscipline,huidigeRecords,inp,inputRef,lp,niveau,noteer,eenvoudig,progPct,sel,setAndersGemist,setAndersGoed,setBeurtNr,setCar,setConfPartij,setDoel,setDoelType,setFase,setInp,setLp,setNiveauOpen,setSel,setTafel,setUitlegOpen,setBriefjeOpen,soort,setSoort,stL,weergaveTip,zieWeergaveTip,appTip,zieAppTip,backupHerinnering,maakBackupNu,backupLater,tafel,tijdsvensterMaanden,toggle,totCarLp};
+  const spel={alleP,andersGemist,andersGoed,beurtNr,car,straf,setStraf,huidigeDiscipline,huidigeRecords,inp,inputRef,lp,niveau,noteer,eenvoudig,sel,setAndersGemist,setAndersGoed,setBeurtNr,setCar,setConfPartij,setFase,setInp,setLp,setNiveauOpen,setSel,setTafel,setUitlegOpen,setBriefjeOpen,soort,setSoort,stL,weergaveTip,zieWeergaveTip,appTip,zieAppTip,backupHerinnering,maakBackupNu,backupLater,tafel,tijdsvensterMaanden,toggle,totCarLp};
 
   // Naam in een segment: een onzichtbare vette kopie houdt de breedte vast, zodat er bij wisselen niets verspringt
   const segmentTekst=function(naam){
@@ -614,11 +616,11 @@ function BiljartTracker(){
             {/* Wedstrijd of training; bij een wedstrijd eventueel de score van de tegenstander (alles optioneel) */}
             <SoortKeuze soort={soort} setSoort={setSoort} stijl={{marginBottom:12}}/>
             {soort==="wedstrijd"&&(function(){
-              const mijnDoel=doelType==="caramboles"?doel:null;
+              const mijnDoel=mijnTeMaken(tegenVelden),dv=doelVelden();
               const tg=tegenVanVelden(tegenVelden,mijnDoel);
-              const u=tg?partijUitslag({soort:"wedstrijd",beurten:lp,doel:doel,doelType:doelType,tegen:tg}):null;
+              const u=tg?partijUitslag({soort:"wedstrijd",beurten:lp,doel:dv.doel,doelType:dv.doelType,tegen:tg}):null;
               return <div style={{marginBottom:14}}>
-                <TegenstanderVelden velden={tegenVelden} setVelden={setTegenVelden} mijnDoel={mijnDoel}/>
+                <TegenstanderVelden velden={tegenVelden} setVelden={setTegenVelden}/>
                 {u&&<div data-uitslag-voorbeeld style={{marginTop:10,textAlign:"center",fontSize:16,fontWeight:"bold",color:uitslagKleur(u)}}>{uitslagNaam(u)} · {totCarLp}–{tg.car}</div>}
               </div>;
             })()}

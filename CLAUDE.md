@@ -93,6 +93,11 @@ Top-level `const`/`let` moeten over alle bestanden uniek zijn (anders een fout b
   (`WedstrijdenAanvinken`, Log en Stats → Je niveau); opslaan via `PartijWijzigContext` = `wijzigPartijen({id:{soort,tegen}})`.
   Stats → Je niveau: "Alle partijen / Alleen wedstrijden" (`data-niveau-soort`, pas met wedstrijden) en `wedstrijdOverzicht()`
   (uitslagen, gemiddelde wedstrijd tegenover training). Je klasse bovenin blijft over alle partijen gaan.
+- Geen partijdoel vooraf (14 dec 2026): het blok "Partij doel" op Spelen, de voortgangsbalk en de hint "nog n caramboles"
+  zijn weg; `lopendePartij` heeft geen `doel`/`doelType` meer (oude waarden worden genegeerd). `p.doel`/`p.doelType` blijven:
+  bij een wedstrijd met "Jouw te maken" (`data-mijn-doel` in `TegenstanderVelden`, `mijnTeMaken()`, veld `mijn`) dat aantal
+  als caramboles, anders het aantal gespeelde beurten (`doelVelden()` in app.jsx). Achteraf aan te passen via
+  `WedstrijdBewerken` (`wijzigPartijen` neemt `doel`/`doelType` over).
 - Seizoenen: `data.seizoenen` [{id,naam,startDatum,eindDatum}]. "Seizoen afsluiten" (Stats) vraagt de begindatum van
   het nieuwe seizoen (standaard nu; eerder kan, bijv. om een grens te herstellen). "Laatste seizoensgrens ongedaan
   maken" staat in het archiefvenster (niet direct onder de knoppen: was per ongeluk aan te tikken).
@@ -201,7 +206,7 @@ Top-level `const`/`let` moeten over alle bestanden uniek zijn (anders een fout b
   vorm-instelling en geeft `eerder` ({op,venster}) als het nu niet gehaald is: `venster` = een andere vorm-instelling (10/20/30/alles)
   die het doel nú wel haalt ("Over je laatste 10 partijen haal je dit doel wel"), anders alleen de datum ("Op {d} al eens gehaald,
   maar met je huidige vorm nu niet"; DoelRing, `data-doel-eerder`); ring in het klasse-overzicht
-  (`NiveauOverzicht`, knop rechtsboven; daar ook de keuze 10/20/30/alle voor je vorm) via `mijnDoel`; let op: `doel`/`setDoel` zijn het partijdoel). Het beginpunt rekent `mijnDoel` (index.html) steeds opnieuw uit
+  (`NiveauOverzicht`, knop rechtsboven; daar ook de keuze 10/20/30/alle voor je vorm) via `mijnDoel`). Het beginpunt rekent `mijnDoel` (index.html) steeds opnieuw uit
   met de huidige vorm-instelling over de partijen van vóór `gezet`; de bewaarde `start` alleen als terugval. Anders springt
   het percentage mee als je de vorm-instelling wisselt (gebeurde: begin over alle partijen, vorm over 10). "Je seizoen in beeld" opent vanzelf na Seizoen afsluiten
   (`berekenSeizoenVerhaal` in `js/berekeningen.js`). Partijkaart via "📤 Deel als kaart" (samenvatting, partijregels).

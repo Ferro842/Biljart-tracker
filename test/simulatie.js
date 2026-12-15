@@ -19,7 +19,8 @@
   k("Libre").click();await w(200);k("Dash").click();await w(400);if(k("✨ Inzicht")){k("✨ Inzicht").click();await w(300);}
   uit.kaart=!!q("[data-simulatie]");
   const start=q("[data-sim-start]");
-  if(start){start.click();await w(window.__testRustig?400:3600);}
+  let gewacht=0;
+  if(start){start.click();while(gewacht<6000&&!q("[data-sim-klaar=ja]")){await w(100);gewacht+=100;}}
   uit.uitkomst=!!q("[data-sim-klaar=ja]")&&!!q("[data-sim-uitkomst]")&&/8/.test(q("[data-sim-uitkomst]").innerText)&&q("[data-sim-teller]").innerText.split("1000").length===3;
   // Spelen: nodig telt af terwijl je invult, bevestiging na een poedel en na terug
   k("Spelen").click();await w(300);k("Start partij").click();await w(400);
@@ -36,7 +37,14 @@
   uit.lijnGetallen=document.querySelectorAll("#root [data-lijn-getal]").length>=3;
   uit.gemLijn=!!q("[data-gem-lijn]");
   k("terug").click();await w(200);uit.terugGemeld=/Beurt 2 weggehaald/.test(bev());
+  // Scherm aan tijdens het tellen (met een nagemaakt slot), los zodra je het telscherm verlaat
+  const echt=Object.getOwnPropertyDescriptor(Navigator.prototype,"wakeLock");let open=0;
+  Object.defineProperty(navigator,"wakeLock",{configurable:true,value:{request:async function(){open++;return{addEventListener:function(){},release:async function(){open--;}};}}});
   k("terug").click();await w(200);k("terug").click();await w(300);
+  if(SCHERM.slot)schermLos();
+  open=0;k("Start partij").click();await w(300);uit.schermAan=SCHERM.gewenst&&open===1;
+  k("terug").click();await w(300);uit.schermLos=!SCHERM.gewenst&&open===0&&!SCHERM.slot;
+  delete navigator.wakeLock;
   uit.goed=Object.keys(uit).every(function(n){return uit[n]===true;});
   return uit;
 })()

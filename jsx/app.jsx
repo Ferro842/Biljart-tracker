@@ -1,5 +1,5 @@
 // Ophogen bij elke wijziging: staat onderaan de Stats-tab, zo zie je op de telefoon welke versie geladen is
-const APP_VERSIE="2026-12-16.3";
+const APP_VERSIE="2026-12-16.4";
 
 function BiljartTracker(){
   const [data,setData]=useState(null);
@@ -151,6 +151,9 @@ function BiljartTracker(){
   useEffect(function(){document.documentElement.classList.toggle("rustig",!animatiesAan);},[animatiesAan]);
   useEffect(function(){setMenuTijdensSpel(false);},[tab,fase]);
   useEffect(function(){vraagBlijvendeOpslag();},[]);
+  // Scherm aan zolang je aan het tellen bent (js/opslag.js)
+  const telt=tab==="spelen"&&fase!=="setup";
+  useEffect(function(){schermAan(telt);return function(){schermAan(false);};},[telt]);
   if(!data)return <div style={{display:"flex",alignItems:"center",justifyContent:"center",height:"100vh",color:GOUD,fontSize:18,background:G}}>Laden...</div>;
 
   const huidigeDiscipline=huidigeDiscplineVoorLading;
@@ -251,7 +254,9 @@ function BiljartTracker(){
       setTimeout(vraagBeoordeling,4000);
     }
     setData(nd);slaOp(nd);
-    setPartijSamenvatting({partij:p,st:stat(p.beurten,disc),prestatie:prestatie,infoNa:infoNa,nieuweDrop:nieuweDrop,niveauOmhoog:niveauOmhoog});
+    // Voor de grafiek in de samenvatting: alleen de partijen van vóór deze, en de klasse waar je naartoe speelde
+    const stand=berekenTussenstand(nieuweAlleP.slice(0,nieuweAlleP.indexOf(p)),p.tafel||"230");
+    setPartijSamenvatting({stand:stand,volgende:niveauVoor.volgende,partij:p,st:stat(p.beurten,disc),prestatie:prestatie,infoNa:infoNa,nieuweDrop:nieuweDrop,niveauOmhoog:niveauOmhoog});
   }
 
   function sluit(){
@@ -564,7 +569,7 @@ function BiljartTracker(){
         onOngedaan={function(){seizoensplitsingOngedaanMaken();setSeizoenArchiefOpen(false);}}
         onVerhaal={function(s){setSeizoenArchiefOpen(false);setVerhaalSeizoen(s);}}/>}
 
-      {partijSamenvatting&&<PartijSamenvatting partij={partijSamenvatting.partij} st={partijSamenvatting.st} prestatie={partijSamenvatting.prestatie} infoNa={partijSamenvatting.infoNa} nieuweDrop={partijSamenvatting.nieuweDrop} niveauOmhoog={partijSamenvatting.niveauOmhoog} discipline={huidigeDiscipline} onClose={function(){setPartijSamenvatting(null);}}/>}
+      {partijSamenvatting&&<PartijSamenvatting stand={partijSamenvatting.stand} volgende={partijSamenvatting.volgende} partij={partijSamenvatting.partij} st={partijSamenvatting.st} prestatie={partijSamenvatting.prestatie} infoNa={partijSamenvatting.infoNa} nieuweDrop={partijSamenvatting.nieuweDrop} niveauOmhoog={partijSamenvatting.niveauOmhoog} discipline={huidigeDiscipline} onClose={function(){setPartijSamenvatting(null);}}/>}
 
       {niveauUpInfo&&(
         <div onClick={function(){setNiveauUpInfo(null);}}

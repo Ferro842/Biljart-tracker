@@ -8,7 +8,7 @@
   const uit={};
   window.__testRustig=true; // geen optellende cijfers tijdens de tests (die lezen eindwaarden)
   uit.eenvoud=await laad("eenvoud.js"); // eerst: de app zoals gebruikers hem zien (zonder spelelement en animaties)
-  uit.simulatie=await laad("simulatie.js");
+  uit.simulatie=await laad("simulatie.js"); // vóór de rest (heeft de testdata nodig) en zonder partij op te slaan
   window.__testExtras=true; // daarna de uitgezette extra's wél aan, zodat hun tests blijven draaien (zie extrasAan())
   uit.rondgang=await laad("rondgang.js");
   uit.tijdlijn=await laad("tijdlijn.js");

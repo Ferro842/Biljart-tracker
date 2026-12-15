@@ -1,5 +1,5 @@
 // Gebouwd uit jsx/app.jsx door bouw-jsx.js; niet zelf aanpassen.
-const APP_VERSIE = "2026-12-16.3";
+const APP_VERSIE = "2026-12-16.4";
 function BiljartTracker() {
   const [data, setData] = useState(null);
   const [tab, setTab] = useState("spelen");
@@ -152,6 +152,13 @@ function BiljartTracker() {
   useEffect(function() {
     vraagBlijvendeOpslag();
   }, []);
+  const telt = tab === "spelen" && fase !== "setup";
+  useEffect(function() {
+    schermAan(telt);
+    return function() {
+      schermAan(false);
+    };
+  }, [telt]);
   if (!data) return /* @__PURE__ */ React.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "center", height: "100vh", color: GOUD, fontSize: 18, background: G } }, "Laden...");
   const huidigeDiscipline = huidigeDiscplineVoorLading;
   const stL = stat(lp, huidigeDiscipline);
@@ -277,7 +284,8 @@ function BiljartTracker() {
     }
     setData(nd);
     slaOp(nd);
-    setPartijSamenvatting({ partij: p, st: stat(p.beurten, disc), prestatie, infoNa, nieuweDrop, niveauOmhoog });
+    const stand = berekenTussenstand(nieuweAlleP.slice(0, nieuweAlleP.indexOf(p)), p.tafel || "230");
+    setPartijSamenvatting({ stand, volgende: niveauVoor.volgende, partij: p, st: stat(p.beurten, disc), prestatie, infoNa, nieuweDrop, niveauOmhoog });
   }
   function sluit() {
     if (!lp.length) {
@@ -634,7 +642,7 @@ function BiljartTracker() {
         setVerhaalSeizoen(s);
       }
     }
-  ), partijSamenvatting && /* @__PURE__ */ React.createElement(PartijSamenvatting, { partij: partijSamenvatting.partij, st: partijSamenvatting.st, prestatie: partijSamenvatting.prestatie, infoNa: partijSamenvatting.infoNa, nieuweDrop: partijSamenvatting.nieuweDrop, niveauOmhoog: partijSamenvatting.niveauOmhoog, discipline: huidigeDiscipline, onClose: function() {
+  ), partijSamenvatting && /* @__PURE__ */ React.createElement(PartijSamenvatting, { stand: partijSamenvatting.stand, volgende: partijSamenvatting.volgende, partij: partijSamenvatting.partij, st: partijSamenvatting.st, prestatie: partijSamenvatting.prestatie, infoNa: partijSamenvatting.infoNa, nieuweDrop: partijSamenvatting.nieuweDrop, niveauOmhoog: partijSamenvatting.niveauOmhoog, discipline: huidigeDiscipline, onClose: function() {
     setPartijSamenvatting(null);
   } }), niveauUpInfo && /* @__PURE__ */ React.createElement(
     "div",

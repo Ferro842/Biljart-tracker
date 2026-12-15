@@ -318,3 +318,40 @@ function vraagBeoordeling(){
   const P=beoordelingPlugin();
   if(P)P.requestReview().catch(function(e){console.log("Beoordeling:",e);});
 }
+
+// ---- Scherm aan tijdens een partij ----
+// Zolang het telscherm open is mag het toestel niet vanzelf op slot gaan. Website: Screen Wake Lock (alleen via https; valt weg
+// zodra je de app verlaat, daarom opnieuw bij terugkomen of bij de eerste tik). iOS-app: eigen plugin SchermAan
+// (MainViewController.swift). Na SCHERM_AAN_MAX_MS zonder tik mag het scherm weer uit, zodat een vergeten partij de batterij
+// niet leegtrekt; de volgende tik zet het weer aan. Lukt het niet, dan gebeurt er gewoon niets.
+const SCHERM_AAN_MAX_MS=20*60*1000;
+const SCHERM={gewenst:false,slot:null,bezig:false,timer:null,native:false};
+function schermNative(aan){
+  const C=window.Capacitor;
+  if(!IS_NATIVE||!C||!C.nativePromise||(C.getPlatform&&C.getPlatform()!=="ios"))return;
+  if(SCHERM.native===aan)return;
+  SCHERM.native=aan;
+  C.nativePromise("SchermAan","zet",{aan:aan}).catch(function(){}); // oude app zonder de plugin
+}
+async function schermVraag(){
+  if(!SCHERM.gewenst||document.visibilityState!=="visible")return;
+  clearTimeout(SCHERM.timer);SCHERM.timer=setTimeout(schermLos,SCHERM_AAN_MAX_MS);
+  schermNative(true);
+  if(SCHERM.slot||SCHERM.bezig||!navigator.wakeLock)return;
+  SCHERM.bezig=true;
+  try{
+    const slot=await navigator.wakeLock.request("screen");
+    SCHERM.slot=slot;slot.addEventListener("release",function(){if(SCHERM.slot===slot)SCHERM.slot=null;});
+    if(!SCHERM.gewenst)schermLos(); // intussen het telscherm al verlaten
+  }catch(e){} // bijv. batterijbesparing
+  SCHERM.bezig=false;
+}
+function schermLos(){
+  clearTimeout(SCHERM.timer);schermNative(false);
+  const s=SCHERM.slot;SCHERM.slot=null;if(s)s.release().catch(function(){});
+}
+function schermAan(aan){SCHERM.gewenst=aan;if(aan)schermVraag();else schermLos();}
+if(document.addEventListener){ // niet in de tests zonder browser
+  document.addEventListener("visibilitychange",schermVraag);
+  document.addEventListener("pointerup",schermVraag);
+}

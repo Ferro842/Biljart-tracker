@@ -936,5 +936,6 @@ VERTALING.ja={
   "Beurt {n} genoteerd:":"{n}イニング目を記録：",
   "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel, en tegenover je volgende klasse. Dat verschijnt vanaf 3 partijen op een tafel.":"プレー中、アベレージを超えるためにこのイニングで必要な点数と、そのテーブルでのアベレージや最高の試合、次のクラスとの差が分かります。1つのテーブルで3試合から表示されます。",
   "op {k} ({g})":"{k}との差（{g}）",
-  "Vergeleken met je partijen op de {tafel}":"{tafel}テーブルでの試合との比較"
+  "Vergeleken met je partijen op de {tafel}":"{tafel}テーブルでの試合との比較",
+  "Zolang je telt blijft je scherm aan. Tik je 20 minuten niet, dan mag het weer uit.":"記録中は画面がついたままになります。20分間タップしないと、また消えることがあります。"
 };

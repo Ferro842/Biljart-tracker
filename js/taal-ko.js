@@ -928,5 +928,6 @@ VERTALING.ko={
   "Beurt {n} genoteerd:":"{n}번째 이닝 기록됨:",
   "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel, en tegenover je volgende klasse. Dat verschijnt vanaf 3 partijen op een tafel.":"경기 중 에버리지를 넘으려면 이번 이닝에 몇 점이 필요한지, 그 테이블의 에버리지와 최고 경기, 다음 등급에 비해 어떤지 볼 수 있습니다. 한 테이블에서 3경기부터 표시됩니다.",
   "op {k} ({g})":"{k} 대비 ({g})",
-  "Vergeleken met je partijen op de {tafel}":"{tafel} 테이블에서의 경기와 비교"
+  "Vergeleken met je partijen op de {tafel}":"{tafel} 테이블에서의 경기와 비교",
+  "Zolang je telt blijft je scherm aan. Tik je 20 minuten niet, dan mag het weer uit.":"기록하는 동안 화면이 켜져 있습니다. 20분 동안 터치하지 않으면 다시 꺼질 수 있습니다."
 };

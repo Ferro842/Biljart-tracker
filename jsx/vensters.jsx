@@ -1,7 +1,7 @@
 // Vensters (overlays) van Carom Tracker: samenvatting na een partij, welkomstflow, seizoensarchief,
 // badgecatalogus en niveau-overzicht. JSX (vooraf omgezet door bouw-jsx.js), geladen na jsx/onderdelen.jsx.
 
-function PartijSamenvatting({partij,st,prestatie,infoNa,nieuweDrop,niveauOmhoog,discipline,onClose}){
+function PartijSamenvatting({stand,volgende,partij,st,prestatie,infoNa,nieuweDrop,niveauOmhoog,discipline,onClose}){
   const spel=useContext(SpelContext);
   const punten=prestatie?prestatie.punten:0;
   const dec=discipline==="driebanden"?3:2;
@@ -51,6 +51,7 @@ function PartijSamenvatting({partij,st,prestatie,infoNa,nieuweDrop,niveauOmhoog,
           </div>
         </div>
         <div style={{textAlign:"center",fontSize:13,color:WITD,marginBottom:14}}>{t("{b} beurten · {p}x poedel",{b:st.aantalBeurten,p:st.poedels})}{strafTotaal(partij)>0&&<span style={{color:ROOD}}> · {t("{n}x straf",{n:strafTotaal(partij)})}</span>}{spel&&<> · <span style={{color:GOUD,fontWeight:"bold"}}>{t("{n}pt aan badges",{n:punten})}</span></>}</div>
+        {stand&&<div style={{marginBottom:14}}><TussenstandGrafiek beurten={partij.beurten} stand={stand} discipline={discipline} volgende={volgende} tafel={partij.tafel||"230"} klaar={true}/></div>}
         {infoNa&&(
           <div style={{marginBottom:14,background:"rgba(0,0,0,0.2)",borderRadius:10,padding:"10px 12px"}}>
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:6}}>
@@ -196,6 +197,7 @@ function UitlegVenster({eenvoudig,onClose}){
       t("Kies de tafel en tik op Start partij."),
       t("Per beurt: zet je caramboles met + en − (of typ ze) en tik op Noteer."),
       t("Vergist? Tik op terug; de laatste beurt wordt weggehaald."),
+      t("Zolang je telt blijft je scherm aan. Tik je 20 minuten niet, dan mag het weer uit."),
       t("Tijdens een partij zie je bovenin alleen een smalle balk, zodat alles goed in beeld past. Via ☰ Menu kom je bij de andere tabbladen; je partij blijft gewoon staan."),
       t("Klaar: tik rechtsboven op Afsluiten en dan op Opslaan. Stop je tussendoor, dan onthoudt de app de partij."),
       t("Kies Training of Wedstrijd. Bij een wedstrijd kun je bij Afsluiten de score van je tegenstander invullen; dan zie je of je gewonnen hebt. Eerdere partijen vink je aan via Log → Wedstrijden aanvinken."),

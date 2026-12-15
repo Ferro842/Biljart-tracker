@@ -927,5 +927,6 @@ VERTALING.tr={
   "Beurt {n} genoteerd:":"{n}. istaka kaydedildi:",
   "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel, en tegenover je volgende klasse. Dat verschijnt vanaf 3 partijen op een tafel.":"Oynarken ortalamanın üstüne çıkmak için bu istakada kaç sayı gerektiğini ve o masadaki ortalamana ve en iyi maçına ve bir sonraki sınıfına göre durumunu görürsün. Bir masada 3 maçtan itibaren görünür.",
   "op {k} ({g})":"{k} seviyesine göre ({g})",
-  "Vergeleken met je partijen op de {tafel}":"{tafel} masadaki maçlarına göre"
+  "Vergeleken met je partijen op de {tafel}":"{tafel} masadaki maçlarına göre",
+  "Zolang je telt blijft je scherm aan. Tik je 20 minuten niet, dan mag het weer uit.":"Sayı tutarken ekranın açık kalır. 20 dakika dokunmazsan tekrar kapanabilir."
 };

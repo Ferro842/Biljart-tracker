@@ -928,5 +928,6 @@ VERTALING.vi={
   "Beurt {n} genoteerd:":"Đã ghi lượt {n}:",
   "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel, en tegenover je volgende klasse. Dat verschijnt vanaf 3 partijen op een tafel.":"Khi chơi, bạn thấy cần bao nhiêu điểm ở lượt này để vượt trung bình, và bạn đang thế nào so với trung bình và trận hay nhất trên bàn đó, và so với hạng tiếp theo. Phần này hiện từ 3 trận trên một bàn.",
   "op {k} ({g})":"so với {k} ({g})",
-  "Vergeleken met je partijen op de {tafel}":"So với các trận của bạn trên bàn {tafel}"
+  "Vergeleken met je partijen op de {tafel}":"So với các trận của bạn trên bàn {tafel}",
+  "Zolang je telt blijft je scherm aan. Tik je 20 minuten niet, dan mag het weer uit.":"Màn hình luôn sáng khi bạn đang ghi điểm. Nếu bạn không chạm trong 20 phút, màn hình có thể tắt lại."
 };

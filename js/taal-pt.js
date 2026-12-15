@@ -928,5 +928,6 @@ VERTALING.pt={
   "Beurt {n} genoteerd:":"Entrada {n} anotada:",
   "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel, en tegenover je volgende klasse. Dat verschijnt vanaf 3 partijen op een tafel.":"Durante a partida você vê quantos pontos precisa nesta entrada para passar da sua média e como está em relação à sua média e à sua melhor partida naquela mesa, e em relação à sua próxima classe. Isso aparece a partir de 3 partidas em uma mesa.",
   "op {k} ({g})":"em relação a {k} ({g})",
-  "Vergeleken met je partijen op de {tafel}":"Comparado com suas partidas na mesa de {tafel}"
+  "Vergeleken met je partijen op de {tafel}":"Comparado com suas partidas na mesa de {tafel}",
+  "Zolang je telt blijft je scherm aan. Tik je 20 minuten niet, dan mag het weer uit.":"A tela fica ligada enquanto você anota. Se você não tocar nela por 20 minutos, ela pode desligar de novo."
 };

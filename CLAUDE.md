@@ -142,6 +142,11 @@ Top-level `const`/`let` moeten over alle bestanden uniek zijn (anders een fout b
   partijen op die tafel) en je lijn tegenover je gemiddelde, je beste partij en je volgende klasse (`niveau.volgende`,
   blauw). Test: `test/simulatie.js`. Maten in het
   invoerscherm met `vw / var(--zoom)`, gemeten op 375 breed, Extra groot, alle talen.
+- Scherm aan tijdens het tellen (versie 2026-12-16.4): `schermAan()` in `js/opslag.js`, gestuurd door `telt` in app.jsx (tab Spelen,
+  partij bezig). Website: Screen Wake Lock (Safari geeft het alleen na een tik; daarom opnieuw bij elke tik). iOS-app: plugin
+  `SchermAan` in `MainViewController.swift`, dus pas in de eerstvolgende App Store-build. Android-app: nog niet geregeld. Na 20
+  minuten zonder tik weer los. De samenvatting na afloop toont `TussenstandGrafiek` met `klaar` (vergeleken met de partijen
+  ervóór; `stand`/`volgende` uit `bewaarPartij`).
 - Seizoenen: `data.seizoenen` [{id,naam,startDatum,eindDatum}]. "Seizoen afsluiten" (Stats) vraagt de begindatum van
   het nieuwe seizoen (standaard nu; eerder kan, bijv. om een grens te herstellen). "Laatste seizoensgrens ongedaan
   maken" staat in het archiefvenster (niet direct onder de knoppen: was per ongeluk aan te tikken).

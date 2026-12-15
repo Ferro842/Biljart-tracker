@@ -923,5 +923,6 @@ VERTALING.de={
   "Beurt {n} genoteerd:":"Aufnahme {n} notiert:",
   "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel, en tegenover je volgende klasse. Dat verschijnt vanaf 3 partijen op een tafel.":"Während des Spiels siehst du, wie viel du in dieser Aufnahme brauchst, um über deinen Durchschnitt zu kommen, und wie du gegenüber deinem Durchschnitt und deiner besten Partie auf diesem Tisch sowie gegenüber deiner nächsten Klasse stehst. Das erscheint ab 3 Partien auf einem Tisch.",
   "op {k} ({g})":"zu {k} ({g})",
-  "Vergeleken met je partijen op de {tafel}":"Verglichen mit deinen Partien auf dem {tafel}"
+  "Vergeleken met je partijen op de {tafel}":"Verglichen mit deinen Partien auf dem {tafel}",
+  "Zolang je telt blijft je scherm aan. Tik je 20 minuten niet, dan mag het weer uit.":"Solange du zählst, bleibt dein Bildschirm an. Tippst du 20 Minuten nicht, darf er wieder ausgehen."
 };

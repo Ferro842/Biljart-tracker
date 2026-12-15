@@ -32,10 +32,13 @@
   uit.terugWerkt=document.body.textContent.indexOf("2e Beurt")!==-1;
   k("Noteer").click();await w(150);k("Opslaan").click();await w(200);sluit();await w(150);
   k("Afsluiten").click();await w(150);k("Opslaan").click();await w(300);
-  uit.samenvatting=document.body.textContent.indexOf("Partij afgesloten")!==-1;sluit();await w(150);
+  uit.samenvatting=document.body.textContent.indexOf("Partij afgesloten")!==-1;
+  // Grafiek tegenover je gemiddelde, beste partij en volgende klasse; na afloop zonder "nog nodig"
+  uit.samenvattingGrafiek=!!document.querySelector("#root [data-tussenstand]")&&!document.querySelector("#root [data-nodig]");
+  sluit();await w(150);
   const na=data().partijen,p=na[na.length-1];
   uit.opgeslagen=na.length===voor+1&&p.beurten.length===2&&p.beurten[0].caramboles===7&&p.beurten[1].caramboles===0
     &&p.beurten[0].gemist.indexOf("Trekstoot")!==-1&&p.beurten[0].goed.indexOf("Mooi")!==-1;
-  uit.goed=uit.opbouwHint&&uit.typenHoudtFocus&&uit.terugWerkt&&uit.samenvatting&&uit.opgeslagen;
+  uit.goed=uit.opbouwHint&&uit.typenHoudtFocus&&uit.terugWerkt&&uit.samenvatting&&uit.samenvattingGrafiek&&uit.opgeslagen;
   return uit;
 })()

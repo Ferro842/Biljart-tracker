@@ -356,6 +356,9 @@ Lokaal serveren: `python3 -m http.server 8642` in de projectmap, openen op http:
 
 - iOS beginscherm-PWA heeft eigen opslag, los van Safari; een opnieuw toegevoegd icoon start leeg.
 - iOS legt het beginscherm-icoon eenmalig vast; het verandert niet bij een update.
+- iOS 26+ vervaagt de bovenrand van de website vanaf het beginscherm, over de titel in de kop heen. Daarom daar een vast
+  balkje (`.randbalk`, klasse `ios-beginscherm` via `navigator.standalone`, versie 2026-12-15.1); niet in Safari, Android of
+  de App Store-app. Getest op een iPhone 16.
 - GitHub Pages cachet ongeveer 10 minuten; daarom de `?v=`-versie in de script-tags.
   Let op: GitHub Pages negeert `?v=`; vlak na een push kan een telefoon een oud `index.html` met nieuwe `jsx`-bestanden
   combineren. Verandert de vorm van gegevens tussen bestanden (props, callbacks), laat de ontvangende kant dan ook de

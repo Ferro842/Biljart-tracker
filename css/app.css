@@ -8,6 +8,11 @@ body{background:var(--c-1a2e1a);font-family:Georgia,serif;color:#f5f0e8}
 .app{display:flex;flex-direction:column;height:100vh;max-width:480px;margin:0 auto}
 /* Veilige zone rond notch/thuisbalk: bij grotere tekst (zoom op .app) delen door --zoom, anders wordt die rand mee vergroot */
 html.native .app{padding:calc(env(safe-area-inset-top) / var(--zoom,1)) calc(env(safe-area-inset-right) / var(--zoom,1)) calc(env(safe-area-inset-bottom) / var(--zoom,1)) calc(env(safe-area-inset-left) / var(--zoom,1))}
+/* Website op het beginscherm van een iPhone (klasse gezet in index.html): vast balkje bovenaan tegen het vervagende randje
+   van iOS 26+; de app schuift evenveel op, zodat het balkje niets afdekt. Vensters (zIndex 100+) vallen eroverheen. */
+.randbalk{display:none}
+html.ios-beginscherm .randbalk{display:block;position:fixed;top:0;left:0;right:0;height:6px;background:var(--c-1a2e1a);z-index:10;pointer-events:none}
+html.ios-beginscherm .app{padding-top:calc(6px / var(--zoom,1))}
 @media (min-width:700px){
   body{display:flex;justify-content:center}
   .app{max-width:960px;border-left:1px solid var(--c-3a5c35);border-right:1px solid var(--c-3a5c35)}

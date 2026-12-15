@@ -922,5 +922,7 @@ VERTALING.fr={
   "Beurt {n} weggehaald":"Reprise {n} supprimée",
   "Nog geen beurt genoteerd":"Aucune reprise notée",
   "Beurt {n} genoteerd:":"Reprise {n} notée :",
-  "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel. Dat verschijnt vanaf 3 partijen op een tafel.":"Pendant la partie, vous voyez combien il vous faut à cette reprise pour passer au-dessus de votre moyenne, et où vous en êtes par rapport à votre moyenne et à votre meilleure partie sur cette table. Cela apparaît à partir de 3 parties sur une table."
+  "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel, en tegenover je volgende klasse. Dat verschijnt vanaf 3 partijen op een tafel.":"Pendant la partie, vous voyez combien il vous faut à cette reprise pour passer au-dessus de votre moyenne, et où vous en êtes par rapport à votre moyenne et à votre meilleure partie sur cette table, et par rapport à votre prochaine classe. Cela apparaît à partir de 3 parties sur une table.",
+  "op {k} ({g})":"sur {k} ({g})",
+  "Vergeleken met je partijen op de {tafel}":"Par rapport à vos parties sur le {tafel}"
 };

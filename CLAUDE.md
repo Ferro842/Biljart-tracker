@@ -139,7 +139,8 @@ Top-level `const`/`let` moeten over alle bestanden uniek zijn (anders een fout b
   partijen op één tafel; trekt met "dagvorm", anders te smalle band). Invoerscherm: caramboles en gemiddelde groot, balk
   `data-bevestiging` met de zojuist genoteerde (of weggehaalde) beurt, die ook met klasse `rustig` oplicht (terugmelding, geen
   versiering), en `berekenTussenstand()` (vanaf 3 partijen op de tafel): nodig deze beurt voor boven je gemiddelde (laatste 20
-  partijen op die tafel) en je lijn tegenover je gemiddelde en je beste partij. Test: `test/simulatie.js`. Maten in het
+  partijen op die tafel) en je lijn tegenover je gemiddelde, je beste partij en je volgende klasse (`niveau.volgende`,
+  blauw). Test: `test/simulatie.js`. Maten in het
   invoerscherm met `vw / var(--zoom)`, gemeten op 375 breed, Extra groot, alle talen.
 - Seizoenen: `data.seizoenen` [{id,naam,startDatum,eindDatum}]. "Seizoen afsluiten" (Stats) vraagt de begindatum van
   het nieuwe seizoen (standaard nu; eerder kan, bijv. om een grens te herstellen). "Laatste seizoensgrens ongedaan

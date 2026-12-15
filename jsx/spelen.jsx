@@ -205,12 +205,12 @@ function InvoerScherm({spel}){
       </div>
       {/* Onder Noteer: eerst je beurten (grafiek), daaronder de meldingen van het spelelement */}
       <div style={{padding:"8px 12px",flex:1,overflowY:"auto"}}>
-        {stand&&<TussenstandGrafiek beurten={lp} stand={stand} car={car} discipline={huidigeDiscipline}/>}
+        {stand&&<TussenstandGrafiek beurten={lp} stand={stand} car={car} discipline={huidigeDiscipline} volgende={niveau.volgende} tafel={tafel}/>}
         {lp.length>1&&(
           <div style={{background:"var(--c-182e14)",border:"1px solid "+KBDR,borderRadius:8,padding:"6px 8px",marginBottom:6}}>
             <Grafiek beurten={lp} discipline={huidigeDiscipline} gem={stand?stand.gem:null}/>
             <div style={{display:"flex",justifyContent:"space-around",fontSize:13,color:WITD,marginTop:2}}>
-              {[[dInv.opbouwMin+"–"+dInv.opbouwMax,s57,"#4caf50"],[dInv.sterkMin+"–"+dInv.sterkMax,s89,"#e8c96a"],[dInv.topMin+"+",s10,"#ff9f40"]].map(function(arr){
+              {[[dInv.opbouwMin+(dInv.opbouwMax>dInv.opbouwMin?"–"+dInv.opbouwMax:""),s57,"#4caf50"],[dInv.sterkMin+(dInv.sterkMax>dInv.sterkMin?"–"+dInv.sterkMax:""),s89,"#e8c96a"],[dInv.topMin+"+",s10,"#ff9f40"]].map(function(arr){
                 return <span key={arr[0]}>{t("Series van {n}",{n:arr[0]})}: <strong style={{color:arr[1]>0?arr[2]:WITD}}>{arr[1]}</strong></span>;
               })}
             </div>

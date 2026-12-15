@@ -103,12 +103,12 @@ function Grafiek({ beurten, discipline, gem }) {
   const vals = beurten.map((b) => b.caramboles);
   const maxV = Math.max(...vals, 1, gem || 0);
   const lp = 8, tp = 16, H = 36;
-  const ruimte = breedte > 0 ? (breedte - lp - 14) / (vals.length - 1) : 300 / vals.length;
+  const ruimte = breedte > 0 ? (breedte - lp - (gem > 0 ? 44 : 14)) / (vals.length - 1) : 300 / vals.length;
   const ppp = Math.max(6, Math.min(28, ruimte));
   const W = lp + ppp * (vals.length - 1);
   const ps = vals.map((v, i) => lp + i * ppp + "," + (tp + H - v / maxV * H)).join(" ");
   const fs = ppp < 9 ? 7 : ppp < 12 ? 8 : 9;
-  return /* @__PURE__ */ React.createElement("div", { ref: vakRef, "data-grafiek": "", style: { overflowX: ruimte < 6 ? "auto" : "hidden" } }, /* @__PURE__ */ React.createElement("svg", { width: Math.max(W + 8, 40), height: H + tp + 6, style: { overflow: "visible", display: "block" } }, gem > 0 && /* @__PURE__ */ React.createElement("line", { "data-gem-lijn": "", x1: "0", x2: Math.max(W + 8, breedte), y1: tp + H - gem / maxV * H, y2: tp + H - gem / maxV * H, stroke: WITD, strokeWidth: "1", strokeDasharray: "4 4", opacity: "0.6" }), /* @__PURE__ */ React.createElement("polyline", { points: ps, fill: "none", stroke: GOUD, strokeWidth: "1.5", strokeLinejoin: "round" }), vals.map(function(v, i) {
+  return /* @__PURE__ */ React.createElement("div", { ref: vakRef, "data-grafiek": "", style: { overflowX: ruimte < 6 ? "auto" : "hidden" } }, /* @__PURE__ */ React.createElement("svg", { width: Math.max(W + 8, 40), height: H + tp + 6, style: { overflow: "visible", display: "block" } }, gem > 0 && /* @__PURE__ */ React.createElement("line", { "data-gem-lijn": "", x1: "0", x2: Math.max(W + 8, breedte), y1: tp + H - gem / maxV * H, y2: tp + H - gem / maxV * H, stroke: WITD, strokeWidth: "1", strokeDasharray: "4 4", opacity: "0.6" }), gem > 0 && breedte > 0 && ruimte >= 6 && /* @__PURE__ */ React.createElement("text", { x: breedte - 2, y: tp + H - gem / maxV * H - 4, textAnchor: "end", fontSize: "12", fontWeight: "bold", fontFamily: "Georgia,serif", fill: WIT }, getalTekst(gem, discipline === "driebanden" ? 3 : 2)), /* @__PURE__ */ React.createElement("polyline", { points: ps, fill: "none", stroke: GOUD, strokeWidth: "1.5", strokeLinejoin: "round" }), vals.map(function(v, i) {
     const cx = lp + i * ppp, cy = tp + H - v / maxV * H;
     const k = beurtKleur(v, discipline || "libre");
     return React.createElement(

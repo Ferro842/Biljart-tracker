@@ -926,5 +926,7 @@ VERTALING.es={
   "Beurt {n} weggehaald":"Entrada {n} eliminada",
   "Nog geen beurt genoteerd":"Aún no hay entradas anotadas",
   "Beurt {n} genoteerd:":"Entrada {n} anotada:",
-  "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel. Dat verschijnt vanaf 3 partijen op een tafel.":"Mientras juegas ves cuántas carambolas necesitas en esta entrada para superar tu promedio, y cómo vas frente a tu promedio y a tu mejor partida en esa mesa. Aparece a partir de 3 partidas en una mesa."
+  "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel, en tegenover je volgende klasse. Dat verschijnt vanaf 3 partijen op een tafel.":"Mientras juegas ves cuántas carambolas necesitas en esta entrada para superar tu promedio, y cómo vas frente a tu promedio y a tu mejor partida en esa mesa, y frente a tu próxima categoría. Aparece a partir de 3 partidas en una mesa.",
+  "op {k} ({g})":"frente a {k} ({g})",
+  "Vergeleken met je partijen op de {tafel}":"Comparado con tus partidas en la mesa de {tafel}"
 };

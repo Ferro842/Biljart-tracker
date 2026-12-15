@@ -31,6 +31,9 @@
   uit.poedelBevestigd=/Beurt 1 genoteerd: Poedel/.test(bev())&&q("[data-bevestiging]").classList.contains("beurt-flits");
   k("Noteer").click();await w(200);if(k("Opslaan")){k("Opslaan").click();await w(200);}
   uit.tweedePoedel=/Beurt 2 genoteerd: Poedel/.test(bev());
+  uit.volgendeKlasse=!!q("[data-volgende-klasse]")&&/klasse|Klasse/.test(q("[data-volgende-klasse]").innerText);
+  uit.tafelGenoemd=/2,10|2,30|2,55|2,84/.test(q("[data-tussenstand-tafel]").innerText);
+  uit.lijnGetallen=document.querySelectorAll("#root [data-lijn-getal]").length>=3;
   uit.gemLijn=!!q("[data-gem-lijn]");
   k("terug").click();await w(200);uit.terugGemeld=/Beurt 2 weggehaald/.test(bev());
   k("terug").click();await w(200);k("terug").click();await w(300);

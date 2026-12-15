@@ -134,7 +134,7 @@ function SimulatieKaart({ partijen, discipline }) {
     }, style: { width: "100%", padding: 13, background: sim ? "none" : "linear-gradient(135deg," + GOUD + "," + GOUDL + ")", border: "1px solid " + GOUD, borderRadius: 12, color: sim ? GOUD : G, fontSize: 15, fontWeight: "bold", cursor: "pointer", fontFamily: "inherit" } }, sim ? t("Nog eens 1000 partijen") : "▶ " + t("Speel 1000 partijen")), sim && /* @__PURE__ */ React.createElement("div", { style: { fontSize: 11, color: WITD, opacity: 0.8, marginTop: 8, lineHeight: 1.4 } }, t("Een schatting: zo speel je nu, met goede en slechte dagen erbij.")))
   );
 }
-function TussenstandGrafiek({ beurten, stand, car, discipline }) {
+function TussenstandGrafiek({ beurten, stand, car, discipline, volgende, tafel }) {
   const n = beurten.length, [ref, breedte] = useBreedte(n > 0);
   let som = 0;
   const loop = [0].concat(beurten.map(function(b) {
@@ -143,11 +143,12 @@ function TussenstandGrafiek({ beurten, stand, car, discipline }) {
   }));
   const beste = stand.beste, N = Math.max(stand.beurten, n + 2);
   const besteLoop = beste ? [0].concat(beste.loop).slice(0, N + 1) : null;
-  const H = 92, max = Math.max(som, stand.gem * N, besteLoop ? besteLoop[besteLoop.length - 1] : 0, 1);
+  const basis = Math.max(som, stand.gem * N, besteLoop ? besteLoop[besteLoop.length - 1] : 0, 1);
+  const H = 112, max = volgende ? Math.max(basis, Math.min(volgende.gemDrempel * N, basis * 1.25)) : basis, BLAUW = "#8ec5f0";
   const X = function(i) {
-    return 2 + i / N * (breedte - 8);
+    return 2 + i / N * (breedte - 46);
   }, Y = function(v) {
-    return H - 3 - v / max * (H - 10);
+    return H - 4 - v / max * (H - 22);
   };
   const lijn = function(l) {
     return l.map(function(v, i) {
@@ -159,12 +160,32 @@ function TussenstandGrafiek({ beurten, stand, car, discipline }) {
     return { tekst: d > 0 ? "+" + d : d < 0 ? "−" + -d : "0", kleur: d > 0 ? GRNT : d < 0 ? "#e08055" : WIT };
   };
   const vGem = verschil(som - stand.gem * n), vBeste = beste && n <= beste.loop.length && n > 0 ? verschil(som - beste.loop[n - 1]) : null;
+  const vKlasse = volgende ? verschil(som - volgende.gemDrempel * n) : null;
   const tegel = function(naam, v, streep) {
     return /* @__PURE__ */ React.createElement("div", { style: { flex: 1, minWidth: 0 } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 26, fontWeight: "bold", color: v.kleur, lineHeight: 1.1 } }, v.tekst), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12, color: WITD, lineHeight: 1.25 } }, streep, " ", naam));
   };
   const nodig = Math.floor(stand.gem * (n + 1) + 1e-9) + 1 - som - (car || 0);
   const gemTekst = getalTekst(stand.gem, discipline === "driebanden" ? 3 : 2);
-  return /* @__PURE__ */ React.createElement("div", { "data-tussenstand": "", style: { background: "var(--c-182e14)", border: "1px solid " + KBDR, borderRadius: 8, padding: "8px 10px", marginBottom: 6 } }, /* @__PURE__ */ React.createElement("div", { "data-nodig": nodig, style: { fontSize: 15, lineHeight: 1.3, color: nodig > 0 ? WIT : GRNT, fontWeight: "bold" } }, nodig > 0 ? "🎯 " + t("Deze beurt nog {n} nodig voor boven je gemiddelde ({g})", { n: nodig, g: gemTekst }) : "✓ " + t("Na deze beurt sta je boven je gemiddelde ({g})", { g: gemTekst })), n > 0 && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 10, margin: "6px 0 4px" } }, tegel(t("op je gemiddelde partij"), vGem, /* @__PURE__ */ React.createElement("span", { style: { color: WITD } }, "┄")), vBeste && tegel(t("op je beste partij (p{n})", { n: beste.nr }), vBeste, /* @__PURE__ */ React.createElement("span", { style: { color: GRNT } }, "━"))), /* @__PURE__ */ React.createElement("div", { ref }, breedte > 0 && /* @__PURE__ */ React.createElement("svg", { width: breedte, height: H, style: { display: "block" } }, besteLoop && /* @__PURE__ */ React.createElement("polyline", { points: lijn(besteLoop), fill: "none", stroke: GRNT, strokeWidth: "1.5", opacity: "0.6" }), /* @__PURE__ */ React.createElement("line", { x1: X(0), y1: Y(0), x2: X(N), y2: Y(stand.gem * N), stroke: WITD, strokeWidth: "1.5", strokeDasharray: "4 4", opacity: "0.7" }), /* @__PURE__ */ React.createElement("polyline", { points: lijn(loop), fill: "none", stroke: GOUD, strokeWidth: "3", strokeLinejoin: "round", strokeLinecap: "round" }), /* @__PURE__ */ React.createElement("circle", { cx: X(n), cy: Y(som), r: "4.5", fill: GOUDL })))));
+  const dec = discipline === "driebanden" ? 3 : 2;
+  const bijLijn = [{ x: X(N), y: Y(stand.gem * N), tekst: gemTekst, kleur: WIT }];
+  if (besteLoop) bijLijn.push({ x: X(besteLoop.length - 1), y: Y(besteLoop[besteLoop.length - 1]), tekst: getalTekst(beste.gem, dec), kleur: GRNT });
+  if (volgende) {
+    const eind = Math.min(N, max / volgende.gemDrempel);
+    bijLijn.push({ x: X(eind), y: Y(volgende.gemDrempel * eind), tekst: getalTekst(volgende.gemDrempel, dec), kleur: BLAUW });
+  }
+  bijLijn.sort(function(a, b) {
+    return b.y - a.y;
+  });
+  bijLijn.forEach(function(l, i) {
+    l.ty = Math.min(l.y + 4, H - 3);
+    bijLijn.slice(0, i).forEach(function(o) {
+      if (Math.abs(o.x - l.x) < 40 && l.ty > o.ty - 13) l.ty = o.ty - 13;
+    });
+  });
+  const tekstStijl = { fontFamily: "Georgia,serif", fontWeight: "bold", paintOrder: "stroke", stroke: "var(--c-182e14)", strokeWidth: 4 };
+  return /* @__PURE__ */ React.createElement("div", { "data-tussenstand": "", style: { background: "var(--c-182e14)", border: "1px solid " + KBDR, borderRadius: 8, padding: "8px 10px", marginBottom: 6 } }, /* @__PURE__ */ React.createElement("div", { "data-tussenstand-tafel": "", style: { fontSize: 13, color: GOUD, fontWeight: "bold", marginBottom: 4 } }, t("Vergeleken met je partijen op de {tafel}", { tafel: tafelLabel(tafel) })), /* @__PURE__ */ React.createElement("div", { "data-nodig": nodig, style: { fontSize: 15, lineHeight: 1.3, color: nodig > 0 ? WIT : GRNT, fontWeight: "bold" } }, nodig > 0 ? "🎯 " + t("Deze beurt nog {n} nodig voor boven je gemiddelde ({g})", { n: nodig, g: gemTekst }) : "✓ " + t("Na deze beurt sta je boven je gemiddelde ({g})", { g: gemTekst })), n > 0 && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 10, margin: "6px 0 4px" } }, tegel(t("op je gemiddelde partij"), vGem, /* @__PURE__ */ React.createElement("span", { style: { color: WITD } }, "┄")), vBeste && tegel(t("op je beste partij (p{n})", { n: beste.nr }), vBeste, /* @__PURE__ */ React.createElement("span", { style: { color: GRNT } }, "━")), vKlasse && /* @__PURE__ */ React.createElement("div", { "data-volgende-klasse": "", style: { flex: 1, minWidth: 0, display: "flex" } }, tegel(t("op {k} ({g})", { k: volgende.naam, g: getalTekst(volgende.gemDrempel, discipline === "driebanden" ? 3 : 2) }), vKlasse, /* @__PURE__ */ React.createElement("span", { style: { color: BLAUW } }, "━")))), /* @__PURE__ */ React.createElement("div", { ref }, breedte > 0 && /* @__PURE__ */ React.createElement("svg", { width: breedte, height: H, style: { display: "block" } }, besteLoop && /* @__PURE__ */ React.createElement("polyline", { points: lijn(besteLoop), fill: "none", stroke: GRNT, strokeWidth: "1.5", opacity: "0.6" }), /* @__PURE__ */ React.createElement("line", { x1: X(0), y1: Y(0), x2: X(N), y2: Y(stand.gem * N), stroke: WITD, strokeWidth: "1.5", strokeDasharray: "4 4", opacity: "0.7" }), volgende && /* @__PURE__ */ React.createElement("line", { x1: X(0), y1: Y(0), x2: X(N), y2: Y(volgende.gemDrempel * N), stroke: BLAUW, strokeWidth: "1.5", opacity: "0.75" }), /* @__PURE__ */ React.createElement("polyline", { points: lijn(loop), fill: "none", stroke: GOUD, strokeWidth: "3", strokeLinejoin: "round", strokeLinecap: "round" }), /* @__PURE__ */ React.createElement("circle", { cx: X(n), cy: Y(som), r: "4.5", fill: GOUDL }), bijLijn.map(function(l, i) {
+    return /* @__PURE__ */ React.createElement("text", { key: i, "data-lijn-getal": "", x: l.x + 5, y: Math.max(11, l.ty), fontSize: "13", fill: l.kleur, style: tekstStijl }, l.tekst);
+  }), /* @__PURE__ */ React.createElement("text", { "data-lijn-getal": "", x: X(n), y: Math.max(13, Y(som) - 9), textAnchor: "middle", fontSize: "15", fill: GOUDL, style: tekstStijl }, som)))));
 }
 function BeurtBevestiging({ beurten, discipline }) {
   const n = beurten.length, vorige = useRef(n), [weg, setWeg] = useState(null);

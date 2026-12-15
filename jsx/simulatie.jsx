@@ -125,17 +125,21 @@ function SimulatieKaart({partijen,discipline}){
   );
 }
 
-// Invoerscherm: je caramboles opgeteld, tegenover je gemiddelde (stippellijn) en je beste partij op deze tafel
-function TussenstandGrafiek({beurten,stand,car,discipline}){
+// Invoerscherm: je caramboles opgeteld, tegenover je gemiddelde (stippellijn), je beste partij op deze tafel (groen) en het
+// gemiddelde dat hoort bij je volgende klasse (blauw; volgende = niveau, leeg in de hoogste klasse)
+function TussenstandGrafiek({beurten,stand,car,discipline,volgende,tafel}){
   const n=beurten.length,[ref,breedte]=useBreedte(n>0);
   let som=0;const loop=[0].concat(beurten.map(function(b){som+=b.caramboles;return som;}));
   const beste=stand.beste,N=Math.max(stand.beurten,n+2);
   const besteLoop=beste?[0].concat(beste.loop).slice(0,N+1):null;
-  const H=92,max=Math.max(som,stand.gem*N,besteLoop?besteLoop[besteLoop.length-1]:0,1);
-  const X=function(i){return 2+i/N*(breedte-8);},Y=function(v){return H-3-v/max*(H-10);};
+  // Ligt de volgende klasse heel ver weg (libre: 4,00 → 11,00), dan loopt die lijn bovenaan uit beeld in plaats van de rest plat te drukken
+  const basis=Math.max(som,stand.gem*N,besteLoop?besteLoop[besteLoop.length-1]:0,1);
+  const H=112,max=volgende?Math.max(basis,Math.min(volgende.gemDrempel*N,basis*1.25)):basis,BLAUW="#8ec5f0";
+  const X=function(i){return 2+i/N*(breedte-46);},Y=function(v){return H-4-v/max*(H-22);}; // rechts en boven ruimte voor de getallen
   const lijn=function(l){return l.map(function(v,i){return X(i).toFixed(1)+","+Y(v).toFixed(1);}).join(" ");};
   const verschil=function(v){const d=Math.round(v);return{tekst:d>0?"+"+d:d<0?"−"+(-d):"0",kleur:d>0?GRNT:d<0?"#e08055":WIT};};
   const vGem=verschil(som-stand.gem*n),vBeste=beste&&n<=beste.loop.length&&n>0?verschil(som-beste.loop[n-1]):null;
+  const vKlasse=volgende?verschil(som-volgende.gemDrempel*n):null;
   const tegel=function(naam,v,streep){return(
     <div style={{flex:1,minWidth:0}}>
       <div style={{fontSize:26,fontWeight:"bold",color:v.kleur,lineHeight:1.1}}>{v.tekst}</div>
@@ -144,21 +148,37 @@ function TussenstandGrafiek({beurten,stand,car,discipline}){
   // Hoeveel heb je nog nodig om ná deze beurt boven je gemiddelde te staan? Telt mee met wat je nu invult.
   const nodig=Math.floor(stand.gem*(n+1)+1e-9)+1-som-(car||0);
   const gemTekst=getalTekst(stand.gem,discipline==="driebanden"?3:2);
+  // Getal aan het eind van elke lijn: het gemiddelde dat erbij hoort. Liggen ze te dicht bij elkaar, dan schuiven ze uit elkaar.
+  const dec=discipline==="driebanden"?3:2;
+  const bijLijn=[{x:X(N),y:Y(stand.gem*N),tekst:gemTekst,kleur:WIT}];
+  if(besteLoop)bijLijn.push({x:X(besteLoop.length-1),y:Y(besteLoop[besteLoop.length-1]),tekst:getalTekst(beste.gem,dec),kleur:GRNT});
+  if(volgende){ // loopt de lijn bovenaan uit beeld, dan het getal op die plek
+    const eind=Math.min(N,max/volgende.gemDrempel);
+    bijLijn.push({x:X(eind),y:Y(volgende.gemDrempel*eind),tekst:getalTekst(volgende.gemDrempel,dec),kleur:BLAUW});
+  }
+  bijLijn.sort(function(a,b){return b.y-a.y;});
+  bijLijn.forEach(function(l,i){l.ty=Math.min(l.y+4,H-3);bijLijn.slice(0,i).forEach(function(o){if(Math.abs(o.x-l.x)<40&&l.ty>o.ty-13)l.ty=o.ty-13;});});
+  const tekstStijl={fontFamily:"Georgia,serif",fontWeight:"bold",paintOrder:"stroke",stroke:"var(--c-182e14)",strokeWidth:4};
   return(
     <div data-tussenstand="" style={{background:"var(--c-182e14)",border:"1px solid "+KBDR,borderRadius:8,padding:"8px 10px",marginBottom:6}}>
+      <div data-tussenstand-tafel="" style={{fontSize:13,color:GOUD,fontWeight:"bold",marginBottom:4}}>{t("Vergeleken met je partijen op de {tafel}",{tafel:tafelLabel(tafel)})}</div>
       <div data-nodig={nodig} style={{fontSize:15,lineHeight:1.3,color:nodig>0?WIT:GRNT,fontWeight:"bold"}}>
         {nodig>0?"🎯 "+t("Deze beurt nog {n} nodig voor boven je gemiddelde ({g})",{n:nodig,g:gemTekst}):"✓ "+t("Na deze beurt sta je boven je gemiddelde ({g})",{g:gemTekst})}
       </div>
       {n>0&&<><div style={{display:"flex",gap:10,margin:"6px 0 4px"}}>
         {tegel(t("op je gemiddelde partij"),vGem,<span style={{color:WITD}}>┄</span>)}
         {vBeste&&tegel(t("op je beste partij (p{n})",{n:beste.nr}),vBeste,<span style={{color:GRNT}}>━</span>)}
+        {vKlasse&&<div data-volgende-klasse="" style={{flex:1,minWidth:0,display:"flex"}}>{tegel(t("op {k} ({g})",{k:volgende.naam,g:getalTekst(volgende.gemDrempel,discipline==="driebanden"?3:2)}),vKlasse,<span style={{color:BLAUW}}>━</span>)}</div>}
       </div>
       <div ref={ref}>
         {breedte>0&&<svg width={breedte} height={H} style={{display:"block"}}>
           {besteLoop&&<polyline points={lijn(besteLoop)} fill="none" stroke={GRNT} strokeWidth="1.5" opacity="0.6"/>}
           <line x1={X(0)} y1={Y(0)} x2={X(N)} y2={Y(stand.gem*N)} stroke={WITD} strokeWidth="1.5" strokeDasharray="4 4" opacity="0.7"/>
+          {volgende&&<line x1={X(0)} y1={Y(0)} x2={X(N)} y2={Y(volgende.gemDrempel*N)} stroke={BLAUW} strokeWidth="1.5" opacity="0.75"/>}
           <polyline points={lijn(loop)} fill="none" stroke={GOUD} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round"/>
           <circle cx={X(n)} cy={Y(som)} r="4.5" fill={GOUDL}/>
+          {bijLijn.map(function(l,i){return <text key={i} data-lijn-getal="" x={l.x+5} y={Math.max(11,l.ty)} fontSize="13" fill={l.kleur} style={tekstStijl}>{l.tekst}</text>;})}
+          <text data-lijn-getal="" x={X(n)} y={Math.max(13,Y(som)-9)} textAnchor="middle" fontSize="15" fill={GOUDL} style={tekstStijl}>{som}</text>
         </svg>}
       </div></>}
     </div>

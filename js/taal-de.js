@@ -921,5 +921,7 @@ VERTALING.de={
   "Beurt {n} weggehaald":"Aufnahme {n} entfernt",
   "Nog geen beurt genoteerd":"Noch keine Aufnahme notiert",
   "Beurt {n} genoteerd:":"Aufnahme {n} notiert:",
-  "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel. Dat verschijnt vanaf 3 partijen op een tafel.":"Während des Spiels siehst du, wie viel du in dieser Aufnahme brauchst, um über deinen Durchschnitt zu kommen, und wie du gegenüber deinem Durchschnitt und deiner besten Partie auf diesem Tisch stehst. Das erscheint ab 3 Partien auf einem Tisch."
+  "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel, en tegenover je volgende klasse. Dat verschijnt vanaf 3 partijen op een tafel.":"Während des Spiels siehst du, wie viel du in dieser Aufnahme brauchst, um über deinen Durchschnitt zu kommen, und wie du gegenüber deinem Durchschnitt und deiner besten Partie auf diesem Tisch sowie gegenüber deiner nächsten Klasse stehst. Das erscheint ab 3 Partien auf einem Tisch.",
+  "op {k} ({g})":"zu {k} ({g})",
+  "Vergeleken met je partijen op de {tafel}":"Verglichen mit deinen Partien auf dem {tafel}"
 };

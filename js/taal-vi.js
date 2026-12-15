@@ -926,5 +926,7 @@ VERTALING.vi={
   "Beurt {n} weggehaald":"Đã xóa lượt {n}",
   "Nog geen beurt genoteerd":"Chưa ghi lượt nào",
   "Beurt {n} genoteerd:":"Đã ghi lượt {n}:",
-  "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel. Dat verschijnt vanaf 3 partijen op een tafel.":"Khi chơi, bạn thấy cần bao nhiêu điểm ở lượt này để vượt trung bình, và bạn đang thế nào so với trung bình và trận hay nhất trên bàn đó. Phần này hiện từ 3 trận trên một bàn."
+  "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel, en tegenover je volgende klasse. Dat verschijnt vanaf 3 partijen op een tafel.":"Khi chơi, bạn thấy cần bao nhiêu điểm ở lượt này để vượt trung bình, và bạn đang thế nào so với trung bình và trận hay nhất trên bàn đó, và so với hạng tiếp theo. Phần này hiện từ 3 trận trên một bàn.",
+  "op {k} ({g})":"so với {k} ({g})",
+  "Vergeleken met je partijen op de {tafel}":"So với các trận của bạn trên bàn {tafel}"
 };

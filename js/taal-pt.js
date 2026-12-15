@@ -926,5 +926,7 @@ VERTALING.pt={
   "Beurt {n} weggehaald":"Entrada {n} removida",
   "Nog geen beurt genoteerd":"Nenhuma entrada anotada ainda",
   "Beurt {n} genoteerd:":"Entrada {n} anotada:",
-  "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel. Dat verschijnt vanaf 3 partijen op een tafel.":"Durante a partida você vê quantos pontos precisa nesta entrada para passar da sua média e como está em relação à sua média e à sua melhor partida naquela mesa. Isso aparece a partir de 3 partidas em uma mesa."
+  "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel, en tegenover je volgende klasse. Dat verschijnt vanaf 3 partijen op een tafel.":"Durante a partida você vê quantos pontos precisa nesta entrada para passar da sua média e como está em relação à sua média e à sua melhor partida naquela mesa, e em relação à sua próxima classe. Isso aparece a partir de 3 partidas em uma mesa.",
+  "op {k} ({g})":"em relação a {k} ({g})",
+  "Vergeleken met je partijen op de {tafel}":"Comparado com suas partidas na mesa de {tafel}"
 };

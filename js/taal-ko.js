@@ -926,5 +926,7 @@ VERTALING.ko={
   "Beurt {n} weggehaald":"{n}번째 이닝 삭제됨",
   "Nog geen beurt genoteerd":"아직 기록된 이닝이 없습니다",
   "Beurt {n} genoteerd:":"{n}번째 이닝 기록됨:",
-  "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel. Dat verschijnt vanaf 3 partijen op een tafel.":"경기 중 에버리지를 넘으려면 이번 이닝에 몇 점이 필요한지, 그 테이블의 에버리지와 최고 경기에 비해 어떤지 볼 수 있습니다. 한 테이블에서 3경기부터 표시됩니다."
+  "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel, en tegenover je volgende klasse. Dat verschijnt vanaf 3 partijen op een tafel.":"경기 중 에버리지를 넘으려면 이번 이닝에 몇 점이 필요한지, 그 테이블의 에버리지와 최고 경기, 다음 등급에 비해 어떤지 볼 수 있습니다. 한 테이블에서 3경기부터 표시됩니다.",
+  "op {k} ({g})":"{k} 대비 ({g})",
+  "Vergeleken met je partijen op de {tafel}":"{tafel} 테이블에서의 경기와 비교"
 };

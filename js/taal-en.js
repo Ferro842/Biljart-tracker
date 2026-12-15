@@ -926,5 +926,7 @@ VERTALING.en={
   "Beurt {n} weggehaald":"Inning {n} removed",
   "Nog geen beurt genoteerd":"No inning recorded yet",
   "Beurt {n} genoteerd:":"Inning {n} recorded:",
-  "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel. Dat verschijnt vanaf 3 partijen op een tafel.":"While playing you see how many points you need this inning to get above your average, and how you are doing against your average and your best game on that table. This appears from 3 games on a table."
+  "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel, en tegenover je volgende klasse. Dat verschijnt vanaf 3 partijen op een tafel.":"While playing you see how many points you need this inning to get above your average, and how you are doing against your average and your best game on that table, and against your next class. This appears from 3 games on a table.",
+  "op {k} ({g})":"vs. {k} ({g})",
+  "Vergeleken met je partijen op de {tafel}":"Compared with your games on the {tafel}"
 };

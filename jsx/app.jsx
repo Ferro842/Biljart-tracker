@@ -1,5 +1,5 @@
 // Ophogen bij elke wijziging: staat onderaan de Stats-tab, zo zie je op de telefoon welke versie geladen is
-const APP_VERSIE="2026-12-15.1";
+const APP_VERSIE="2026-12-15.2";
 
 function BiljartTracker(){
   const [data,setData]=useState(null);
@@ -45,7 +45,7 @@ function BiljartTracker(){
   const tafel=vasteTafel(huidigeDiscplineVoorLading)||tafelKeuze;
   // Spelelement (badges, punten, slechtste partijen schrappen); standaard aan, uit = data.spelelement false
   // Weergave voor wie het rustiger en groter wil: eenvoudige modus zet ook het spelelement uit
-  // Eenvoudige modus is als keuze vervallen (versie 2026-12-15.1): spelen is altijd "eenvoudig" (Noteer slaat direct op,
+  // Eenvoudige modus is als keuze vervallen (versie 2026-12-14.7): spelen is altijd "eenvoudig" (Noteer slaat direct op,
   // "+ opmerking" voor wie iets wil aanvinken) en Dash/Inzicht tonen altijd alles. Alleen de tests (extrasAan) kennen de oude keuze nog.
   const eenvoudig=extrasAan()?!!(data&&data.eenvoudig):false; // Dash, Inzicht, uitleg
   const spelEenvoudig=extrasAan()?eenvoudig:true;             // invoerscherm

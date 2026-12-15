@@ -123,6 +123,7 @@ function InvoerScherm({spel}){
   const strafLp=lp.reduce(function(a,b){return a+(b.straf||0);},0);
   // Eenvoudige modus: Noteer slaat de beurt meteen op, zonder de stap met opmerkingen
   const volgende=function(){if(eenvoudig)noteer();else setFase("gemist");};
+  const stand=useMemo(function(){return berekenTussenstand(alleP,tafel);},[alleP,tafel]);
   const dInv=beurtDrempels(huidigeDiscipline);
   const s57=lp.filter(function(b){return b.caramboles>=dInv.opbouwMin&&b.caramboles<=dInv.opbouwMax;}).length;
   const s89=lp.filter(function(b){return b.caramboles>=dInv.sterkMin&&b.caramboles<=dInv.sterkMax;}).length;
@@ -144,57 +145,46 @@ function InvoerScherm({spel}){
           <span style={{fontSize:12,color:WITD}}>🎖️ {t("Deze partij:")} <strong style={{color:GOUD}}>{partijPunten}pt</strong></span>
           <span style={{fontSize:12,color:WITD}}>{t("Totaal:")} <strong style={{color:GOUD}}>{(niveau.badgePuntenTotaal!==undefined?niveau.badgePuntenTotaal:niveau.badgePunten)+partijPunten}pt</strong></span>
         </div>}
-        <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:6,marginBottom:6}}>
-          {[[t("Gespeeld"),lp.length,WIT],[t("Caramboles"),isVierbal&&strafLp>0?<>{totCarLp}<span style={{fontSize:12,color:ROOD}}> −{strafLp}</span></>:(stL?stL.totCar:0),GOUD],[t("Gem."),decTekst(stL?stL.gemPerBeurt:"0.00"),GOUDL],[t("Max"),stL?stL.max:0,"#e8a84c"]].map(function(arr){
+        {/* Waar het om gaat groot: caramboles en gemiddelde; daaronder de rest */}
+        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6,marginBottom:6}}>
+          {[[t("Caramboles"),isVierbal&&strafLp>0?<>{totCarLp}<span style={{fontSize:18,color:ROOD}}> −{strafLp}</span></>:(stL?stL.totCar:0),GOUD],[t("Gemiddelde"),stL?getalTekst(stL.totCar/lp.length,huidigeDiscipline==="driebanden"?3:2):"—",GOUDL]].map(function(arr){
             return(
-              <div key={arr[0]} style={{textAlign:"center",background:"var(--c-182e14)",border:"1px solid "+KBDR,borderRadius:8,padding:"7px 2px"}}>
-                <div style={{fontSize:20,fontWeight:"bold",color:arr[2],lineHeight:1}}>{arr[1]}</div>
-                <div style={{fontSize:11,color:WITD,marginTop:3,textTransform:"uppercase",letterSpacing:0.5}}>{arr[0]}</div>
+              <div key={arr[0]} data-groot="" style={{textAlign:"center",background:"var(--c-182e14)",border:"1px solid "+KBDR,borderRadius:8,padding:"8px 2px 6px"}}>
+                <div style={{fontSize:44,fontWeight:"bold",color:arr[2],lineHeight:1}}>{arr[1]}</div>
+                <div style={{fontSize:13,color:WITD,marginTop:3}}>{arr[0]}</div>
               </div>
             );
           })}
         </div>
-        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 2fr",gap:6}}>
-          <div style={{background:"var(--c-182e14)",border:"1px solid "+KBDR,borderRadius:8,padding:"7px 6px",textAlign:"center"}}>
-            <div style={{fontSize:18,fontWeight:"bold",color:GRNT,lineHeight:1}}>{stL?stL.opbouw5:0}x <span style={{fontSize:13,fontWeight:"normal"}}>{opbouwPct}%</span></div>
-            <div style={{fontSize:11,color:WITD,marginTop:3,textTransform:"uppercase",letterSpacing:0.5}}>{t("Opbouw {n}+",{n:dInv.opbouwMin})}</div>
-          </div>
-          <div style={{background:"var(--c-182e14)",border:"1px solid "+KBDR,borderRadius:8,padding:"7px 6px",textAlign:"center"}}>
-            <div style={{fontSize:18,fontWeight:"bold",color:poedels>0?"#e08055":WITD,lineHeight:1}}>{poedels}x <span style={{fontSize:13,fontWeight:"normal"}}>{poedelPct}%</span></div>
-            <div style={{fontSize:11,color:WITD,marginTop:3,textTransform:"uppercase",letterSpacing:0.5}}>{t("Poedels")}</div>
-          </div>
-          <div style={{background:"var(--c-182e14)",border:"1px solid "+KBDR,borderRadius:8,padding:"7px 8px"}}>
-            <div style={{fontSize:11,color:WITD,textTransform:"uppercase",letterSpacing:0.5,marginBottom:1}}>{t("Series")}</div>
-            <div style={{display:"flex",gap:4,justifyContent:"space-around",lineHeight:1.15}}>
-              {[[dInv.opbouwMin+"-"+dInv.opbouwMax,s57,"#4caf50"],[dInv.sterkMin+"-"+dInv.sterkMax,s89,"#e8c96a"],[dInv.topMin+"+",s10,"#ff9f40"]].map(function(arr){
-                return(
-                  <div key={arr[0]} style={{textAlign:"center"}}>
-                    <div style={{fontSize:16,fontWeight:"bold",color:arr[1]>0?arr[2]:KBDR}}>{arr[1]}</div>
-                    <div style={{fontSize:11,color:WITD}}>{arr[0]}</div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:6,marginBottom:6}}>
+          {[[t("Hoogste serie"),stL?stL.max:0,null,"#e8a84c"],[t("Poedels"),poedels,poedelPct,poedels>0?"#e08055":WITD],[t("Opbouw {n}+",{n:dInv.opbouwMin}),stL?stL.opbouw5:0,opbouwPct,GRNT]].map(function(arr){
+            return(
+              <div key={arr[0]} style={{textAlign:"center",background:"var(--c-182e14)",border:"1px solid "+KBDR,borderRadius:8,padding:"6px 2px 5px",minWidth:0}}>
+                <div style={{fontSize:22,fontWeight:"bold",color:arr[3],lineHeight:1}}>{arr[1]}{arr[2]!==null&&<span style={{fontSize:13,fontWeight:"normal"}}> {procentTekst(arr[2]/100)}</span>}</div>
+                <div style={{fontSize:12,color:WITD,marginTop:3}}>{arr[0]}</div>
+              </div>
+            );
+          })}
         </div>
+        <BeurtBevestiging beurten={lp} discipline={huidigeDiscipline}/>
       </div>
       <div style={{padding:"6px 12px 10px",flexShrink:0,borderTop:"1px solid "+KBDR,borderBottom:"1px solid "+KBDR}}>
+        <div style={{fontSize:20,fontWeight:"bold",color:GOUDL,marginBottom:2,textAlign:"center"}}><span key={beurtNr} className="beurt-nieuw">{t("{n}e Beurt",{n:beurtNr})}</span></div>
         <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:16,marginBottom:4}}>
-          <button className="plusmin-btn" style={{width:60,height:60,borderRadius:"50%",background:"none",border:"2px solid "+GOUD,color:GOUD,fontSize:30,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}
+          <button className="plusmin-btn" style={{width:"min(72px, calc(22vw / var(--zoom,1)))",height:"min(72px, calc(22vw / var(--zoom,1)))",padding:0,flexShrink:0,borderRadius:"50%",background:"none",border:"2px solid "+GOUD,color:GOUD,fontSize:36,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}
             onClick={function(){const n=Math.max(0,car-1);setCar(n);setInp(String(n));}}>-</button>
           <div style={{textAlign:"center"}}>
-            <div style={{fontSize:13,color:WITD,marginBottom:4}}>{t("{n}e Beurt",{n:beurtNr})}</div>
             <input ref={inputRef} type="number" inputMode="numeric" pattern="[0-9]*" value={inp}
               onChange={function(e){const v=e.target.value;if(v===""||v==="-"){setInp(v);return;}const n=parseInt(v);if(!isNaN(n)&&n>=0){setCar(n);setInp(String(n));};}}
               onFocus={function(e){e.target.select();}}
               onKeyDown={function(e){if(e.key==="Enter")volgende();}}
-              style={{width:86,fontSize:48,fontWeight:"bold",color:WIT,background:"transparent",border:"none",borderBottom:"3px solid "+(car>=dInv.opbouwMin?GRNT:GOUD),textAlign:"center",fontFamily:"Georgia,serif",outline:"none",paddingBottom:3}}
+              style={{width:"min(124px, calc(31vw / var(--zoom,1)))",fontSize:68,lineHeight:1,fontWeight:"bold",color:WIT,background:"transparent",border:"none",borderBottom:"3px solid "+(car>=dInv.opbouwMin?GRNT:GOUD),textAlign:"center",fontFamily:"Georgia,serif",outline:"none",paddingBottom:3}}
             />
             <div style={{fontSize:13,color:car>=dInv.opbouwMin?GRNT:GOUD,marginTop:4,height:18,lineHeight:"18px"}}>
               {car===0?t("Poedel"):car>=dInv.topMin?"💫 "+t("Topserie!"):car>=dInv.sterkMin?"🔥 "+t("Sterke serie!"):car>=dInv.opbouwMin?"🎯 "+t("Opbouw!"):""}
             </div>
           </div>
-          <button className="plusmin-btn" style={{width:60,height:60,borderRadius:"50%",background:"none",border:"2px solid "+GOUD,color:GOUD,fontSize:30,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}
+          <button className="plusmin-btn" style={{width:"min(72px, calc(22vw / var(--zoom,1)))",height:"min(72px, calc(22vw / var(--zoom,1)))",padding:0,flexShrink:0,borderRadius:"50%",background:"none",border:"2px solid "+GOUD,color:GOUD,fontSize:36,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}
             onClick={function(){const n=car+1;setCar(n);setInp(String(n));}}>+</button>
         </div>
         {isVierbal&&(
@@ -203,21 +193,27 @@ function InvoerScherm({spel}){
             {straf>0?"⚠️ "+t("−1 strafpunt (tik om weg te halen)"):t("−1 strafpunt: speelbal tegenstander geraakt")}
           </button>
         )}
-        <div style={{display:"flex",gap:8,marginTop:10}}>
-          <button className="plusmin-btn" style={{flex:1,padding:14,background:"linear-gradient(135deg,"+GOUD+","+GOUDL+")",border:"none",borderRadius:12,color:G,fontSize:16,fontWeight:"bold",cursor:"pointer",fontFamily:"inherit"}}
+        <div style={{display:"flex",flexWrap:"wrap",gap:8,marginTop:10}}>
+          <button data-noteer="" className="plusmin-btn" style={{flex:1,padding:"14px 4px",background:"linear-gradient(135deg,"+GOUD+","+GOUDL+")",border:"none",borderRadius:12,color:G,fontSize:20,fontWeight:"bold",cursor:"pointer",fontFamily:"inherit"}}
             onClick={volgende}>{t("Noteer")}</button>
           {/* Eenvoudige modus: wil je bij deze beurt toch iets aanvinken, dan via de gewone opmerkingen-stap */}
-          {eenvoudig&&<button style={{padding:"14px 11px",background:"none",border:"1px solid "+GOUD,borderRadius:12,color:GOUD,fontSize:14,cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap"}}
+          {eenvoudig&&<button style={{padding:"14px 8px",background:"none",border:"1px solid "+GOUD,borderRadius:12,color:GOUD,fontSize:14,cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap"}}
             onClick={function(){setFase("gemist");}}>+ {t("opmerking")}</button>}
-          <button style={{padding:"14px 13px",background:"none",border:"1px solid "+KBDR,borderRadius:12,color:WITD,fontSize:15,cursor:"pointer",fontFamily:"inherit"}}
+          <button style={{padding:"14px 10px",background:"none",border:"1px solid "+KBDR,borderRadius:12,color:WITD,fontSize:15,cursor:"pointer",fontFamily:"inherit"}}
             onClick={function(){if(lp.length){setLp(function(p){return p.slice(0,-1);});setBeurtNr(function(n){return Math.max(1,n-1);});}else{setFase("setup");}}}>{t("terug")}</button>
         </div>
       </div>
       {/* Onder Noteer: eerst je beurten (grafiek), daaronder de meldingen van het spelelement */}
       <div style={{padding:"8px 12px",flex:1,overflowY:"auto"}}>
+        {stand&&<TussenstandGrafiek beurten={lp} stand={stand} car={car} discipline={huidigeDiscipline}/>}
         {lp.length>1&&(
           <div style={{background:"var(--c-182e14)",border:"1px solid "+KBDR,borderRadius:8,padding:"6px 8px",marginBottom:6}}>
-            <Grafiek beurten={lp} discipline={huidigeDiscipline}/>
+            <Grafiek beurten={lp} discipline={huidigeDiscipline} gem={stand?stand.gem:null}/>
+            <div style={{display:"flex",justifyContent:"space-around",fontSize:13,color:WITD,marginTop:2}}>
+              {[[dInv.opbouwMin+"–"+dInv.opbouwMax,s57,"#4caf50"],[dInv.sterkMin+"–"+dInv.sterkMax,s89,"#e8c96a"],[dInv.topMin+"+",s10,"#ff9f40"]].map(function(arr){
+                return <span key={arr[0]}>{t("Series van {n}",{n:arr[0]})}: <strong style={{color:arr[1]>0?arr[2]:WITD}}>{arr[1]}</strong></span>;
+              })}
+            </div>
           </div>
         )}
         {(function(){

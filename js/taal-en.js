@@ -907,5 +907,24 @@ VERTALING.en={
   "Carom Tracker houdt je carambole-partijen bij (Libre, Driebanden, Bandstoten en Kader) met een niveausysteem op basis van de echte KNBB-klassen. Al je data blijft alleen op dit toestel staan.":"Carom Tracker keeps track of your carom billiards games (straight rail, three-cushion, one-cushion and balkline) with a level system based on the Dutch federation (KNBB) classes. All your data stays on this device only.",
   "Alleen het belangrijkste: per beurt je caramboles invullen en Noteer, zonder de stap met opmerkingen. Wil je bij een beurt toch iets aanvinken, tik dan + opmerking. In Dash alleen het belangrijkste.":"Only the essentials: enter your points per inning and tap Record, without the notes step. Want to mark something for an inning anyway? Tap + note. In Dash only the essentials.",
   "Noteer slaat je beurt meteen op. Wil je erbij zetten waardoor je serie eindigde of wat er goed ging, tik dan op + opmerking in plaats van Noteer.":"Record saves your inning straight away. Want to add why your run ended or what went well? Tap + note instead of Record.",
-  "Info: deze uitleg, weergave (taal en grotere letters), instellingen en je back-up.":"Info: this help, display (language and larger text), settings and your backup."
+  "Info: deze uitleg, weergave (taal en grotere letters), instellingen en je back-up.":"Info: this help, display (language and larger text), settings and your backup.",
+  // Simulatie en tussenstand tijdens het spelen (15 dec 2026)
+  "Partij {n} van {m}":"Game {n} of {m}",
+  "Speel 1000 partijen":"Play 1000 games",
+  "Vanaf {n} partijen op dezelfde tafel kun je hier je volgende partij 1000 keer laten naspelen.":"From {n} games on the same table you can have your next game played 1000 times here.",
+  "Wat kun je in je volgende partij verwachten? De app speelt hem 1000 keer met beurten uit je laatste {n} partijen op de {tafel}.":"What can you expect in your next game? The app plays it 1000 times with innings from your last {n} games on the {tafel}.",
+  "In 8 van de 10 partijen maak je tussen {a} en {b} caramboles.":"In 8 out of 10 games you score between {a} and {b} points.",
+  "Gemiddelde daarbij":"Average in those games",
+  "Middelste uitslag":"Middle result",
+  "Kans op een serie van {n} of meer":"Chance of a run of {n} or more",
+  "Nog eens 1000 partijen":"Another 1000 games",
+  "Een schatting: zo speel je nu, met goede en slechte dagen erbij.":"An estimate: this is how you play now, good and bad days included.",
+  "Deze beurt nog {n} nodig voor boven je gemiddelde ({g})":"{n} more this inning to get above your average ({g})",
+  "Na deze beurt sta je boven je gemiddelde ({g})":"After this inning you are above your average ({g})",
+  "op je gemiddelde partij":"vs. your average game",
+  "op je beste partij (p{n})":"vs. your best game (p{n})",
+  "Beurt {n} weggehaald":"Inning {n} removed",
+  "Nog geen beurt genoteerd":"No inning recorded yet",
+  "Beurt {n} genoteerd:":"Inning {n} recorded:",
+  "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel. Dat verschijnt vanaf 3 partijen op een tafel.":"While playing you see how many points you need this inning to get above your average, and how you are doing against your average and your best game on that table. This appears from 3 games on a table."
 };

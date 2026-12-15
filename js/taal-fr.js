@@ -903,5 +903,24 @@ VERTALING.fr={
   "Carom Tracker houdt je carambole-partijen bij (Libre, Driebanden, Bandstoten en Kader) met een niveausysteem op basis van de echte KNBB-klassen. Al je data blijft alleen op dit toestel staan.":"Carom Tracker suit tes parties de carambole (libre, trois bandes, une bande et cadre) avec un système de niveaux basé sur les classes de la fédération néerlandaise (KNBB). Toutes tes données restent uniquement sur cet appareil.",
   "Alleen het belangrijkste: per beurt je caramboles invullen en Noteer, zonder de stap met opmerkingen. Wil je bij een beurt toch iets aanvinken, tik dan + opmerking. In Dash alleen het belangrijkste.":"L'essentiel seulement : saisis tes points par reprise et touche Noter, sans l'étape des remarques. Tu veux quand même cocher quelque chose ? Touche + remarque. Dans Tableau, seulement l'essentiel.",
   "Noteer slaat je beurt meteen op. Wil je erbij zetten waardoor je serie eindigde of wat er goed ging, tik dan op + opmerking in plaats van Noteer.":"Noter enregistre ta reprise tout de suite. Tu veux ajouter pourquoi ta série s'est arrêtée ou ce qui a bien marché ? Touche + remarque au lieu de Noter.",
-  "Info: deze uitleg, weergave (taal en grotere letters), instellingen en je back-up.":"Info : cette aide, affichage (langue et texte plus grand), réglages et ta sauvegarde."
+  "Info: deze uitleg, weergave (taal en grotere letters), instellingen en je back-up.":"Info : cette aide, affichage (langue et texte plus grand), réglages et ta sauvegarde.",
+  // Simulatie en tussenstand tijdens het spelen (15 dec 2026)
+  "Partij {n} van {m}":"Partie {n} sur {m}",
+  "Speel 1000 partijen":"Jouer 1000 parties",
+  "Vanaf {n} partijen op dezelfde tafel kun je hier je volgende partij 1000 keer laten naspelen.":"À partir de {n} parties sur la même table, vous pouvez faire jouer ici votre prochaine partie 1000 fois.",
+  "Wat kun je in je volgende partij verwachten? De app speelt hem 1000 keer met beurten uit je laatste {n} partijen op de {tafel}.":"À quoi vous attendre dans votre prochaine partie ? L'app la joue 1000 fois avec des reprises de vos {n} dernières parties sur le {tafel}.",
+  "In 8 van de 10 partijen maak je tussen {a} en {b} caramboles.":"Dans 8 parties sur 10, vous faites entre {a} et {b} caramboles.",
+  "Gemiddelde daarbij":"Moyenne correspondante",
+  "Middelste uitslag":"Résultat médian",
+  "Kans op een serie van {n} of meer":"Chance d'une série de {n} ou plus",
+  "Nog eens 1000 partijen":"Encore 1000 parties",
+  "Een schatting: zo speel je nu, met goede en slechte dagen erbij.":"Une estimation : votre jeu actuel, bons et mauvais jours compris.",
+  "Deze beurt nog {n} nodig voor boven je gemiddelde ({g})":"Encore {n} à cette reprise pour passer au-dessus de votre moyenne ({g})",
+  "Na deze beurt sta je boven je gemiddelde ({g})":"Après cette reprise, vous êtes au-dessus de votre moyenne ({g})",
+  "op je gemiddelde partij":"sur votre partie moyenne",
+  "op je beste partij (p{n})":"sur votre meilleure partie (p{n})",
+  "Beurt {n} weggehaald":"Reprise {n} supprimée",
+  "Nog geen beurt genoteerd":"Aucune reprise notée",
+  "Beurt {n} genoteerd:":"Reprise {n} notée :",
+  "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel. Dat verschijnt vanaf 3 partijen op een tafel.":"Pendant la partie, vous voyez combien il vous faut à cette reprise pour passer au-dessus de votre moyenne, et où vous en êtes par rapport à votre moyenne et à votre meilleure partie sur cette table. Cela apparaît à partir de 3 parties sur une table."
 };

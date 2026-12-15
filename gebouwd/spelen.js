@@ -102,6 +102,9 @@ function InvoerScherm({ spel }) {
     if (eenvoudig) noteer();
     else setFase("gemist");
   };
+  const stand = useMemo(function() {
+    return berekenTussenstand(alleP, tafel);
+  }, [alleP, tafel]);
   const dInv = beurtDrempels(huidigeDiscipline);
   const s57 = lp.filter(function(b) {
     return b.caramboles >= dInv.opbouwMin && b.caramboles <= dInv.opbouwMax;
@@ -126,15 +129,15 @@ function InvoerScherm({ spel }) {
     });
     partijPunten = entry ? entry.punten : 0;
   }
-  return /* @__PURE__ */ React.createElement("div", { style: { flex: 1, display: "flex", flexDirection: "column", overflow: "hidden" } }, /* @__PURE__ */ React.createElement("div", { style: { padding: "10px 12px 6px", flexShrink: 0 } }, spelAan && /* @__PURE__ */ React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", background: "var(--c-182e14)", border: "1px solid " + GOUD, borderRadius: 8, padding: "7px 10px", marginBottom: 6 } }, /* @__PURE__ */ React.createElement("span", { style: { fontSize: 12, color: WITD } }, "🎖️ ", t("Deze partij:"), " ", /* @__PURE__ */ React.createElement("strong", { style: { color: GOUD } }, partijPunten, "pt")), /* @__PURE__ */ React.createElement("span", { style: { fontSize: 12, color: WITD } }, t("Totaal:"), " ", /* @__PURE__ */ React.createElement("strong", { style: { color: GOUD } }, (niveau.badgePuntenTotaal !== void 0 ? niveau.badgePuntenTotaal : niveau.badgePunten) + partijPunten, "pt"))), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 6, marginBottom: 6 } }, [[t("Gespeeld"), lp.length, WIT], [t("Caramboles"), isVierbal && strafLp > 0 ? /* @__PURE__ */ React.createElement(React.Fragment, null, totCarLp, /* @__PURE__ */ React.createElement("span", { style: { fontSize: 12, color: ROOD } }, " −", strafLp)) : stL ? stL.totCar : 0, GOUD], [t("Gem."), decTekst(stL ? stL.gemPerBeurt : "0.00"), GOUDL], [t("Max"), stL ? stL.max : 0, "#e8a84c"]].map(function(arr) {
-    return /* @__PURE__ */ React.createElement("div", { key: arr[0], style: { textAlign: "center", background: "var(--c-182e14)", border: "1px solid " + KBDR, borderRadius: 8, padding: "7px 2px" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 20, fontWeight: "bold", color: arr[2], lineHeight: 1 } }, arr[1]), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 11, color: WITD, marginTop: 3, textTransform: "uppercase", letterSpacing: 0.5 } }, arr[0]));
-  })), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr 2fr", gap: 6 } }, /* @__PURE__ */ React.createElement("div", { style: { background: "var(--c-182e14)", border: "1px solid " + KBDR, borderRadius: 8, padding: "7px 6px", textAlign: "center" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 18, fontWeight: "bold", color: GRNT, lineHeight: 1 } }, stL ? stL.opbouw5 : 0, "x ", /* @__PURE__ */ React.createElement("span", { style: { fontSize: 13, fontWeight: "normal" } }, opbouwPct, "%")), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 11, color: WITD, marginTop: 3, textTransform: "uppercase", letterSpacing: 0.5 } }, t("Opbouw {n}+", { n: dInv.opbouwMin }))), /* @__PURE__ */ React.createElement("div", { style: { background: "var(--c-182e14)", border: "1px solid " + KBDR, borderRadius: 8, padding: "7px 6px", textAlign: "center" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 18, fontWeight: "bold", color: poedels > 0 ? "#e08055" : WITD, lineHeight: 1 } }, poedels, "x ", /* @__PURE__ */ React.createElement("span", { style: { fontSize: 13, fontWeight: "normal" } }, poedelPct, "%")), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 11, color: WITD, marginTop: 3, textTransform: "uppercase", letterSpacing: 0.5 } }, t("Poedels"))), /* @__PURE__ */ React.createElement("div", { style: { background: "var(--c-182e14)", border: "1px solid " + KBDR, borderRadius: 8, padding: "7px 8px" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 11, color: WITD, textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 1 } }, t("Series")), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 4, justifyContent: "space-around", lineHeight: 1.15 } }, [[dInv.opbouwMin + "-" + dInv.opbouwMax, s57, "#4caf50"], [dInv.sterkMin + "-" + dInv.sterkMax, s89, "#e8c96a"], [dInv.topMin + "+", s10, "#ff9f40"]].map(function(arr) {
-    return /* @__PURE__ */ React.createElement("div", { key: arr[0], style: { textAlign: "center" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 16, fontWeight: "bold", color: arr[1] > 0 ? arr[2] : KBDR } }, arr[1]), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 11, color: WITD } }, arr[0]));
-  }))))), /* @__PURE__ */ React.createElement("div", { style: { padding: "6px 12px 10px", flexShrink: 0, borderTop: "1px solid " + KBDR, borderBottom: "1px solid " + KBDR } }, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "center", gap: 16, marginBottom: 4 } }, /* @__PURE__ */ React.createElement(
+  return /* @__PURE__ */ React.createElement("div", { style: { flex: 1, display: "flex", flexDirection: "column", overflow: "hidden" } }, /* @__PURE__ */ React.createElement("div", { style: { padding: "10px 12px 6px", flexShrink: 0 } }, spelAan && /* @__PURE__ */ React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", background: "var(--c-182e14)", border: "1px solid " + GOUD, borderRadius: 8, padding: "7px 10px", marginBottom: 6 } }, /* @__PURE__ */ React.createElement("span", { style: { fontSize: 12, color: WITD } }, "🎖️ ", t("Deze partij:"), " ", /* @__PURE__ */ React.createElement("strong", { style: { color: GOUD } }, partijPunten, "pt")), /* @__PURE__ */ React.createElement("span", { style: { fontSize: 12, color: WITD } }, t("Totaal:"), " ", /* @__PURE__ */ React.createElement("strong", { style: { color: GOUD } }, (niveau.badgePuntenTotaal !== void 0 ? niveau.badgePuntenTotaal : niveau.badgePunten) + partijPunten, "pt"))), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6, marginBottom: 6 } }, [[t("Caramboles"), isVierbal && strafLp > 0 ? /* @__PURE__ */ React.createElement(React.Fragment, null, totCarLp, /* @__PURE__ */ React.createElement("span", { style: { fontSize: 18, color: ROOD } }, " −", strafLp)) : stL ? stL.totCar : 0, GOUD], [t("Gemiddelde"), stL ? getalTekst(stL.totCar / lp.length, huidigeDiscipline === "driebanden" ? 3 : 2) : "—", GOUDL]].map(function(arr) {
+    return /* @__PURE__ */ React.createElement("div", { key: arr[0], "data-groot": "", style: { textAlign: "center", background: "var(--c-182e14)", border: "1px solid " + KBDR, borderRadius: 8, padding: "8px 2px 6px" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 44, fontWeight: "bold", color: arr[2], lineHeight: 1 } }, arr[1]), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13, color: WITD, marginTop: 3 } }, arr[0]));
+  })), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 6, marginBottom: 6 } }, [[t("Hoogste serie"), stL ? stL.max : 0, null, "#e8a84c"], [t("Poedels"), poedels, poedelPct, poedels > 0 ? "#e08055" : WITD], [t("Opbouw {n}+", { n: dInv.opbouwMin }), stL ? stL.opbouw5 : 0, opbouwPct, GRNT]].map(function(arr) {
+    return /* @__PURE__ */ React.createElement("div", { key: arr[0], style: { textAlign: "center", background: "var(--c-182e14)", border: "1px solid " + KBDR, borderRadius: 8, padding: "6px 2px 5px", minWidth: 0 } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 22, fontWeight: "bold", color: arr[3], lineHeight: 1 } }, arr[1], arr[2] !== null && /* @__PURE__ */ React.createElement("span", { style: { fontSize: 13, fontWeight: "normal" } }, " ", procentTekst(arr[2] / 100))), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12, color: WITD, marginTop: 3 } }, arr[0]));
+  })), /* @__PURE__ */ React.createElement(BeurtBevestiging, { beurten: lp, discipline: huidigeDiscipline })), /* @__PURE__ */ React.createElement("div", { style: { padding: "6px 12px 10px", flexShrink: 0, borderTop: "1px solid " + KBDR, borderBottom: "1px solid " + KBDR } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 20, fontWeight: "bold", color: GOUDL, marginBottom: 2, textAlign: "center" } }, /* @__PURE__ */ React.createElement("span", { key: beurtNr, className: "beurt-nieuw" }, t("{n}e Beurt", { n: beurtNr }))), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "center", gap: 16, marginBottom: 4 } }, /* @__PURE__ */ React.createElement(
     "button",
     {
       className: "plusmin-btn",
-      style: { width: 60, height: 60, borderRadius: "50%", background: "none", border: "2px solid " + GOUD, color: GOUD, fontSize: 30, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" },
+      style: { width: "min(72px, calc(22vw / var(--zoom,1)))", height: "min(72px, calc(22vw / var(--zoom,1)))", padding: 0, flexShrink: 0, borderRadius: "50%", background: "none", border: "2px solid " + GOUD, color: GOUD, fontSize: 36, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" },
       onClick: function() {
         const n = Math.max(0, car - 1);
         setCar(n);
@@ -142,7 +145,7 @@ function InvoerScherm({ spel }) {
       }
     },
     "-"
-  ), /* @__PURE__ */ React.createElement("div", { style: { textAlign: "center" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13, color: WITD, marginBottom: 4 } }, t("{n}e Beurt", { n: beurtNr })), /* @__PURE__ */ React.createElement(
+  ), /* @__PURE__ */ React.createElement("div", { style: { textAlign: "center" } }, /* @__PURE__ */ React.createElement(
     "input",
     {
       ref: inputRef,
@@ -169,13 +172,13 @@ function InvoerScherm({ spel }) {
       onKeyDown: function(e) {
         if (e.key === "Enter") volgende();
       },
-      style: { width: 86, fontSize: 48, fontWeight: "bold", color: WIT, background: "transparent", border: "none", borderBottom: "3px solid " + (car >= dInv.opbouwMin ? GRNT : GOUD), textAlign: "center", fontFamily: "Georgia,serif", outline: "none", paddingBottom: 3 }
+      style: { width: "min(124px, calc(31vw / var(--zoom,1)))", fontSize: 68, lineHeight: 1, fontWeight: "bold", color: WIT, background: "transparent", border: "none", borderBottom: "3px solid " + (car >= dInv.opbouwMin ? GRNT : GOUD), textAlign: "center", fontFamily: "Georgia,serif", outline: "none", paddingBottom: 3 }
     }
   ), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13, color: car >= dInv.opbouwMin ? GRNT : GOUD, marginTop: 4, height: 18, lineHeight: "18px" } }, car === 0 ? t("Poedel") : car >= dInv.topMin ? "💫 " + t("Topserie!") : car >= dInv.sterkMin ? "🔥 " + t("Sterke serie!") : car >= dInv.opbouwMin ? "🎯 " + t("Opbouw!") : "")), /* @__PURE__ */ React.createElement(
     "button",
     {
       className: "plusmin-btn",
-      style: { width: 60, height: 60, borderRadius: "50%", background: "none", border: "2px solid " + GOUD, color: GOUD, fontSize: 30, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" },
+      style: { width: "min(72px, calc(22vw / var(--zoom,1)))", height: "min(72px, calc(22vw / var(--zoom,1)))", padding: 0, flexShrink: 0, borderRadius: "50%", background: "none", border: "2px solid " + GOUD, color: GOUD, fontSize: 36, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" },
       onClick: function() {
         const n = car + 1;
         setCar(n);
@@ -193,18 +196,19 @@ function InvoerScherm({ spel }) {
       style: { display: "block", margin: "8px auto 0", padding: "5px 14px", background: straf > 0 ? "rgba(224,85,85,0.18)" : "none", border: "1px solid " + (straf > 0 ? ROOD : KBDR), borderRadius: 16, color: straf > 0 ? ROOD : WITD, fontSize: 13, cursor: "pointer", fontFamily: "inherit" }
     },
     straf > 0 ? "⚠️ " + t("−1 strafpunt (tik om weg te halen)") : t("−1 strafpunt: speelbal tegenstander geraakt")
-  ), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 8, marginTop: 10 } }, /* @__PURE__ */ React.createElement(
+  ), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, marginTop: 10 } }, /* @__PURE__ */ React.createElement(
     "button",
     {
+      "data-noteer": "",
       className: "plusmin-btn",
-      style: { flex: 1, padding: 14, background: "linear-gradient(135deg," + GOUD + "," + GOUDL + ")", border: "none", borderRadius: 12, color: G, fontSize: 16, fontWeight: "bold", cursor: "pointer", fontFamily: "inherit" },
+      style: { flex: 1, padding: "14px 4px", background: "linear-gradient(135deg," + GOUD + "," + GOUDL + ")", border: "none", borderRadius: 12, color: G, fontSize: 20, fontWeight: "bold", cursor: "pointer", fontFamily: "inherit" },
       onClick: volgende
     },
     t("Noteer")
   ), eenvoudig && /* @__PURE__ */ React.createElement(
     "button",
     {
-      style: { padding: "14px 11px", background: "none", border: "1px solid " + GOUD, borderRadius: 12, color: GOUD, fontSize: 14, cursor: "pointer", fontFamily: "inherit", whiteSpace: "nowrap" },
+      style: { padding: "14px 8px", background: "none", border: "1px solid " + GOUD, borderRadius: 12, color: GOUD, fontSize: 14, cursor: "pointer", fontFamily: "inherit", whiteSpace: "nowrap" },
       onClick: function() {
         setFase("gemist");
       }
@@ -214,7 +218,7 @@ function InvoerScherm({ spel }) {
   ), /* @__PURE__ */ React.createElement(
     "button",
     {
-      style: { padding: "14px 13px", background: "none", border: "1px solid " + KBDR, borderRadius: 12, color: WITD, fontSize: 15, cursor: "pointer", fontFamily: "inherit" },
+      style: { padding: "14px 10px", background: "none", border: "1px solid " + KBDR, borderRadius: 12, color: WITD, fontSize: 15, cursor: "pointer", fontFamily: "inherit" },
       onClick: function() {
         if (lp.length) {
           setLp(function(p) {
@@ -229,7 +233,9 @@ function InvoerScherm({ spel }) {
       }
     },
     t("terug")
-  ))), /* @__PURE__ */ React.createElement("div", { style: { padding: "8px 12px", flex: 1, overflowY: "auto" } }, lp.length > 1 && /* @__PURE__ */ React.createElement("div", { style: { background: "var(--c-182e14)", border: "1px solid " + KBDR, borderRadius: 8, padding: "6px 8px", marginBottom: 6 } }, /* @__PURE__ */ React.createElement(Grafiek, { beurten: lp, discipline: huidigeDiscipline })), (function() {
+  ))), /* @__PURE__ */ React.createElement("div", { style: { padding: "8px 12px", flex: 1, overflowY: "auto" } }, stand && /* @__PURE__ */ React.createElement(TussenstandGrafiek, { beurten: lp, stand, car, discipline: huidigeDiscipline }), lp.length > 1 && /* @__PURE__ */ React.createElement("div", { style: { background: "var(--c-182e14)", border: "1px solid " + KBDR, borderRadius: 8, padding: "6px 8px", marginBottom: 6 } }, /* @__PURE__ */ React.createElement(Grafiek, { beurten: lp, discipline: huidigeDiscipline, gem: stand ? stand.gem : null }), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", justifyContent: "space-around", fontSize: 13, color: WITD, marginTop: 2 } }, [[dInv.opbouwMin + "–" + dInv.opbouwMax, s57, "#4caf50"], [dInv.sterkMin + "–" + dInv.sterkMax, s89, "#e8c96a"], [dInv.topMin + "+", s10, "#ff9f40"]].map(function(arr) {
+    return /* @__PURE__ */ React.createElement("span", { key: arr[0] }, t("Series van {n}", { n: arr[0] }), ": ", /* @__PURE__ */ React.createElement("strong", { style: { color: arr[1] > 0 ? arr[2] : WITD } }, arr[1]));
+  }))), (function() {
     let huidigeStreak = 0;
     for (let i = lp.length - 1; i >= 0; i--) {
       if (lp[i].caramboles > 0) huidigeStreak++;

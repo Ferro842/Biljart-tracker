@@ -907,5 +907,24 @@ VERTALING.es={
   "Carom Tracker houdt je carambole-partijen bij (Libre, Driebanden, Bandstoten en Kader) met een niveausysteem op basis van de echte KNBB-klassen. Al je data blijft alleen op dit toestel staan.":"Carom Tracker registra tus partidas de carambola (libre, tres bandas, una banda y cuadro) con un sistema de niveles basado en las categorías de la federación neerlandesa (KNBB). Todos tus datos se quedan solo en este dispositivo.",
   "Alleen het belangrijkste: per beurt je caramboles invullen en Noteer, zonder de stap met opmerkingen. Wil je bij een beurt toch iets aanvinken, tik dan + opmerking. In Dash alleen het belangrijkste.":"Solo lo esencial: anota tus carambolas por entrada y toca Anotar, sin el paso de las notas. ¿Quieres marcar algo en una entrada? Toca + nota. En el Panel solo lo esencial.",
   "Noteer slaat je beurt meteen op. Wil je erbij zetten waardoor je serie eindigde of wat er goed ging, tik dan op + opmerking in plaats van Noteer.":"Anotar guarda tu entrada al instante. Si quieres añadir por qué terminó tu serie o qué salió bien, toca + nota en lugar de Anotar.",
-  "Info: deze uitleg, weergave (taal en grotere letters), instellingen en je back-up.":"Info: esta ayuda, pantalla (idioma y letra más grande), ajustes y tu copia de seguridad."
+  "Info: deze uitleg, weergave (taal en grotere letters), instellingen en je back-up.":"Info: esta ayuda, pantalla (idioma y letra más grande), ajustes y tu copia de seguridad.",
+  // Simulatie en tussenstand tijdens het spelen (15 dec 2026)
+  "Partij {n} van {m}":"Partida {n} de {m}",
+  "Speel 1000 partijen":"Jugar 1000 partidas",
+  "Vanaf {n} partijen op dezelfde tafel kun je hier je volgende partij 1000 keer laten naspelen.":"A partir de {n} partidas en la misma mesa puedes hacer que tu próxima partida se juegue aquí 1000 veces.",
+  "Wat kun je in je volgende partij verwachten? De app speelt hem 1000 keer met beurten uit je laatste {n} partijen op de {tafel}.":"¿Qué puedes esperar en tu próxima partida? La app la juega 1000 veces con entradas de tus últimas {n} partidas en la mesa de {tafel}.",
+  "In 8 van de 10 partijen maak je tussen {a} en {b} caramboles.":"En 8 de cada 10 partidas haces entre {a} y {b} carambolas.",
+  "Gemiddelde daarbij":"Promedio en esas partidas",
+  "Middelste uitslag":"Resultado medio",
+  "Kans op een serie van {n} of meer":"Probabilidad de una serie de {n} o más",
+  "Nog eens 1000 partijen":"Otras 1000 partidas",
+  "Een schatting: zo speel je nu, met goede en slechte dagen erbij.":"Una estimación: así juegas ahora, con días buenos y malos.",
+  "Deze beurt nog {n} nodig voor boven je gemiddelde ({g})":"Te faltan {n} en esta entrada para superar tu promedio ({g})",
+  "Na deze beurt sta je boven je gemiddelde ({g})":"Tras esta entrada estás por encima de tu promedio ({g})",
+  "op je gemiddelde partij":"frente a tu partida media",
+  "op je beste partij (p{n})":"frente a tu mejor partida (p{n})",
+  "Beurt {n} weggehaald":"Entrada {n} eliminada",
+  "Nog geen beurt genoteerd":"Aún no hay entradas anotadas",
+  "Beurt {n} genoteerd:":"Entrada {n} anotada:",
+  "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel. Dat verschijnt vanaf 3 partijen op een tafel.":"Mientras juegas ves cuántas carambolas necesitas en esta entrada para superar tu promedio, y cómo vas frente a tu promedio y a tu mejor partida en esa mesa. Aparece a partir de 3 partidas en una mesa."
 };

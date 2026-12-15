@@ -137,7 +137,7 @@ function Logo({maat=44}){
   );
 }
 
-function Grafiek({beurten,discipline}){
+function Grafiek({beurten,discipline,gem}){
   // Past zich aan de beschikbare breedte aan, zodat alle beurten in beeld zijn. Bij heel veel beurten (minder dan 6 px per
   // beurt) scrolt hij zijwaarts en schuift hij vanzelf mee naar de laatste beurt.
   const vakRef=useRef(null);
@@ -154,7 +154,7 @@ function Grafiek({beurten,discipline}){
   const opbouwMin=beurtDrempels(discipline||"libre").opbouwMin;
   if(!beurten||beurten.length<2)return null;
   const vals=beurten.map(b=>b.caramboles);
-  const maxV=Math.max(...vals,1);
+  const maxV=Math.max(...vals,1,gem||0);
   const lp=8,tp=16,H=36;
   const ruimte=breedte>0?(breedte-lp-14)/(vals.length-1):300/vals.length;
   const ppp=Math.max(6,Math.min(28,ruimte));
@@ -164,6 +164,8 @@ function Grafiek({beurten,discipline}){
   return(
     <div ref={vakRef} data-grafiek="" style={{overflowX:ruimte<6?"auto":"hidden"}}>
       <svg width={Math.max(W+8,40)} height={H+tp+6} style={{overflow:"visible",display:"block"}}>
+        {/* Stippellijn: je gemiddelde (alleen tijdens het spelen) */}
+        {gem>0&&<line data-gem-lijn="" x1="0" x2={Math.max(W+8,breedte)} y1={tp+H-gem/maxV*H} y2={tp+H-gem/maxV*H} stroke={WITD} strokeWidth="1" strokeDasharray="4 4" opacity="0.6"/>}
         <polyline points={ps} fill="none" stroke={GOUD} strokeWidth="1.5" strokeLinejoin="round"/>
         {vals.map(function(v,i){
           const cx=lp+i*ppp,cy=tp+H-(v/maxV)*H;

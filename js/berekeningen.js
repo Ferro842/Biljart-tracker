@@ -1063,3 +1063,54 @@ function berekenSeizoenVerhaal(alleP,seizoen,discipline){
     van:new Date(Math.min.apply(null,datums)).toISOString(),totDatum:new Date(Math.max.apply(null,datums)).toISOString(),
     niveau:bepaalNiveau(gem,discipline).huidig};
 }
+
+// ---- Simulatie "Speel 1000 partijen" (Dash > Inzicht, jsx/simulatie.jsx) ----
+// Trekt beurten uit je laatste SIM_VENSTER partijen op één tafel. Elke gesimuleerde partij krijgt een dagvorm: de helft van
+// de beurten komt uit één willekeurige partij, de rest uit alle partijen. Alleen losse beurten trekken doet alsof elke dag
+// gelijk is en geeft een te smalle band (nagerekend op de voorbeelddata: 63% van de partijen viel binnen de 80%-band,
+// met dagvorm 75%).
+const SIM_MIN=5,SIM_VENSTER=20,SIM_AANTAL=1000;
+function simBron(partijen,tafel){
+  return(partijen||[]).filter(function(p){return(p.tafel||"230")===tafel&&p.beurten&&p.beurten.length>0;}).slice(-SIM_VENSTER);
+}
+// Gebruikelijk aantal beurten (middelste waarde) van deze partijen
+function simBeurten(bron){
+  const l=bron.map(function(p){return p.beurten.length;}).sort(function(a,b){return a-b;});
+  return l.length?l[Math.floor(l.length/2)]:30;
+}
+function simuleerPartijen(bron,discipline,beurten,zaad){
+  if(!bron||bron.length<SIM_MIN)return null;
+  let s=(zaad||1)>>>0; // vaste reeks per zaad (mulberry32): dezelfde uitkomst bij opnieuw tekenen
+  const rnd=function(){s=(s+0x6D2B79F5)>>>0;let x=Math.imul(s^(s>>>15),1|s);x=(x+Math.imul(x^(x>>>7),61|x))^x;return((x^(x>>>14))>>>0)/4294967296;};
+  const los=bron.map(function(p){return p.beurten.map(function(b){return b.caramboles;});});
+  const alle=los.reduce(function(a,b){return a.concat(b);},[]);
+  const d=beurtDrempels(discipline),totalen=[];let top=0;
+  for(let i=0;i<SIM_AANTAL;i++){
+    const dag=los[Math.floor(rnd()*los.length)];let som=0,hoogste=0;
+    for(let j=0;j<beurten;j++){
+      const uit=rnd()<0.5?dag:alle,c=uit[Math.floor(rnd()*uit.length)];
+      som+=c;if(c>hoogste)hoogste=c;
+    }
+    totalen.push(som);if(hoogste>=d.topMin)top++;
+  }
+  const op=totalen.slice().sort(function(a,b){return a-b;});
+  return{totalen:totalen,beurten:beurten,partijen:bron.length,laag:op[Math.floor(SIM_AANTAL*0.1)],midden:op[Math.floor(SIM_AANTAL*0.5)],
+    hoog:op[Math.ceil(SIM_AANTAL*0.9)-1],min:op[0],max:op[op.length-1],topMin:d.topMin,kansTop:top/SIM_AANTAL};
+}
+
+// ---- Tijdens een partij: hoe sta je ervoor? (InvoerScherm) ----
+// Je laatste 20 partijen op deze tafel (gemiddelde per beurt) en je beste partij daar (minstens 15 beurten). null onder 3 partijen.
+function berekenTussenstand(partijen,tafel){
+  const op=(partijen||[]).map(function(p,i){return{p:p,nr:i+1};}).filter(function(x){return(x.p.tafel||"230")===tafel&&x.p.beurten&&x.p.beurten.length>0;});
+  if(op.length<3)return null;
+  const som=function(p){return p.beurten.reduce(function(a,b){return a+b.caramboles;},0);};
+  const laatste=op.slice(-20);
+  const gem=laatste.reduce(function(a,x){return a+som(x.p);},0)/laatste.reduce(function(a,x){return a+x.p.beurten.length;},0);
+  let beste=null;
+  op.forEach(function(x){
+    if(x.p.beurten.length<15)return;
+    const g=som(x.p)/x.p.beurten.length;
+    if(!beste||g>beste.gem){let c=0;beste={nr:x.nr,gem:g,loop:x.p.beurten.map(function(b){c+=b.caramboles;return c;})};}
+  });
+  return{gem:gem,beste:beste,beurten:simBeurten(laatste.map(function(x){return x.p;}))};
+}

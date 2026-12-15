@@ -76,7 +76,7 @@ function Logo({ maat = 44 }) {
   };
   return /* @__PURE__ */ React.createElement("svg", { width: maat, height: maat, viewBox: "0 0 100 100", style: { flexShrink: 0, display: "block" }, "aria-label": "Carom Tracker" }, /* @__PURE__ */ React.createElement("defs", null, /* @__PURE__ */ React.createElement("radialGradient", { id: "lg-laken", cx: "50%", cy: "42%", r: "70%" }, /* @__PURE__ */ React.createElement("stop", { offset: "0%", style: { stopColor: "var(--c-3f8a3a)" } }), /* @__PURE__ */ React.createElement("stop", { offset: "100%", style: { stopColor: "var(--c-1d4a1d)" } })), /* @__PURE__ */ React.createElement("linearGradient", { id: "lg-glans", x1: "0", y1: "0", x2: "0", y2: "1" }, /* @__PURE__ */ React.createElement("stop", { offset: "0%", style: { stopColor: "rgba(255,255,255,0.22)" } }), /* @__PURE__ */ React.createElement("stop", { offset: "45%", style: { stopColor: "rgba(255,255,255,0)" } })), /* @__PURE__ */ React.createElement("linearGradient", { id: "lg-hout", x1: "0", y1: "0", x2: "1", y2: "1" }, /* @__PURE__ */ React.createElement("stop", { offset: "0%", style: { stopColor: "#8a5a2b" } }), /* @__PURE__ */ React.createElement("stop", { offset: "100%", style: { stopColor: "#f0d39a" } })), balKleur("lg-rood", "#ff7a6b", "#a3120b"), balKleur("lg-wit", "#ffffff", "#cfc9bc"), balKleur("lg-geel", "#ffe58a", "#d18a00")), /* @__PURE__ */ React.createElement("rect", { x: "2", y: "2", width: "96", height: "96", rx: "22", style: { fill: "url(#lg-laken)", stroke: GOUD, strokeWidth: 2.5, strokeOpacity: 0.8 } }), keu(14, 88, 86, 16), keu(86, 88, 14, 16), bal(50, 26, "rood", "lg-rood"), bal(25, 50, "wit", "lg-wit"), bal(75, 50, "geel", "lg-geel"), /* @__PURE__ */ React.createElement("rect", { x: "2", y: "2", width: "96", height: "96", rx: "22", style: { fill: "url(#lg-glans)" } }));
 }
-function Grafiek({ beurten, discipline }) {
+function Grafiek({ beurten, discipline, gem }) {
   const vakRef = useRef(null);
   const [breedte, setBreedte] = useState(0);
   const n = beurten ? beurten.length : 0;
@@ -101,14 +101,14 @@ function Grafiek({ beurten, discipline }) {
   const opbouwMin = beurtDrempels(discipline || "libre").opbouwMin;
   if (!beurten || beurten.length < 2) return null;
   const vals = beurten.map((b) => b.caramboles);
-  const maxV = Math.max(...vals, 1);
+  const maxV = Math.max(...vals, 1, gem || 0);
   const lp = 8, tp = 16, H = 36;
   const ruimte = breedte > 0 ? (breedte - lp - 14) / (vals.length - 1) : 300 / vals.length;
   const ppp = Math.max(6, Math.min(28, ruimte));
   const W = lp + ppp * (vals.length - 1);
   const ps = vals.map((v, i) => lp + i * ppp + "," + (tp + H - v / maxV * H)).join(" ");
   const fs = ppp < 9 ? 7 : ppp < 12 ? 8 : 9;
-  return /* @__PURE__ */ React.createElement("div", { ref: vakRef, "data-grafiek": "", style: { overflowX: ruimte < 6 ? "auto" : "hidden" } }, /* @__PURE__ */ React.createElement("svg", { width: Math.max(W + 8, 40), height: H + tp + 6, style: { overflow: "visible", display: "block" } }, /* @__PURE__ */ React.createElement("polyline", { points: ps, fill: "none", stroke: GOUD, strokeWidth: "1.5", strokeLinejoin: "round" }), vals.map(function(v, i) {
+  return /* @__PURE__ */ React.createElement("div", { ref: vakRef, "data-grafiek": "", style: { overflowX: ruimte < 6 ? "auto" : "hidden" } }, /* @__PURE__ */ React.createElement("svg", { width: Math.max(W + 8, 40), height: H + tp + 6, style: { overflow: "visible", display: "block" } }, gem > 0 && /* @__PURE__ */ React.createElement("line", { "data-gem-lijn": "", x1: "0", x2: Math.max(W + 8, breedte), y1: tp + H - gem / maxV * H, y2: tp + H - gem / maxV * H, stroke: WITD, strokeWidth: "1", strokeDasharray: "4 4", opacity: "0.6" }), /* @__PURE__ */ React.createElement("polyline", { points: ps, fill: "none", stroke: GOUD, strokeWidth: "1.5", strokeLinejoin: "round" }), vals.map(function(v, i) {
     const cx = lp + i * ppp, cy = tp + H - v / maxV * H;
     const k = beurtKleur(v, discipline || "libre");
     return React.createElement(

@@ -915,5 +915,24 @@ VERTALING.ja={
   "Carom Tracker houdt je carambole-partijen bij (Libre, Driebanden, Bandstoten en Kader) met een niveausysteem op basis van de echte KNBB-klassen. Al je data blijft alleen op dit toestel staan.":"Carom Tracker はキャロムビリヤードのゲーム（ストレートレール、スリークッション、ワンクッション、ボークライン）を記録するアプリです。オランダ連盟（KNBB）のクラスに基づくレベルがわかります。データはすべてこの端末にだけ保存されます。",
   "Alleen het belangrijkste: per beurt je caramboles invullen en Noteer, zonder de stap met opmerkingen. Wil je bij een beurt toch iets aanvinken, tik dan + opmerking. In Dash alleen het belangrijkste.":"大事なものだけ：イニングごとに得点を入れて「記録」を押すだけで、メモのステップはありません。それでもイニングに何か付けたいときは「+ メモ」をタップします。ダッシュも大事なものだけ。",
   "Noteer slaat je beurt meteen op. Wil je erbij zetten waardoor je serie eindigde of wat er goed ging, tik dan op + opmerking in plaats van Noteer.":"「記録」を押すとイニングがすぐに保存されます。連続得点が止まった理由や良かった点を付けたいときは、「記録」の代わりに「+ メモ」をタップします。",
-  "Info: deze uitleg, weergave (taal en grotere letters), instellingen en je back-up.":"情報：この説明、表示（言語と大きな文字）、設定、バックアップ。"
+  "Info: deze uitleg, weergave (taal en grotere letters), instellingen en je back-up.":"情報：この説明、表示（言語と大きな文字）、設定、バックアップ。",
+  // Simulatie en tussenstand tijdens het spelen (15 dec 2026)
+  "Partij {n} van {m}":"{m}試合中{n}試合目",
+  "Speel 1000 partijen":"1000試合プレーする",
+  "Vanaf {n} partijen op dezelfde tafel kun je hier je volgende partij 1000 keer laten naspelen.":"同じテーブルで{n}試合から、次の試合をここで1000回シミュレーションできます。",
+  "Wat kun je in je volgende partij verwachten? De app speelt hem 1000 keer met beurten uit je laatste {n} partijen op de {tafel}.":"次の試合で何が期待できる？{tafel}テーブルの直近{n}試合のイニングを使って1000回プレーします。",
+  "In 8 van de 10 partijen maak je tussen {a} en {b} caramboles.":"10試合中8試合で{a}～{b}点を取ります。",
+  "Gemiddelde daarbij":"そのときのアベレージ",
+  "Middelste uitslag":"中央の結果",
+  "Kans op een serie van {n} of meer":"{n}点以上の連続得点の確率",
+  "Nog eens 1000 partijen":"さらに1000試合",
+  "Een schatting: zo speel je nu, met goede en slechte dagen erbij.":"推定値です。良い日も悪い日も含めた今の実力です。",
+  "Deze beurt nog {n} nodig voor boven je gemiddelde ({g})":"このイニングであと{n}点でアベレージ（{g}）を超えます",
+  "Na deze beurt sta je boven je gemiddelde ({g})":"このイニング後、アベレージ（{g}）を上回ります",
+  "op je gemiddelde partij":"平均的な試合との差",
+  "op je beste partij (p{n})":"最高の試合との差（p{n}）",
+  "Beurt {n} weggehaald":"{n}イニング目を削除しました",
+  "Nog geen beurt genoteerd":"まだイニングの記録がありません",
+  "Beurt {n} genoteerd:":"{n}イニング目を記録：",
+  "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel. Dat verschijnt vanaf 3 partijen op een tafel.":"プレー中、アベレージを超えるためにこのイニングで必要な点数と、そのテーブルでのアベレージや最高の試合との差が分かります。1つのテーブルで3試合から表示されます。"
 };

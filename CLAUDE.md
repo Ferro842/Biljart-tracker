@@ -55,6 +55,7 @@ Laadvolgorde in `index.html` (alles deelt de globale scope; de `jsx/`-bestanden 
 | `jsx/wauw.jsx` | Wauw-onderdelen: `Telop` (optellende cijfers), `vier()`/`VieringLaag`, `maakPartijKaart`/`maakSeizoenKaart` + `deelAfbeelding` (canvas → delen), `DeelKaartKnop`, `SeizoenVerhaal` ("Je seizoen in beeld"), `KalenderPaneel` (Dash → Kalender), `DoelRing`/`DoelInstellen` |
 | `jsx/vensters.jsx` | Overlays: `PartijSamenvatting`, `WelkomstFlow`, `SeizoenArchief`, `BadgeCatalogus`, `NiveauOverzicht` |
 | `jsx/partijrij.jsx` | `PartijRij` (Stats) en `LogPartijRij` (Log), met gedeelde `PartijLabels` en `PartijBeheer` |
+| `jsx/simulatie.jsx` | `SimulatieKaart` (Dash > Inzicht), `TussenstandGrafiek` en `BeurtBevestiging` (invoerscherm) |
 | `jsx/inzicht.jsx` | `InzichtPaneel`: Dash > ✨ Inzicht (coach-samenvatting, hoogste series, je poedels, poedels en series met vergelijken, speelprofiel, seriemakers, seriestoppers, omstandigheden, trend) |
 | `jsx/dashboard.jsx` | `BeurtenTijdlijn` (beurtengrafiek met selecteren, beste/zwakste reeks) en `Dashboard` |
 | `jsx/tabs.jsx` | `LogTab`, `StatsTab` (seizoen, niveau, partijen), `InfoTab` (uitleg, weergave, spelelement, back-up via `DataTab ingebed`, wissen, over) |
@@ -134,6 +135,12 @@ Top-level `const`/`let` moeten over alle bestanden uniek zijn (anders een fout b
   in Info → Weergave en de eenmalige weergave-melding op Spelen bestaan alleen nog onder `extrasAan()` (tests).
   `data.eenvoudig` blijft in de data staan maar doet niets meer. Wat elders in dit bestand over de eenvoudige modus staat,
   beschrijft dus de oude keuze.
+- Simulatie en telscherm (versie 2026-12-15.2): "Speel 1000 partijen" in Dash → Inzicht (`simuleerPartijen`, vanaf `SIM_MIN` 5
+  partijen op één tafel; trekt met "dagvorm", anders te smalle band). Invoerscherm: caramboles en gemiddelde groot, balk
+  `data-bevestiging` met de zojuist genoteerde (of weggehaalde) beurt, die ook met klasse `rustig` oplicht (terugmelding, geen
+  versiering), en `berekenTussenstand()` (vanaf 3 partijen op de tafel): nodig deze beurt voor boven je gemiddelde (laatste 20
+  partijen op die tafel) en je lijn tegenover je gemiddelde en je beste partij. Test: `test/simulatie.js`. Maten in het
+  invoerscherm met `vw / var(--zoom)`, gemeten op 375 breed, Extra groot, alle talen.
 - Seizoenen: `data.seizoenen` [{id,naam,startDatum,eindDatum}]. "Seizoen afsluiten" (Stats) vraagt de begindatum van
   het nieuwe seizoen (standaard nu; eerder kan, bijv. om een grens te herstellen). "Laatste seizoensgrens ongedaan
   maken" staat in het archiefvenster (niet direct onder de knoppen: was per ongeluk aan te tikken).
@@ -340,7 +347,7 @@ Lokaal serveren: `python3 -m http.server 8642` in de projectmap, openen op http:
 - Testdata laden (in de browserconsole), daarna herladen:
   `localStorage.setItem("biljart-tracker-v2", JSON.stringify(await fetch("/test/testdata.json").then(r=>r.json())))`
 - Alle tests (liefst op telefoonformaat 375 breed): `await eval(await fetch("/test/alles.js").then(r=>r.text()))`
-  → `allesGoed` moet `true` zijn. Draait `rondgang`, `tijdlijn`, `statstab`, `spelen`, `partijrij`, `spelelement`, `niveau`, `vensters`, `datatab`, `weergave`, `briefje`, `wauw`, `talen`, `vierbal`, `wensen`, `wedstrijd`
+  → `allesGoed` moet `true` zijn. Draait `eenvoud`, `simulatie`, `rondgang`, `tijdlijn`, `statstab`, `spelen`, `partijrij`, `spelelement`, `niveau`, `vensters`, `datatab`, `weergave`, `briefje`, `wauw`, `talen`, `vierbal`, `wensen`, `wedstrijd`
   en zet daarna de testdata terug.
 - `test/snapshot.js` bevat een referentie-hash van alle berekeningen op de testdata. Puur technische
   wijzigingen moeten die exact gelijk laten; alleen bij een bewuste rekenwijziging `REFERENTIE` bijwerken.

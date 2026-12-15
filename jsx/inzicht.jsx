@@ -110,6 +110,8 @@ function InzichtPaneel({partijen,discipline}){
       </div>
 
 
+      <SimulatieKaart partijen={partijen} discipline={discipline}/>
+
       {/* Je hoogste series: record per tafel, gaat het de goede kant op, en je top 10 */}
       {inz.hoogste&&(function(){
         const hs=inz.hoogste;

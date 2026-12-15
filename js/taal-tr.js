@@ -906,5 +906,24 @@ VERTALING.tr={
   "Carom Tracker houdt je carambole-partijen bij (Libre, Driebanden, Bandstoten en Kader) met een niveausysteem op basis van de echte KNBB-klassen. Al je data blijft alleen op dit toestel staan.":"Carom Tracker karambol maçlarını (serbest, üç bant, tek bant ve kadr) Hollanda federasyonunun (KNBB) sınıflarına dayalı bir seviye sistemiyle takip eder. Tüm verilerin yalnızca bu cihazda kalır.",
   "Alleen het belangrijkste: per beurt je caramboles invullen en Noteer, zonder de stap met opmerkingen. Wil je bij een beurt toch iets aanvinken, tik dan + opmerking. In Dash alleen het belangrijkste.":"Yalnızca en önemliler: her istakada sayını gir ve Kaydet'e dokun, not adımı olmadan. Yine de bir istakaya bir şey işaretlemek mi istiyorsun? + not'a dokun. Panelde yalnızca en önemliler.",
   "Noteer slaat je beurt meteen op. Wil je erbij zetten waardoor je serie eindigde of wat er goed ging, tik dan op + opmerking in plaats van Noteer.":"Kaydet istakanı hemen kaydeder. Serinin neden bittiğini veya neyin iyi gittiğini eklemek istersen Kaydet yerine + not'a dokun.",
-  "Info: deze uitleg, weergave (taal en grotere letters), instellingen en je back-up.":"Bilgi: bu yardım, görünüm (dil ve daha büyük yazı), ayarlar ve yedeğin."
+  "Info: deze uitleg, weergave (taal en grotere letters), instellingen en je back-up.":"Bilgi: bu yardım, görünüm (dil ve daha büyük yazı), ayarlar ve yedeğin.",
+  // Simulatie en tussenstand tijdens het spelen (15 dec 2026)
+  "Partij {n} van {m}":"Maç {n} / {m}",
+  "Speel 1000 partijen":"1000 maç oyna",
+  "Vanaf {n} partijen op dezelfde tafel kun je hier je volgende partij 1000 keer laten naspelen.":"Aynı masada {n} maçtan itibaren sıradaki maçını burada 1000 kez oynatabilirsin.",
+  "Wat kun je in je volgende partij verwachten? De app speelt hem 1000 keer met beurten uit je laatste {n} partijen op de {tafel}.":"Sıradaki maçında ne bekleyebilirsin? Uygulama onu {tafel} masadaki son {n} maçından istakalarla 1000 kez oynar.",
+  "In 8 van de 10 partijen maak je tussen {a} en {b} caramboles.":"10 maçın 8'inde {a} ile {b} arası sayı yaparsın.",
+  "Gemiddelde daarbij":"Bu maçlardaki ortalama",
+  "Middelste uitslag":"Ortadaki sonuç",
+  "Kans op een serie van {n} of meer":"{n} veya daha fazla sayılık seri olasılığı",
+  "Nog eens 1000 partijen":"1000 maç daha",
+  "Een schatting: zo speel je nu, met goede en slechte dagen erbij.":"Bir tahmin: şu anki oyunun, iyi ve kötü günler dahil.",
+  "Deze beurt nog {n} nodig voor boven je gemiddelde ({g})":"Ortalamanın ({g}) üstüne çıkmak için bu istakada {n} sayı daha",
+  "Na deze beurt sta je boven je gemiddelde ({g})":"Bu istakadan sonra ortalamanın ({g}) üstündesin",
+  "op je gemiddelde partij":"ortalama maçına göre",
+  "op je beste partij (p{n})":"en iyi maçına göre (p{n})",
+  "Beurt {n} weggehaald":"{n}. istaka silindi",
+  "Nog geen beurt genoteerd":"Henüz istaka kaydedilmedi",
+  "Beurt {n} genoteerd:":"{n}. istaka kaydedildi:",
+  "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel. Dat verschijnt vanaf 3 partijen op een tafel.":"Oynarken ortalamanın üstüne çıkmak için bu istakada kaç sayı gerektiğini ve o masadaki ortalamana ve en iyi maçına göre durumunu görürsün. Bir masada 3 maçtan itibaren görünür."
 };

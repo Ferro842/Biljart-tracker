@@ -907,5 +907,24 @@ VERTALING.vi={
   "Carom Tracker houdt je carambole-partijen bij (Libre, Driebanden, Bandstoten en Kader) met een niveausysteem op basis van de echte KNBB-klassen. Al je data blijft alleen op dit toestel staan.":"Carom Tracker ghi lại các ván bida carom của bạn (Libre, 3 băng, 1 băng và Balkline) với hệ thống cấp độ dựa trên các hạng của liên đoàn Hà Lan (KNBB). Mọi dữ liệu chỉ nằm trên thiết bị này.",
   "Alleen het belangrijkste: per beurt je caramboles invullen en Noteer, zonder de stap met opmerkingen. Wil je bij een beurt toch iets aanvinken, tik dan + opmerking. In Dash alleen het belangrijkste.":"Chỉ phần quan trọng nhất: nhập điểm mỗi lượt và chạm Ghi, không có bước ghi chú. Vẫn muốn đánh dấu gì đó cho một lượt? Chạm + ghi chú. Trong Tổng quan chỉ có phần quan trọng nhất.",
   "Noteer slaat je beurt meteen op. Wil je erbij zetten waardoor je serie eindigde of wat er goed ging, tik dan op + opmerking in plaats van Noteer.":"Ghi sẽ lưu lượt của bạn ngay. Muốn ghi thêm vì sao seri kết thúc hoặc điều gì làm tốt, hãy chạm + ghi chú thay vì Ghi.",
-  "Info: deze uitleg, weergave (taal en grotere letters), instellingen en je back-up.":"Thông tin: phần hướng dẫn này, hiển thị (ngôn ngữ và chữ lớn hơn), cài đặt và bản sao lưu."
+  "Info: deze uitleg, weergave (taal en grotere letters), instellingen en je back-up.":"Thông tin: phần hướng dẫn này, hiển thị (ngôn ngữ và chữ lớn hơn), cài đặt và bản sao lưu.",
+  // Simulatie en tussenstand tijdens het spelen (15 dec 2026)
+  "Partij {n} van {m}":"Trận {n} / {m}",
+  "Speel 1000 partijen":"Chơi 1000 trận",
+  "Vanaf {n} partijen op dezelfde tafel kun je hier je volgende partij 1000 keer laten naspelen.":"Từ {n} trận trên cùng một bàn, bạn có thể cho chơi thử trận tiếp theo 1000 lần tại đây.",
+  "Wat kun je in je volgende partij verwachten? De app speelt hem 1000 keer met beurten uit je laatste {n} partijen op de {tafel}.":"Bạn có thể mong đợi gì ở trận tiếp theo? Ứng dụng chơi 1000 lần với các lượt từ {n} trận gần nhất của bạn trên bàn {tafel}.",
+  "In 8 van de 10 partijen maak je tussen {a} en {b} caramboles.":"Trong 8 trên 10 trận, bạn ghi từ {a} đến {b} điểm.",
+  "Gemiddelde daarbij":"Trung bình tương ứng",
+  "Middelste uitslag":"Kết quả ở giữa",
+  "Kans op een serie van {n} of meer":"Khả năng có seri từ {n} trở lên",
+  "Nog eens 1000 partijen":"Thêm 1000 trận",
+  "Een schatting: zo speel je nu, met goede en slechte dagen erbij.":"Một ước tính: cách bạn chơi hiện nay, gồm cả ngày tốt và ngày xấu.",
+  "Deze beurt nog {n} nodig voor boven je gemiddelde ({g})":"Cần thêm {n} điểm ở lượt này để vượt trung bình ({g})",
+  "Na deze beurt sta je boven je gemiddelde ({g})":"Sau lượt này bạn vượt trung bình ({g})",
+  "op je gemiddelde partij":"so với trận trung bình",
+  "op je beste partij (p{n})":"so với trận hay nhất (p{n})",
+  "Beurt {n} weggehaald":"Đã xóa lượt {n}",
+  "Nog geen beurt genoteerd":"Chưa ghi lượt nào",
+  "Beurt {n} genoteerd:":"Đã ghi lượt {n}:",
+  "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel. Dat verschijnt vanaf 3 partijen op een tafel.":"Khi chơi, bạn thấy cần bao nhiêu điểm ở lượt này để vượt trung bình, và bạn đang thế nào so với trung bình và trận hay nhất trên bàn đó. Phần này hiện từ 3 trận trên một bàn."
 };

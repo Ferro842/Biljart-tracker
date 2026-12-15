@@ -907,5 +907,24 @@ VERTALING.ko={
   "Carom Tracker houdt je carambole-partijen bij (Libre, Driebanden, Bandstoten en Kader) met een niveausysteem op basis van de echte KNBB-klassen. Al je data blijft alleen op dit toestel staan.":"Carom Tracker는 캐롬 경기(프리, 3쿠션, 1쿠션, 보크라인)를 네덜란드 연맹(KNBB) 등급 기반의 레벨 시스템으로 기록해요. 모든 데이터는 이 기기에만 저장돼요.",
   "Alleen het belangrijkste: per beurt je caramboles invullen en Noteer, zonder de stap met opmerkingen. Wil je bij een beurt toch iets aanvinken, tik dan + opmerking. In Dash alleen het belangrijkste.":"꼭 필요한 것만: 이닝마다 득점을 입력하고 기록을 누르면 끝, 메모 단계는 없어요. 그래도 이닝에 무언가 표시하고 싶다면 + 메모를 누르세요. 대시에도 핵심만 보여요.",
   "Noteer slaat je beurt meteen op. Wil je erbij zetten waardoor je serie eindigde of wat er goed ging, tik dan op + opmerking in plaats van Noteer.":"기록을 누르면 이닝이 바로 저장돼요. 연속 득점이 끝난 이유나 잘된 점을 남기고 싶다면 기록 대신 + 메모를 누르세요.",
-  "Info: deze uitleg, weergave (taal en grotere letters), instellingen en je back-up.":"정보: 이 도움말, 화면(언어와 큰 글씨), 설정, 백업."
+  "Info: deze uitleg, weergave (taal en grotere letters), instellingen en je back-up.":"정보: 이 도움말, 화면(언어와 큰 글씨), 설정, 백업.",
+  // Simulatie en tussenstand tijdens het spelen (15 dec 2026)
+  "Partij {n} van {m}":"{m}경기 중 {n}번째",
+  "Speel 1000 partijen":"1000경기 해보기",
+  "Vanaf {n} partijen op dezelfde tafel kun je hier je volgende partij 1000 keer laten naspelen.":"같은 테이블에서 {n}경기부터 다음 경기를 여기서 1000번 시뮬레이션할 수 있습니다.",
+  "Wat kun je in je volgende partij verwachten? De app speelt hem 1000 keer met beurten uit je laatste {n} partijen op de {tafel}.":"다음 경기에서 무엇을 기대할 수 있을까요? {tafel} 테이블의 최근 {n}경기 이닝으로 1000번 경기합니다.",
+  "In 8 van de 10 partijen maak je tussen {a} en {b} caramboles.":"10경기 중 8경기에서 {a}~{b}점을 득점합니다.",
+  "Gemiddelde daarbij":"그때의 에버리지",
+  "Middelste uitslag":"중간 결과",
+  "Kans op een serie van {n} of meer":"{n}점 이상 연속 득점 확률",
+  "Nog eens 1000 partijen":"1000경기 더",
+  "Een schatting: zo speel je nu, met goede en slechte dagen erbij.":"추정치입니다. 좋은 날과 나쁜 날을 포함한 현재 실력입니다.",
+  "Deze beurt nog {n} nodig voor boven je gemiddelde ({g})":"이번 이닝에 {n}점 더 치면 에버리지({g})를 넘습니다",
+  "Na deze beurt sta je boven je gemiddelde ({g})":"이번 이닝 후 에버리지({g})보다 높습니다",
+  "op je gemiddelde partij":"평균 경기 대비",
+  "op je beste partij (p{n})":"최고 경기 대비 (p{n})",
+  "Beurt {n} weggehaald":"{n}번째 이닝 삭제됨",
+  "Nog geen beurt genoteerd":"아직 기록된 이닝이 없습니다",
+  "Beurt {n} genoteerd:":"{n}번째 이닝 기록됨:",
+  "Tijdens het spelen zie je hoeveel je deze beurt nodig hebt om boven je gemiddelde te komen, en hoe je ervoor staat tegenover je gemiddelde en je beste partij op die tafel. Dat verschijnt vanaf 3 partijen op een tafel.":"경기 중 에버리지를 넘으려면 이번 이닝에 몇 점이 필요한지, 그 테이블의 에버리지와 최고 경기에 비해 어떤지 볼 수 있습니다. 한 테이블에서 3경기부터 표시됩니다."
 };

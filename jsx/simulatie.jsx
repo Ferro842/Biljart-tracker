@@ -208,3 +208,79 @@ function BeurtBevestiging({beurten,discipline}){
     </div>
   );
 }
+
+// Winkans (Spelen, bij Wedstrijd): vul in wat jullie moeten maken en zijn gemiddelde; de app speelt de wedstrijd 1000 keer.
+// Wordt nergens bewaard. Rekenwerk: berekenWinkans.
+function WinkansVenster({partijen,tafel,onClose}){
+  const bron=useMemo(function(){return simBron(partijen,tafel);},[partijen,tafel]);
+  const [v,setV]=useState({mijn:"",hun:"",gem:""});
+  const mijn=parseInt(v.mijn,10)||0,hun=parseInt(v.hun,10)||0,gem=parseFloat(v.gem.replace(",","."))||0;
+  const r=useMemo(function(){return berekenWinkans(bron,mijn,hun,gem,1);},[bron,mijn,hun,gem]);
+  const veld={width:"100%",boxSizing:"border-box",marginTop:3,padding:"9px 10px",borderRadius:6,border:"1px solid "+KBDR,background:"rgba(0,0,0,0.3)",color:WIT,fontSize:16,fontFamily:"inherit"};
+  const invoer=function(sleutel,naam,komma){return(
+    <label style={{flex:1,minWidth:0,display:"block",fontSize:13,color:WITD}}>{naam}
+      <input data-winkans-veld={sleutel} inputMode={komma?"decimal":"numeric"} value={v[sleutel]} style={veld}
+        onChange={function(e){const n=Object.assign({},v);n[sleutel]=e.target.value.replace(komma?/[^0-9.,]/g:/[^0-9]/g,"").slice(0,komma?6:4);setV(n);}}/>
+    </label>);};
+  const win=r?Math.round(r.gewonnen/10):0,gelijk=r?Math.round(r.gelijk/10):0,verlies=100-win-gelijk;
+  return(
+    <div onClick={onClose} style={{position:"fixed",top:0,left:0,right:0,bottom:0,background:"rgba(0,0,0,0.75)",zIndex:200,display:"flex",alignItems:"center",justifyContent:"center",padding:16}}>
+      <div data-winkans="" onClick={function(e){e.stopPropagation();}} style={{background:"linear-gradient(160deg,var(--c-1e3a1e),var(--c-0d1f0d))",border:"2px solid "+GOUD,borderRadius:16,padding:16,maxWidth:380,width:"100%",boxSizing:"border-box",maxHeight:"calc(85vh / var(--zoom,1))",overflowY:"auto"}}>
+        <div style={{fontSize:18,fontWeight:"bold",color:GOUD,textAlign:"center",marginBottom:6}}>{t("Wat is mijn winkans?")}</div>
+        {bron.length<SIM_MIN
+          ?<div data-winkans-teweinig="" style={{fontSize:14,color:WIT,lineHeight:1.45}}>{t("Dit werkt vanaf {n} partijen op de {tafel}. Je hebt er nu {m}.",{n:SIM_MIN,tafel:tafelLabel(tafel),m:bron.length})}</div>
+          :<div>
+            <div style={{fontSize:13,color:WITD,lineHeight:1.45,marginBottom:10}}>{t("De app speelt de wedstrijd 1000 keer, met jouw laatste {n} partijen op de {tafel}.",{n:bron.length,tafel:tafelLabel(tafel)})}</div>
+            <div style={{display:"flex",gap:8,marginBottom:8,alignItems:"flex-end"}}>{invoer("mijn",t("Jij moet maken"))}{invoer("hun",t("Tegenstander moet maken"))}</div>
+            {invoer("gem",t("Gemiddelde van je tegenstander"),true)}
+            {r?<div data-winkans-uitkomst={win} style={{marginTop:14,textAlign:"center"}}>
+              <div style={{fontSize:34,fontWeight:"bold",color:GOUD,lineHeight:1.1}}>{procentTekst(win/100)}</div>
+              <div style={{fontSize:14,color:WIT,marginTop:2}}>{t("kans dat je wint")}</div>
+              <div style={{display:"flex",height:12,borderRadius:6,overflow:"hidden",margin:"10px 0 6px"}}>
+                <div style={{width:win+"%",background:GOUD}}/><div style={{width:gelijk+"%",background:WITD}}/><div style={{width:verlies+"%",background:ROOD}}/>
+              </div>
+              <div style={{fontSize:13,color:WITD}}>{t("Gelijk {g} · verlies {v}",{g:procentTekst(gelijk/100),v:procentTekst(verlies/100)})}</div>
+              <div style={{fontSize:13,color:WITD,marginTop:4}}>{t("Meestal klaar na ongeveer {n} beurten",{n:r.beurten})}</div>
+              <div style={{fontSize:12,color:WITD,marginTop:8,lineHeight:1.4}}>{t("Een schatting: jullie krijgen evenveel beurten, en van je tegenstander kent de app alleen het gemiddelde.")}</div>
+            </div>
+            :<div style={{fontSize:13,color:WITD,marginTop:12,textAlign:"center"}}>{t("Vul alle drie in om je kans te zien.")}</div>}
+          </div>}
+        <button onClick={onClose} style={{width:"100%",marginTop:14,padding:11,background:"none",border:"1px solid "+KBDR,borderRadius:8,color:WIT,fontSize:15,cursor:"pointer",fontFamily:"inherit"}}>{t("Sluiten")}</button>
+      </div>
+    </div>
+  );
+}
+
+// De weg naar je volgende klasse (klasse-overzicht): minder poedels of extra series, en wat dat met je vorm doet (berekenWeg)
+function WegKaart({partijen,discipline,vormVenster,volgende}){
+  const [poedels,setPoedels]=useState(1),[series,setSeries]=useState(0);
+  const venster=vormVenster==="alles"?null:(vormVenster||20);
+  const basis=volgende?berekenWeg(partijen,discipline,venster,volgende.gemDrempel,0,0):null;
+  if(!basis||basis.na===0)return null;
+  const maxP=Math.min(10,Math.floor(basis.poedelsPP)),p=Math.min(poedels,maxP);
+  const r=berekenWeg(partijen,discipline,venster,volgende.gemDrempel,p,series);
+  const dec=discipline==="driebanden"?3:2;
+  const knop={width:42,height:42,flexShrink:0,borderRadius:"50%",background:"none",border:"1px solid "+GOUD,color:GOUD,fontSize:22,cursor:"pointer",fontFamily:"inherit"};
+  const rij=function(id,naam,onder,waarde,max,zet){return(
+    <div style={{display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"flex-end",gap:8,marginBottom:8}}>
+      <div style={{flex:"1 1 130px",minWidth:0,fontSize:14,color:WIT,lineHeight:1.25,overflowWrap:"anywhere"}}>{naam}{onder&&<div style={{fontSize:12,color:WITD}}>{onder}</div>}</div>
+      <div style={{display:"flex",alignItems:"center",gap:8}}>
+      <button data-weg-min={id} aria-label={naam+" -1"} disabled={waarde<=0} style={Object.assign({},knop,{opacity:waarde<=0?0.35:1})} onClick={function(){zet(waarde-1);}}>−</button>
+      <span style={{minWidth:20,textAlign:"center",fontSize:18,fontWeight:"bold",color:WIT}}>{waarde}</span>
+      <button data-weg-plus={id} aria-label={naam+" +1"} disabled={waarde>=max} style={Object.assign({},knop,{opacity:waarde>=max?0.35:1})} onClick={function(){zet(waarde+1);}}>+</button>
+      </div>
+    </div>);};
+  return(
+    <div data-weg="" style={{marginTop:14,border:"1px solid "+KBDR,borderRadius:12,padding:"12px 12px 10px"}}>
+      <div style={{fontSize:15,fontWeight:"bold",color:GOUD,marginBottom:8}}>{t("De weg naar {k}",{k:volgende.naam})}</div>
+      {rij("poedels",t("Minder poedels per partij"),t("nu gemiddeld {n}",{n:getalTekst(basis.poedelsPP,1)}),p,maxP,setPoedels)}
+      {rij("series",t("Extra series van {n} per partij",{n:basis.serie}),null,series,5,setSeries)}
+      <div data-weg-uitkomst={r.nieuw.toFixed(3)} style={{textAlign:"center",borderTop:"1px solid "+KBDR,paddingTop:8}}>
+        <div style={{fontSize:18,color:WITD}}>{getalTekst(r.gem,dec)} → <strong style={{color:GOUD,fontSize:22}}>{getalTekst(r.nieuw,dec)}</strong></div>
+        <div style={{fontSize:13,color:WIT,marginTop:3,lineHeight:1.4}}>{r.na
+          ?t(r.na===1?"Genoeg: na ongeveer 1 partij zo spelen haal je {k}.":"Genoeg: na ongeveer {n} partijen zo spelen haal je {k}.",{n:r.na,k:volgende.naam})
+          :t("Nog niet genoeg: voor {k} heb je {g} nodig.",{k:volgende.naam,g:getalTekst(volgende.gemDrempel,dec)})}</div>
+      </div>
+    </div>
+  );
+}

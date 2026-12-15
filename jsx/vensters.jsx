@@ -198,6 +198,8 @@ function UitlegVenster({eenvoudig,onClose}){
       t("Per beurt: zet je caramboles met + en − (of typ ze) en tik op Noteer."),
       t("Vergist? Tik op terug; de laatste beurt wordt weggehaald."),
       t("Zolang je telt blijft je scherm aan. Tik je 20 minuten niet, dan mag het weer uit."),
+      t("Speel je een wedstrijd? Kies Wedstrijd op Spelen en tik op 'Wat is mijn winkans?'."),
+      t("Tik rechtsboven op je klasse om te zien wat minder poedels of extra series je opleveren op weg naar je volgende klasse."),
       t("Tijdens een partij zie je bovenin alleen een smalle balk, zodat alles goed in beeld past. Via ☰ Menu kom je bij de andere tabbladen; je partij blijft gewoon staan."),
       t("Klaar: tik rechtsboven op Afsluiten en dan op Opslaan. Stop je tussendoor, dan onthoudt de app de partij."),
       t("Kies Training of Wedstrijd. Bij een wedstrijd kun je bij Afsluiten de score van je tegenstander invullen; dan zie je of je gewonnen hebt. Eerdere partijen vink je aan via Log → Wedstrijden aanvinken."),
@@ -648,6 +650,9 @@ function NiveauOverzicht({niveau:niveauAlle,discipline,onClose,mijnDoel,openDoel
             {schrappen?t("Per {n} verdiende punten valt je slechtste partij weg (hoogstens 1 op de 10).",{n:PUNTEN_PER_DROP}):t("Alle partijen tellen mee; je punten en badges blijven gewoon.")}
           </div>
         </div>}
+        {/* De weg naar je volgende klasse, over dezelfde partijen en dezelfde vorm-instelling als de klasse hierboven */}
+        {alleP&&!schrapt&&niveau.volgende&&<WegKaart discipline={discipline} vormVenster={vormVenster||20} volgende={niveau.volgende}
+          partijen={tafelSel==="alle"?alleP:alleP.filter(function(x){return tafelSel.indexOf(x.tafel||"230")!==-1;})}/>}
         {/* Wat als (alleen als er niets met punten geschrapt wordt): kijken wat je vorm zonder je slechtste partijen zou zijn */}
         {alleP&&!schrapt&&(function(){
           const set=tafelSel==="alle"?alleP:alleP.filter(function(x){return tafelSel.indexOf(x.tafel||"230")!==-1;});

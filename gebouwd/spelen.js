@@ -3,6 +3,7 @@ function SetupScherm({ spel }) {
   const { huidigeDiscipline, lp, niveau, setBeurtNr, setCar, setConfPartij, setFase, setInp, setLp, setNiveauOpen, setSel, setTafel, setUitlegOpen, setBriefjeOpen, soort, setSoort, tafel, totCarLp, weergaveTip, zieWeergaveTip, appTip, zieAppTip, backupHerinnering, maakBackupNu, backupLater } = spel;
   const kopBlok = useContext(KopContext);
   const [bevestigNieuw, setBevestigNieuw] = useState(false);
+  const [winkans, setWinkans] = useState(false);
   const startNieuw = function() {
     setBevestigNieuw(false);
     setLp([]);
@@ -43,7 +44,19 @@ function SetupScherm({ spel }) {
     zieWeergaveTip(true);
   }, style: { flex: 1, padding: 10, background: "linear-gradient(135deg," + GOUD + "," + GOUDL + ")", border: "none", borderRadius: 8, color: G, fontWeight: "bold", fontSize: 14, cursor: "pointer", fontFamily: "inherit" } }, t("Bekijken")), /* @__PURE__ */ React.createElement("button", { onClick: function() {
     zieWeergaveTip(false);
-  }, style: { flex: 1, padding: 10, background: "none", border: "1px solid " + KBDR, borderRadius: 8, color: WITD, fontSize: 14, cursor: "pointer", fontFamily: "inherit" } }, t("Niet nodig")))), setSoort && /* @__PURE__ */ React.createElement(SoortKeuze, { soort, setSoort }), /* @__PURE__ */ React.createElement("div", { style: { background: KBG, border: "1px solid " + KBDR, borderRadius: 10, padding: "12px 14px" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13, textTransform: "uppercase", letterSpacing: 2, color: WITD, marginBottom: 8 } }, t("Tafelmaat")), vasteTafel(huidigeDiscipline) ? /* @__PURE__ */ React.createElement("div", { "data-vaste-tafel": true, style: { fontSize: 15, color: WIT } }, /* @__PURE__ */ React.createElement("strong", { style: { color: GOUD } }, TAFELS[tafel].label), " × ", TAFELS[tafel].vol.split(" x ")[1], /* @__PURE__ */ React.createElement("span", { style: { fontSize: 13, color: WITD } }, " · ", t("hoort bij {k}", { k: DISCIPLINES[huidigeDiscipline].naam }))) : (
+  }, style: { flex: 1, padding: 10, background: "none", border: "1px solid " + KBDR, borderRadius: 8, color: WITD, fontSize: 14, cursor: "pointer", fontFamily: "inherit" } }, t("Niet nodig")))), setSoort && /* @__PURE__ */ React.createElement(SoortKeuze, { soort, setSoort }), soort === "wedstrijd" && /* @__PURE__ */ React.createElement(
+    "button",
+    {
+      "data-winkans-knop": "",
+      onClick: function() {
+        setWinkans(true);
+      },
+      style: { padding: "10px", background: "none", border: "1px solid " + KBDR, borderRadius: 10, color: WIT, fontSize: 15, cursor: "pointer", fontFamily: "inherit" }
+    },
+    t("Wat is mijn winkans?")
+  ), winkans && /* @__PURE__ */ React.createElement(WinkansVenster, { partijen: spel.alleP, tafel, onClose: function() {
+    setWinkans(false);
+  } }), /* @__PURE__ */ React.createElement("div", { style: { background: KBG, border: "1px solid " + KBDR, borderRadius: 10, padding: "12px 14px" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13, textTransform: "uppercase", letterSpacing: 2, color: WITD, marginBottom: 8 } }, t("Tafelmaat")), vasteTafel(huidigeDiscipline) ? /* @__PURE__ */ React.createElement("div", { "data-vaste-tafel": true, style: { fontSize: 15, color: WIT } }, /* @__PURE__ */ React.createElement("strong", { style: { color: GOUD } }, TAFELS[tafel].label), " × ", TAFELS[tafel].vol.split(" x ")[1], /* @__PURE__ */ React.createElement("span", { style: { fontSize: 13, color: WITD } }, " · ", t("hoort bij {k}", { k: DISCIPLINES[huidigeDiscipline].naam }))) : (
     /* Eén rij van vier: zo past het hele scherm ook bij de grootste tekst */
     /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 6 } }, Object.keys(TAFELS).map(function(tk) {
       return /* @__PURE__ */ React.createElement(

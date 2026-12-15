@@ -1114,3 +1114,59 @@ function berekenTussenstand(partijen,tafel){
   });
   return{gem:gem,beste:beste,beurten:simBeurten(laatste.map(function(x){return x.p;}))};
 }
+
+// ---- Winkans bij een wedstrijd (WinkansVenster in jsx/simulatie.jsx) ----
+// Speelt de wedstrijd SIM_AANTAL keer na. Jij: beurten uit je laatste partijen op die tafel, met dagvorm (zie
+// simuleerPartijen). Tegenstander: alleen zijn gemiddelde is bekend; series met een vaste kans op de volgende carambole
+// (geometrisch) en dezelfde wisseling in dagvorm als bij jou. Gelijk aantal beurten (nabeurt): wie zijn caramboles in minder
+// beurten maakt wint, in dezelfde beurt is het gelijk.
+function berekenWinkans(bron,mijnDoel,hunDoel,hunGem,zaad){
+  if(!bron||bron.length<SIM_MIN||!(mijnDoel>0)||!(hunDoel>0)||!(hunGem>0))return null;
+  let s=(zaad||1)>>>0;
+  const rnd=function(){s=(s+0x6D2B79F5)>>>0;let x=Math.imul(s^(s>>>15),1|s);x=(x+Math.imul(x^(x>>>7),61|x))^x;return((x^(x>>>14))>>>0)/4294967296;};
+  const los=bron.map(function(p){return p.beurten.map(function(b){return b.caramboles;});});
+  const alle=los.reduce(function(a,b){return a.concat(b);},[]);
+  const gem=function(l){return l.reduce(function(a,b){return a+b;},0)/l.length;},mijnGem=gem(alle);
+  if(!(mijnGem>0))return null;
+  const dagFactor=los.map(function(l){return(gem(l)+mijnGem)/2/mijnGem;});
+  const MAX=500,r={gewonnen:0,gelijk:0,verloren:0,mijnGem:mijnGem,partijen:bron.length},lengtes=[];
+  for(let i=0;i<SIM_AANTAL;i++){
+    const dag=los[Math.floor(rnd()*los.length)],g=hunGem*dagFactor[Math.floor(rnd()*los.length)],door=g/(1+g);
+    let ik=0,zij=0,n=0;
+    while(ik<mijnDoel&&zij<hunDoel&&n<MAX){
+      n++;
+      const uit=rnd()<0.5?dag:alle;ik+=uit[Math.floor(rnd()*uit.length)];
+      while(zij<hunDoel&&rnd()<door)zij++;
+    }
+    const a=Math.min(1,ik/mijnDoel),b=Math.min(1,zij/hunDoel);
+    if(a===b)r.gelijk++;else if(a>b)r.gewonnen++;else r.verloren++;
+    lengtes.push(n);
+  }
+  lengtes.sort(function(a,b){return a-b;});
+  r.beurten=lengtes[Math.floor(SIM_AANTAL/2)];
+  return r;
+}
+
+// ---- De weg naar je volgende klasse (WegKaart in jsx/simulatie.jsx) ----
+// Wat doet het met je vorm als je per partij minder poedels speelt (die beurt wordt dan een gewone scorende beurt) of een grote
+// serie extra maakt (in plaats van een gemiddelde beurt)? venster = aantal partijen van je vorm, null = alle partijen.
+function berekenWeg(partijen,discipline,venster,drempel,minderPoedels,extraSeries){
+  const lijst=(partijen||[]).filter(function(p){return p.beurten&&p.beurten.length>0;}),vorm=venster?lijst.slice(-venster):lijst;
+  if(vorm.length<SIM_MIN)return null;
+  const cars=vorm.reduce(function(a,p){return a.concat(p.beurten.map(function(b){return b.caramboles;}));},[]);
+  const som=cars.reduce(function(a,b){return a+b;},0),raak=cars.filter(function(c){return c>0;}).length;
+  if(!raak)return null;
+  const serie=beurtDrempels(discipline).sterkMin,B=cars.length/vorm.length,gem=som/cars.length,poedelsPP=(cars.length-raak)/vorm.length;
+  const weg=Math.min(minderPoedels,poedelsPP);
+  const nieuw=gem+(weg*(som/raak)+extraSeries*Math.max(0,serie-gem))/B;
+  // Na hoeveel partijen op dat niveau staat je vorm op de drempel? Vast venster: oude partijen vallen weg; alle partijen: ze blijven
+  let na=null;
+  if(gem>=drempel)na=0;
+  else if(nieuw>=drempel&&nieuw>gem){
+    const vol=venster&&lijst.length>=venster;
+    na=vol?Math.ceil(vorm.length*(drempel-gem)/(nieuw-gem)-1e-9):nieuw>drempel?Math.ceil(vorm.length*(drempel-gem)/(nieuw-drempel)-1e-9):null;
+    // Groeiend venster: is het intussen vol, dan helpt wegvallen mee; hoogstens een vol venster nieuwe partijen nodig
+    if(venster&&(na===null||na>venster))na=venster;
+  }
+  return{gem:gem,nieuw:nieuw,serie:serie,poedelsPP:poedelsPP,beurtenPP:B,partijen:vorm.length,na:na};
+}

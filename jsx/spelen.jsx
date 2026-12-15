@@ -9,6 +9,7 @@ function SetupScherm({spel}){
   const {huidigeDiscipline,lp,niveau,setBeurtNr,setCar,setConfPartij,setFase,setInp,setLp,setNiveauOpen,setSel,setTafel,setUitlegOpen,setBriefjeOpen,soort,setSoort,tafel,totCarLp,weergaveTip,zieWeergaveTip,appTip,zieAppTip,backupHerinnering,maakBackupNu,backupLater}=spel;
   const kopBlok=useContext(KopContext);
   const [bevestigNieuw,setBevestigNieuw]=useState(false); // Start partij terwijl er nog een partij loopt
+  const [winkans,setWinkans]=useState(false);
   const startNieuw=function(){setBevestigNieuw(false);setLp([]);setBeurtNr(1);setCar(0);setInp("0");setSel(new Set());setFase("invoer");};
   return(
     <div className="scrollvak" style={{flex:1,display:"flex",flexDirection:"column",padding:kopBlok?"0 14px 10px":"10px 14px",gap:7,overflowY:"auto"}}>
@@ -77,6 +78,9 @@ function SetupScherm({spel}){
       )}
       {/* Wedstrijd of training (onthoudt de vorige keuze); bij Afsluiten nog te wijzigen */}
       {setSoort&&<SoortKeuze soort={soort} setSoort={setSoort}/>}
+      {soort==="wedstrijd"&&<button data-winkans-knop="" onClick={function(){setWinkans(true);}}
+        style={{padding:"10px",background:"none",border:"1px solid "+KBDR,borderRadius:10,color:WIT,fontSize:15,cursor:"pointer",fontFamily:"inherit"}}>{t("Wat is mijn winkans?")}</button>}
+      {winkans&&<WinkansVenster partijen={spel.alleP} tafel={tafel} onClose={function(){setWinkans(false);}}/>}
       <div style={{background:KBG,border:"1px solid "+KBDR,borderRadius:10,padding:"12px 14px"}}>
         <div style={{fontSize:13,textTransform:"uppercase",letterSpacing:2,color:WITD,marginBottom:8}}>{t("Tafelmaat")}</div>
         {/* Kadervariant: de tafel ligt vast (vasteTafel), dus geen keuze */}
